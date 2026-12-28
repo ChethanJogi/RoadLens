@@ -102,3 +102,10 @@
 - Added attribution, timestamps, unavailable/offline/error states and production opt-in.
 - Retained accident models unchanged; live congestion and long-term historical archives remain unavailable.
 - Reconciled current 36-test collection and added three weather adapter tests; 39 Python tests passed.
+
+## 2026-12-28 - Repository renamed to RoadLens
+
+- Renamed the existing GitHub repository to ChethanJogi/RoadLens while preserving repository identity, history and public visibility.
+- Updated the local origin URL, README clone/setup commands and documentation references.
+- Set the repository description and eight project topics.
+- No application functionality or public deployment changes.

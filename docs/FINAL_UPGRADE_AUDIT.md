@@ -30,7 +30,7 @@ The drift rule adds half of the most recent annual change to the prior count, fl
 
 - The Karnataka State Police 2024 annual report confirms the deployed 2024 district/unit totals. The search did not confirm a subsequent annual district/unit table with matching definitions and coverage. [Karnataka State Police report](https://data.opencity.in/dataset/1df26ed7-573e-4b9e-8315-5d204736d254/resource/3676d409-a196-4c3f-8f72-7f657ed9eb43/download/road_accident_report_2024_1.pdf#page=53)
 - Bengaluru Traffic Police reports provide newer city and division evidence, including the 2023 fatal-crash study and 2024 annual report. A station-level append still requires checking reporting periods, police jurisdictions, field definitions and redistribution terms. [2023 road safety report](https://data.opencity.in/dataset/7b6fab44-c380-4359-a8a9-01c8787acd57/resource/6c425f17-b19b-402f-a638-6b9cae856025/download/bigrs_2023_btp_roadsafetyreport_final_compressed.pdf) [2024 annual report](https://data.opencity.in/dataset/03d4d85b-7743-4af8-bc08-2155705688f3/resource/9ecd5c73-045e-4b39-93b9-0c5c9e1378b7/download/92622f36-6abd-4ac7-a0cb-1b096eaeaa7f.pdf)
-- The adjacent `traffic-accident-prediction` directory was empty. No labeled severity dataset or CatBoost artifact was available for evaluation. Severity classification remains a separate research task.
+- The adjacent legacy severity-project directory was empty. No labeled severity dataset or CatBoost artifact was available for evaluation. Severity classification remains a separate research task.
 
 ## 4. Administration and verification
 

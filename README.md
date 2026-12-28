@@ -2,6 +2,8 @@
 
 **Predict. Visualize. Prevent.**
 
+[Repository](https://github.com/ChethanJogi/RoadLens)
+
 A full-stack road safety research platform for Karnataka and Bengaluru, built by **Chethan G Jogi**. RoadLens connects published accident statistics, geospatial exploration, reproducible forecasting and transparent explanations in one dashboard.
 
 Academic project: *Traffic Accident Prediction and Analysis Using Machine Learning and Data Visualization*.
@@ -72,8 +74,8 @@ Use Python 3.12 and the committed dependency lockfile. No paid API is required.
 ### Windows PowerShell
 
 ```powershell
-git clone https://github.com/ChethanJogi/Traffic-Accident-Prediction.git
-cd Traffic-Accident-Prediction
+git clone https://github.com/ChethanJogi/RoadLens.git
+cd RoadLens
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
 $env:ROADLENS_DEMO_MODE = '1'

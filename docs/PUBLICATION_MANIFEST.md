@@ -2,7 +2,7 @@
 
 This inventory records every staged file other than this manifest itself. Sizes and SHA-256 hashes describe normalized Git blob bytes, not local CRLF conversions. No local databases, secrets, environments, QA folders or generated ZIPs are included.
 
-Inventoried files: 143. Total bytes: 7,309,806.
+Inventoried files: 143. Total bytes: 7,310,965.
 
 | Path | Bytes | SHA-256 |
 |---|---:|---|
@@ -12,10 +12,10 @@ Inventoried files: 143. Total bytes: 7,309,806.
 | `.github/workflows/ci.yml` | 2396 | `a38700a3ca17ee956b7915c77b8fa20d0254b11c88449bdd8d1e07582102baf0` |
 | `.gitignore` | 1048 | `32903cb73176d210d2cce35fadbdd530fde3c9391d4ac878d56732179b1c4c74` |
 | `AGENTS.md` | 5816 | `dfd11be98734a23ea6effc2377b44a6c518abafacf156939e73221d99561a432` |
-| `CHANGELOG.md` | 10258 | `e95af83967de4e9358656f6cdb2a4eabf8ca1ae4811cd9c69ee5b23dcaeeda40` |
+| `CHANGELOG.md` | 10651 | `dca4aa70bc0bbcf7fdd29cb765713d97523c72799112f7598508cb186c9fd9b2` |
 | `Dockerfile` | 906 | `95b079dc62ad6d1779dd254573b415e4e1790ee490dd751c0a7e87f8e415516c` |
 | `LICENSE` | 1930 | `f7701ceb58e3c59bf4817ce4c8e34bef3abb5ed4d730c4cf8ad7771d2d921a0c` |
-| `README.md` | 10908 | `dfc15dbff469a961d9fe836c1ce58b7abfc5f7ad16dff82dec74814ee8c7a569` |
+| `README.md` | 10925 | `d500f51c79f6e1fb6f8731a2488363831eb42d162e49051d6c6e3f17bd9981b4` |
 | `THIRD_PARTY_NOTICES.md` | 3696 | `bc07827bd7b83a6ba65b0cb896f09a45b0281935ff3bf545636c5644020a2995` |
 | `backend/__init__.py` | 120 | `6e3bda6177d096c9db49de93c423aede56382d8d6587a81bf9c5ce95ed54a7c4` |
 | `backend/config.py` | 3007 | `33b9c3fe2261d3c6262a2e3f20bcd1f11a45e60bb7242a0587be8251e7643520` |
@@ -61,13 +61,13 @@ Inventoried files: 143. Total bytes: 7,309,806.
 | `docs/DATA_QUALITY_REPORT.md` | 5757 | `d494df27ffc7f1db90210ccd747ef46d122e8a7e968271e7f56eb91561c05165` |
 | `docs/DEPLOYMENT.md` | 5157 | `95c953cd4c3412fa62c01effaad037cbea8b9dd574ac6635d1ad2704db116726` |
 | `docs/DEVELOPMENT_ROADMAP.md` | 7075 | `a9f953ab6288114f2e48b5e554635e1d8b9e64052998619707289dfc6c1a7f5f` |
-| `docs/DEVELOPMENT_VERIFICATION.md` | 5302 | `01e1297bfcaaf5ca12da876d618a5109ac7d6a5e6153dcb40fd39514af11b28b` |
+| `docs/DEVELOPMENT_VERIFICATION.md` | 5296 | `7b47c2fba2298456aaa97cc284411424169d94b10de5529319dfa31505a0789a` |
 | `docs/EXTERNAL_INTEGRATIONS.md` | 3076 | `5b2dfd634a7f8083a73c6902e60ea32d12c29538f097552c816d362b28eb515c` |
 | `docs/FINAL_QA.md` | 5227 | `833187a984356ccffa49cb583be04743ca33d3afd7f64806b3c54f5d029040be` |
-| `docs/FINAL_UPGRADE_AUDIT.md` | 5213 | `0ccda8d5267d5a0a0235415b9669fc8714f543766520ef600494320d3fb213ad` |
+| `docs/FINAL_UPGRADE_AUDIT.md` | 5207 | `88b68a682dc2d03d0d46f53bfa9751abbd124092b60899e64b36536e1b2b4077` |
 | `docs/KNOWN_LIMITATIONS.md` | 7181 | `ec26e0afe7307efbf4acba483db35ce3b64d15b689cb346e6ad13b895ca93043` |
 | `docs/PROJECT_AUDIT.md` | 8197 | `c5f45e61351c31b4027e3017df250ec558e88b8940a4ec850bf66bd9e34d2a72` |
-| `docs/PUBLICATION_AUDIT.md` | 5525 | `0c923f63721813945e0fb7d392d722557ccfb49c5bceb96192805fa8dc949e92` |
+| `docs/PUBLICATION_AUDIT.md` | 6286 | `9cbadba1c76d733e63b32f0cf8e661a10963b07a0ef5cdae611cc920f6d392f0` |
 | `docs/SECURITY.md` | 7217 | `a72e83fad96f5fe90730150de545f53b20c219bd6af7ddf8b632d6c515322612` |
 | `docs/SEVERITY_CLASSIFICATION.md` | 2471 | `d1c707a51325f0035c951d86cedf96da722f6861c468d767051086be84274779` |
 | `docs/TESTING.md` | 8541 | `4350cbfff40f7cdb5aa11cb620a851b5bfde695b1fad78d3fbb0354b0504fb17` |

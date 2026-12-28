@@ -1,6 +1,6 @@
 # RoadLens publication audit
 
-Date: 2026-12-28. Repository: https://github.com/ChethanJogi/Traffic-Accident-Prediction . Default branch: main. Visibility before publication: public; no visibility or name change requested or made.
+Date: 2026-12-28. Repository: https://github.com/ChethanJogi/RoadLens . Default branch: main. Visibility at initial publication: public. Renamed to RoadLens on 2026-12-28 with visibility unchanged.
 
 ## Scope and history
 
@@ -42,3 +42,13 @@ See PUBLICATION_MANIFEST.md for the final staged file inventory. The final commi
 ## CI portability correction
 
 The first published run (52310133532) reported 38 passed and one failure on Linux; Windows was cancelled by matrix fail-fast. The weather test had used zero as an expired monotonic-clock timestamp, which is incorrect on a runner with less than 900 seconds of uptime. The test now uses a relative expired timestamp and explicitly covers 100-second and 10,000-second uptime. The complete local suite subsequently passed 40/40. Application weather-cache behavior did not need changing. CI matrix fail-fast is disabled so both operating systems report their own results. This follow-up is a normal commit, not amended or force-pushed history.
+
+## Repository rename
+
+On 2026-12-28 the existing repository was renamed to ChethanJogi/RoadLens using GitHub repository settings. Repository ID 1436121714, public visibility, the main default branch and all existing history were preserved. The local origin URL is now https://github.com/ChethanJogi/RoadLens.git and was verified against the existing main commit before the documentation commit.
+
+Description: AI-Powered Geospatial Road Safety Intelligence Platform — Predict. Visualize. Prevent.
+
+Topics: machine-learning, data-science, road-safety, fastapi, geospatial, explainable-ai, data-visualization, python.
+
+Only repository metadata, documentation references and this file inventory changed. Application functionality and deployment were not modified.
