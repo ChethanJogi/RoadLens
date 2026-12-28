@@ -2,14 +2,14 @@
 
 This inventory records every staged file other than this manifest itself. Sizes and SHA-256 hashes describe normalized Git blob bytes, not local CRLF conversions. No local databases, secrets, environments, QA folders or generated ZIPs are included.
 
-Inventoried files: 143. Total bytes: 7,308,588.
+Inventoried files: 143. Total bytes: 7,309,806.
 
 | Path | Bytes | SHA-256 |
 |---|---:|---|
 | `.dockerignore` | 295 | `dcecd027661e3e8118d7167365dd2399560127227371cea156a66393494db90e` |
 | `.env.example` | 1733 | `bc1340da7d7b76f32b3b4065d3e18dd0b3f791b32482234067bea0577b85dffe` |
 | `.gitattributes` | 246 | `5f7331106af559a733ec2ae75c99f5826f85187c6c2d1739cec180dfde203874` |
-| `.github/workflows/ci.yml` | 2373 | `7d39906b980e4b9aba0b356f51c9ac554f1a26aa3fa7dce327e74b6520a916a2` |
+| `.github/workflows/ci.yml` | 2396 | `a38700a3ca17ee956b7915c77b8fa20d0254b11c88449bdd8d1e07582102baf0` |
 | `.gitignore` | 1048 | `32903cb73176d210d2cce35fadbdd530fde3c9391d4ac878d56732179b1c4c74` |
 | `AGENTS.md` | 5816 | `dfd11be98734a23ea6effc2377b44a6c518abafacf156939e73221d99561a432` |
 | `CHANGELOG.md` | 10258 | `e95af83967de4e9358656f6cdb2a4eabf8ca1ae4811cd9c69ee5b23dcaeeda40` |
@@ -67,10 +67,10 @@ Inventoried files: 143. Total bytes: 7,308,588.
 | `docs/FINAL_UPGRADE_AUDIT.md` | 5213 | `0ccda8d5267d5a0a0235415b9669fc8714f543766520ef600494320d3fb213ad` |
 | `docs/KNOWN_LIMITATIONS.md` | 7181 | `ec26e0afe7307efbf4acba483db35ce3b64d15b689cb346e6ad13b895ca93043` |
 | `docs/PROJECT_AUDIT.md` | 8197 | `c5f45e61351c31b4027e3017df250ec558e88b8940a4ec850bf66bd9e34d2a72` |
-| `docs/PUBLICATION_AUDIT.md` | 4855 | `708090ec75004bea14e57a94bf029bfa62b7fc2806ea50f83e524b5b903b0c72` |
+| `docs/PUBLICATION_AUDIT.md` | 5525 | `0c923f63721813945e0fb7d392d722557ccfb49c5bceb96192805fa8dc949e92` |
 | `docs/SECURITY.md` | 7217 | `a72e83fad96f5fe90730150de545f53b20c219bd6af7ddf8b632d6c515322612` |
 | `docs/SEVERITY_CLASSIFICATION.md` | 2471 | `d1c707a51325f0035c951d86cedf96da722f6861c468d767051086be84274779` |
-| `docs/TESTING.md` | 8196 | `8f047e0f977079cf60a03e09a691a3bc0c4889dd9b58c0ad4c01cb4d872c9386` |
+| `docs/TESTING.md` | 8541 | `4350cbfff40f7cdb5aa11cb620a851b5bfde695b1fad78d3fbb0354b0504fb17` |
 | `docs/UI_UX_REVIEW.md` | 25442 | `d2d8d1b4011bdfd1b5ab22dbcf811ab4457c3c9a176007676fa58926970c0f5b` |
 | `docs/WEATHER_TRAFFIC.md` | 3817 | `aaf341f5d5e5e7135851636b672637a66cde7e2af1972d240aae4835f4630ff0` |
 | `docs/licenses/INDIAN-SHAPEFILES-LICENSE.md` | 1055 | `76cc745652593f90c8eb8ada9cfa13750b8398dbeb00123d40d9be3dcb4c98ce` |
@@ -148,4 +148,4 @@ Inventoried files: 143. Total bytes: 7,308,588.
 | `tests/test_api.py` | 22242 | `5bb7530dd0cdf1b189d3c8cccf476c35de46da362a2c99d612eec9f267adf853` |
 | `tests/test_export_project.py` | 1462 | `254453498420dc417dd578cbd7ebd07dafc74d9df8abce96cef94e013f2325b2` |
 | `tests/test_ml.py` | 6652 | `8b8743d9a88223041593736beaf87aee413bbe77189c02d898aae2df043ea7d0` |
-| `tests/test_weather.py` | 1692 | `34013332d431fc64c49ac16343ba3207d44e30106b11d78ad93b2a68fb7a1c8b` |
+| `tests/test_weather.py` | 1872 | `bfe6d9c4e411ee11f2775055a7f4557696d14630cb6a3e18ba95d098da46c614` |

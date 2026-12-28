@@ -38,3 +38,7 @@ The earlier instruction requested a legacy backup, and legacy/pre-roadlens-2026-
 Current accident snapshots end in 2024 and do not validate 2025 forecasts against actual outcomes. District boundaries are older and approximate display/point locations must not be interpreted as crash coordinates. Weather has seven recent past model days rather than arbitrary historical archives; no credential-free live congestion feed is connected. Weather is not used for ML inputs. Severity integration remains blocked by missing usable source dataset/model artifacts. Paid assistant providers and public deployment were not exercised.
 
 See PUBLICATION_MANIFEST.md for the final staged file inventory. The final commit ID and remote confirmation are reported after the push; they are not guessed in this pre-publication audit.
+
+## CI portability correction
+
+The first published run (52310133532) reported 38 passed and one failure on Linux; Windows was cancelled by matrix fail-fast. The weather test had used zero as an expired monotonic-clock timestamp, which is incorrect on a runner with less than 900 seconds of uptime. The test now uses a relative expired timestamp and explicitly covers 100-second and 10,000-second uptime. The complete local suite subsequently passed 40/40. Application weather-cache behavior did not need changing. CI matrix fail-fast is disabled so both operating systems report their own results. This follow-up is a normal commit, not amended or force-pushed history.

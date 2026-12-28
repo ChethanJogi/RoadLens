@@ -74,3 +74,7 @@ Screenshots were captured with the preview browser tool for the login, overview,
 ## Phase 3 verification (2026-12-28)
 
 39 Python tests passed (36 existing + 3 weather). Backend browser suite: 80/80. Weather browser suite: 10/10. Accessibility: 84 existing-page states + 6 weather states, zero findings. Use a workspace-local `--basetemp` on Windows where system temp permissions prevent fixtures. Full details: [Weather and Traffic](WEATHER_TRAFFIC.md).
+
+## Publication CI portability follow-up
+
+The first Linux CI run exposed an expired-cache test which incorrectly assumed system uptime exceeded 15 minutes. The corrected test covers both fresh and long-running hosts using a controlled clock. The local full suite passed 40/40 after the correction; the earlier publication baseline had 39 cases.
