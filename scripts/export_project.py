@@ -13,7 +13,7 @@ ROOT_FILES = (
 )
 SOURCE_TREES = {
     'backend': {'.py'}, 'data_pipeline': {'.py'}, 'scripts': {'.py', '.ps1'},
-    'tests': {'.py', '.mjs', '.csv'}, 'docs': {'.md', '.png'}, 'ml': {'.py', '.json', '.md', '.joblib', '.png'},
+    'tests': {'.py', '.mjs', '.csv', '.json'}, 'docs': {'.md', '.png'}, 'ml': {'.py', '.json', '.md', '.joblib', '.png'},
     'raw': {'.py', '.csv', '.json', '.geojson'}, 'data/metadata': {'.json'},
     'data/raw': {'.csv'}, 'data/processed': {'.csv'}, 'files': {'.csv', '.pdf', '.png'},
     'files/roadlens-site': {'.html', '.css', '.js', '.csv', '.pdf', '.png', '.jpg', '.gif', '.svg'},

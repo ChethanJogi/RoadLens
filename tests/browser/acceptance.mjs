@@ -302,7 +302,7 @@ check('assistant answer cites data', /2024/.test(asst) && /2025/.test(asst) && !
 if (API_MODE) {
   await page.fill('#asstInput', 'What about 2023?');
   await page.click('#asstBtn');
-  await page.locator('.asst-a').last().filter({ hasText: /Udupi, 2023/ }).waitFor();
+  await page.locator('.asst-a').last().filter({ hasText: /2023.*Udupi/ }).waitFor();
   check('assistant answers a historical follow-up using the selected district', await page.locator('.asst-src').last().isVisible());
 }
 

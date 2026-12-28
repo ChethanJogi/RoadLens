@@ -12,6 +12,8 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
+    env:
+      ROADLENS_LLM_ENABLED: "0"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,6 +39,7 @@ jobs:
           node --check files/roadlens-site/data.js
           node --check files/roadlens-site/geo.js
           node --check files/roadlens-site/research-data.js
+          node --check files/roadlens-site/assistant-tools.js
       - name: Verify committed model artifacts reproduce the site data
         run: |
           python -c "from ml.predict import run_deployed_model; d = run_deployed_model(); assert round(float(d['future_baseline'].sum())) == 43062; assert round(float(d['future_lasso'].sum())) == 42699; print('model outputs match')"
@@ -56,3 +59,7 @@ jobs:
           curl --silent --fail --retry 15 --retry-delay 1 --retry-connrefused http://127.0.0.1:18316/api/health > /dev/null
           API_MODE=1 BASE_URL=http://127.0.0.1:18316 node tests/browser/acceptance.mjs
           BASE_URL=http://127.0.0.1:18317 node tests/browser/acceptance.mjs
+
+          API_MODE=1 BASE_URL=http://127.0.0.1:18316 node tests/browser/assistant.mjs
+          BASE_URL=http://127.0.0.1:18317 node tests/browser/assistant.mjs
+          BASE_URL=http://127.0.0.1:18316 node tests/browser/weather.mjs
