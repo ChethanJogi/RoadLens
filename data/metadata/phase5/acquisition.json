@@ -1,0 +1,64 @@
+[
+  {
+    "file": "data/external/stats19/collisions-2023.csv",
+    "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2023.csv",
+    "bytes": 19790001,
+    "sha256": "0c01d4194b4e4c5e1b242a43c633bc30e22cf16e8becca698e63a37f71410cfa",
+    "status": "acquired",
+    "content_type": "text/csv",
+    "reviewed_date": "2026-12-28",
+    "license": "Open Government Licence v3.0",
+    "geography": "Great Britain"
+  },
+  {
+    "file": "data/external/stats19/collisions-2024.csv",
+    "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2024.csv",
+    "bytes": 19208488,
+    "sha256": "32a78f4662e309160f37b1ea2b82017e85e07b62a022d680da7140e88706a17c",
+    "status": "acquired",
+    "content_type": "text/csv",
+    "reviewed_date": "2026-12-28",
+    "license": "Open Government Licence v3.0",
+    "geography": "Great Britain"
+  },
+  {
+    "file": "data/external/stats19/collisions-2025.csv",
+    "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2025.csv",
+    "bytes": 19349153,
+    "sha256": "e699c19bdb82e47e449b6f3381ac87631865f6a31cef118c9955ba80ca870e2b",
+    "status": "acquired",
+    "content_type": "text/csv",
+    "reviewed_date": "2026-12-28",
+    "license": "Open Government Licence v3.0",
+    "geography": "Great Britain"
+  },
+  {
+    "file": "data/external/stats19/data-guide.xlsx",
+    "url": "https://assets.publishing.service.gov.uk/media/6ab2a71d997a4b2950cced58/dft-road-casualty-statistics-road-safety-open-dataset-data-guide-2025.xlsx",
+    "bytes": 85112,
+    "sha256": "51b08606ef3dad1ae5d4c8726241b022fc8e4bbdc910ef0e5cc2fb92b054fc12",
+    "status": "acquired",
+    "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "reviewed_date": "2026-12-28",
+    "license": "Open Government Licence v3.0",
+    "geography": "Great Britain"
+  },
+  {
+    "file": "data/external/bengaluru/btp-2025.csv",
+    "url": "https://data.opencity.in/dataset/94e986d6-7836-4a8e-aa3f-273bee4ea795/resource/cf9acd17-f593-45b6-9b98-d3eab9d81143/download/btp_2025_station_wise.csv",
+    "status": "blocked",
+    "error": "HTTP Error 403: Forbidden",
+    "reviewed_date": "2026-12-28",
+    "license": "Other (Public Domain), per OpenCity dataset page",
+    "geography": "Bengaluru station jurisdictions; comparability not validated because acquisition was blocked"
+  },
+  {
+    "file": "data/external/bengaluru/btp-2024.csv",
+    "url": "https://newdata.opencity.in/dataset/94e986d6-7836-4a8e-aa3f-273bee4ea795/resource/e59bc255-7b94-49df-b934-9b40fb2cc741/download/74e645e3-85d2-4d81-a133-4f346f87fdd6.csv",
+    "status": "blocked",
+    "error": "HTTP Error 403: Forbidden",
+    "reviewed_date": "2026-12-28",
+    "license": "Other (Public Domain), per OpenCity dataset page",
+    "geography": "Bengaluru station jurisdictions; comparability not validated because acquisition was blocked"
+  }
+]

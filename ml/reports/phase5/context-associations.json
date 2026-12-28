@@ -1,0 +1,99 @@
+{
+  "geography": "Great Britain only",
+  "year": 2023,
+  "n": 104258,
+  "weather_rows": [
+    {
+      "weather_code": 1,
+      "collisions": 82029,
+      "fatal": 1241,
+      "serious": 18817,
+      "slight": 61971,
+      "fatal_share_percent": 1.513
+    },
+    {
+      "weather_code": 2,
+      "collisions": 12840,
+      "fatal": 182,
+      "serious": 2935,
+      "slight": 9723,
+      "fatal_share_percent": 1.417
+    },
+    {
+      "weather_code": 3,
+      "collisions": 396,
+      "fatal": 8,
+      "serious": 83,
+      "slight": 305,
+      "fatal_share_percent": 2.02
+    },
+    {
+      "weather_code": 4,
+      "collisions": 977,
+      "fatal": 24,
+      "serious": 270,
+      "slight": 683,
+      "fatal_share_percent": 2.456
+    },
+    {
+      "weather_code": 5,
+      "collisions": 1225,
+      "fatal": 32,
+      "serious": 293,
+      "slight": 900,
+      "fatal_share_percent": 2.612
+    },
+    {
+      "weather_code": 6,
+      "collisions": 42,
+      "fatal": 0,
+      "serious": 12,
+      "slight": 30,
+      "fatal_share_percent": 0.0
+    },
+    {
+      "weather_code": 7,
+      "collisions": 333,
+      "fatal": 7,
+      "serious": 72,
+      "slight": 254,
+      "fatal_share_percent": 2.102
+    },
+    {
+      "weather_code": 8,
+      "collisions": 3081,
+      "fatal": 23,
+      "serious": 594,
+      "slight": 2464,
+      "fatal_share_percent": 0.747
+    },
+    {
+      "weather_code": 9,
+      "collisions": 3335,
+      "fatal": 5,
+      "serious": 362,
+      "slight": 2968,
+      "fatal_share_percent": 0.15
+    }
+  ],
+  "cramers_v": 0.043662765497170686,
+  "chi_square_p_value": 1.2034772929501133e-74,
+  "monthly_reported_collisions": {
+    "1": 8754,
+    "2": 7558,
+    "3": 8183,
+    "4": 7750,
+    "5": 9075,
+    "6": 9750,
+    "7": 9162,
+    "8": 8417,
+    "9": 9017,
+    "10": 9143,
+    "11": 9161,
+    "12": 8288
+  },
+  "interpretation": "Association among police-reported injury collisions only. No weather exposure denominator; not a causal effect or a journey accident risk.",
+  "karnataka_weather_analysis": "Unavailable: local accident data are annual aggregates, not compatible dated collision records. Current weather is not historical weather.",
+  "population_rates": "Unavailable: no verified contemporaneous population denominators matched to the 38 police units.",
+  "spatial_temporal": "District yearly playback remains available; road-segment hotspot inference and cross-border dataset joins are not supported."
+}

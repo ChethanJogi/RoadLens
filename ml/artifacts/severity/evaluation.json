@@ -1,0 +1,629 @@
+{
+  "task": "collision severity conditional on a reported injury collision",
+  "geography": "Great Britain only",
+  "version": "stats19-gb-2023-2025-v1",
+  "selected_model": "random-forest",
+  "validated_for_karnataka": false,
+  "created_at": "2026-12-28T14:19:01.891978+00:00",
+  "source": "UK Department for Transport STATS19 final collision files",
+  "source_url": "https://www.gov.uk/government/statistical-data-sets/road-safety-open-data",
+  "license": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "class_order": [
+    "Fatal",
+    "Serious",
+    "Slight"
+  ],
+  "features": [
+    "first_road_class",
+    "road_type",
+    "light_conditions",
+    "weather_conditions",
+    "road_surface_conditions",
+    "urban_or_rural_area",
+    "speed_limit",
+    "hour_sin",
+    "hour_cos",
+    "month_sin",
+    "month_cos",
+    "weekend"
+  ],
+  "class_weighting": "Inverse-frequency sample weights from training year only; dummy unweighted.",
+  "split": {
+    "training": {
+      "year": 2023,
+      "rows": 104258,
+      "sha256": "0c01d4194b4e4c5e1b242a43c633bc30e22cf16e8becca698e63a37f71410cfa",
+      "class_counts": {
+        "Fatal": 1522,
+        "Serious": 23438,
+        "Slight": 79298
+      },
+      "numeric_missing": {
+        "speed_limit": 0,
+        "hour_sin": 0,
+        "hour_cos": 0,
+        "month_sin": 0,
+        "month_cos": 0,
+        "weekend": 0
+      },
+      "categorical_missing_or_unreported": {
+        "first_road_class": 0,
+        "road_type": 0,
+        "light_conditions": 0,
+        "weather_conditions": 0,
+        "road_surface_conditions": 1064,
+        "urban_or_rural_area": 8
+      }
+    },
+    "validation": {
+      "year": 2024,
+      "rows": 100927,
+      "sha256": "32a78f4662e309160f37b1ea2b82017e85e07b62a022d680da7140e88706a17c",
+      "class_counts": {
+        "Fatal": 1502,
+        "Serious": 23567,
+        "Slight": 75858
+      },
+      "numeric_missing": {
+        "speed_limit": 3,
+        "hour_sin": 0,
+        "hour_cos": 0,
+        "month_sin": 0,
+        "month_cos": 0,
+        "weekend": 0
+      },
+      "categorical_missing_or_unreported": {
+        "first_road_class": 0,
+        "road_type": 0,
+        "light_conditions": 6,
+        "weather_conditions": 0,
+        "road_surface_conditions": 704,
+        "urban_or_rural_area": 0
+      }
+    },
+    "test": {
+      "year": 2025,
+      "rows": 101525,
+      "sha256": "e699c19bdb82e47e449b6f3381ac87631865f6a31cef118c9955ba80ca870e2b",
+      "class_counts": {
+        "Fatal": 1453,
+        "Serious": 25191,
+        "Slight": 74881
+      },
+      "numeric_missing": {
+        "speed_limit": 0,
+        "hour_sin": 0,
+        "hour_cos": 0,
+        "month_sin": 0,
+        "month_cos": 0,
+        "weekend": 0
+      },
+      "categorical_missing_or_unreported": {
+        "first_road_class": 6,
+        "road_type": 0,
+        "light_conditions": 16,
+        "weather_conditions": 0,
+        "road_surface_conditions": 634,
+        "urban_or_rural_area": 0
+      }
+    }
+  },
+  "selection_rule": "Highest 2024 validation macro-F1; 2025 test unopened until selection was frozen. No refit on validation/test.",
+  "validation": {
+    "most-frequent": {
+      "macro_f1": 0.28606499420199677,
+      "per_class": {
+        "Fatal": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1502.0
+        },
+        "Serious": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 23567.0
+        },
+        "Slight": {
+          "precision": 0.7516125516462394,
+          "recall": 1.0,
+          "f1-score": 0.8581949826059904,
+          "support": 75858.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          1502
+        ],
+        [
+          0,
+          0,
+          23567
+        ],
+        [
+          0,
+          0,
+          75858
+        ]
+      ],
+      "log_loss": 8.952791094670186
+    },
+    "decision-tree": {
+      "macro_f1": 0.3207801617475156,
+      "per_class": {
+        "Fatal": {
+          "precision": 0.03318800270615651,
+          "recall": 0.5878828229027963,
+          "f1-score": 0.06282908780418386,
+          "support": 1502.0
+        },
+        "Serious": {
+          "precision": 0.26211374293615486,
+          "recall": 0.1850044553825264,
+          "f1-score": 0.2169100271137534,
+          "support": 23567.0
+        },
+        "Slight": {
+          "precision": 0.7901086899994799,
+          "recall": 0.6008463181206992,
+          "f1-score": 0.6826013703246097,
+          "support": 75858.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          883,
+          250,
+          369
+        ],
+        [
+          7468,
+          4360,
+          11739
+        ],
+        [
+          18255,
+          12024,
+          45579
+        ]
+      ],
+      "log_loss": 1.0448344491544113
+    },
+    "random-forest": {
+      "macro_f1": 0.3352954771948771,
+      "per_class": {
+        "Fatal": {
+          "precision": 0.036648298784221114,
+          "recall": 0.5579227696404794,
+          "f1-score": 0.06877872619829284,
+          "support": 1502.0
+        },
+        "Serious": {
+          "precision": 0.2689011977465322,
+          "recall": 0.24101497857173165,
+          "f1-score": 0.2541955694786306,
+          "support": 23567.0
+        },
+        "Slight": {
+          "precision": 0.7963750043907408,
+          "recall": 0.5977484246882333,
+          "f1-score": 0.682912135907708,
+          "support": 75858.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          838,
+          287,
+          377
+        ],
+        [
+          6670,
+          5680,
+          11217
+        ],
+        [
+          15358,
+          15156,
+          45344
+        ]
+      ],
+      "log_loss": 0.9807400659924669
+    },
+    "extra-trees": {
+      "macro_f1": 0.33473199791441105,
+      "per_class": {
+        "Fatal": {
+          "precision": 0.036604797381680376,
+          "recall": 0.5659121171770972,
+          "f1-score": 0.06876188164866723,
+          "support": 1502.0
+        },
+        "Serious": {
+          "precision": 0.2695182724252492,
+          "recall": 0.2478465651122332,
+          "f1-score": 0.2582285196401335,
+          "support": 23567.0
+        },
+        "Slight": {
+          "precision": 0.7969982510618553,
+          "recall": 0.5887183948957262,
+          "f1-score": 0.6772055924544325,
+          "support": 75858.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          850,
+          284,
+          368
+        ],
+        [
+          6719,
+          5841,
+          11007
+        ],
+        [
+          15652,
+          15547,
+          44659
+        ]
+      ],
+      "log_loss": 0.9871571628088239
+    },
+    "xgboost": {
+      "macro_f1": 0.32558404401759383,
+      "per_class": {
+        "Fatal": {
+          "precision": 0.035903177238157745,
+          "recall": 0.6191744340878829,
+          "f1-score": 0.06787082649151614,
+          "support": 1502.0
+        },
+        "Serious": {
+          "precision": 0.2615667279104727,
+          "recall": 0.26579539186150125,
+          "f1-score": 0.2636641060717668,
+          "support": 23567.0
+        },
+        "Slight": {
+          "precision": 0.8017464171039236,
+          "recall": 0.5398244087637428,
+          "f1-score": 0.6452171994894985,
+          "support": 75858.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          930,
+          263,
+          309
+        ],
+        [
+          7486,
+          6264,
+          9817
+        ],
+        [
+          17487,
+          17421,
+          40950
+        ]
+      ],
+      "log_loss": 1.0053285360336304
+    },
+    "catboost": {
+      "macro_f1": 0.32896959966014705,
+      "per_class": {
+        "Fatal": {
+          "precision": 0.036177851422259044,
+          "recall": 0.6105193075898802,
+          "f1-score": 0.06830794442996015,
+          "support": 1502.0
+        },
+        "Serious": {
+          "precision": 0.2654256248907534,
+          "recall": 0.2577332710994187,
+          "f1-score": 0.2615228950937547,
+          "support": 23567.0
+        },
+        "Slight": {
+          "precision": 0.8014839836040686,
+          "recall": 0.5567639537029714,
+          "f1-score": 0.6570779594567263,
+          "support": 75858.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          917,
+          259,
+          326
+        ],
+        [
+          7358,
+          6074,
+          10135
+        ],
+        [
+          17072,
+          16551,
+          42235
+        ]
+      ],
+      "log_loss": 1.0012306320676745
+    }
+  },
+  "test": {
+    "most-frequent": {
+      "macro_f1": 0.28298735114829804,
+      "per_class": {
+        "Fatal": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1453.0
+        },
+        "Serious": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 25191.0
+        },
+        "Slight": {
+          "precision": 0.7375621768037429,
+          "recall": 1.0,
+          "f1-score": 0.8489620534448942,
+          "support": 74881.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          1453
+        ],
+        [
+          0,
+          0,
+          25191
+        ],
+        [
+          0,
+          0,
+          74881
+        ]
+      ],
+      "log_loss": 9.4592179354803
+    },
+    "decision-tree": {
+      "macro_f1": 0.31683520891959066,
+      "per_class": {
+        "Fatal": {
+          "precision": 0.03064576334453154,
+          "recall": 0.5650378527185134,
+          "f1-score": 0.05813829975569167,
+          "support": 1453.0
+        },
+        "Serious": {
+          "precision": 0.27506104814977145,
+          "recall": 0.1743876781390179,
+          "f1-score": 0.21344929789611777,
+          "support": 25191.0
+        },
+        "Slight": {
+          "precision": 0.7720202845279422,
+          "recall": 0.6058546226679665,
+          "f1-score": 0.6789180291069625,
+          "support": 74881.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          821,
+          229,
+          403
+        ],
+        [
+          7804,
+          4393,
+          12994
+        ],
+        [
+          18165,
+          11349,
+          45367
+        ]
+      ],
+      "log_loss": 1.0454379784086791
+    },
+    "random-forest": {
+      "macro_f1": 0.3308318062444869,
+      "per_class": {
+        "Fatal": {
+          "precision": 0.03418915378569557,
+          "recall": 0.5388850653819683,
+          "f1-score": 0.06429891192773558,
+          "support": 1453.0
+        },
+        "Serious": {
+          "precision": 0.2760788391548896,
+          "recall": 0.23186852447302608,
+          "f1-score": 0.25204971088288597,
+          "support": 25191.0
+        },
+        "Slight": {
+          "precision": 0.7785995197160059,
+          "recall": 0.5975214006223207,
+          "f1-score": 0.6761467959228392,
+          "support": 74881.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          783,
+          297,
+          373
+        ],
+        [
+          7000,
+          5841,
+          12350
+        ],
+        [
+          15119,
+          15019,
+          44743
+        ]
+      ],
+      "log_loss": 0.9840063177923121
+    },
+    "extra-trees": {
+      "macro_f1": 0.33035439719349724,
+      "per_class": {
+        "Fatal": {
+          "precision": 0.03457767073800103,
+          "recall": 0.553337921541638,
+          "f1-score": 0.06508803885853066,
+          "support": 1453.0
+        },
+        "Serious": {
+          "precision": 0.27562970536295195,
+          "recall": 0.23544122901036085,
+          "f1-score": 0.25395534051253504,
+          "support": 25191.0
+        },
+        "Slight": {
+          "precision": 0.7793322174257775,
+          "recall": 0.5906838850976883,
+          "f1-score": 0.672019812209426,
+          "support": 74881.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          804,
+          284,
+          365
+        ],
+        [
+          7101,
+          5931,
+          12159
+        ],
+        [
+          15347,
+          15303,
+          44231
+        ]
+      ],
+      "log_loss": 0.9911085796356784
+    },
+    "xgboost": {
+      "macro_f1": 0.3211654128637947,
+      "per_class": {
+        "Fatal": {
+          "precision": 0.03308611612804058,
+          "recall": 0.5925671025464556,
+          "f1-score": 0.06267287814820206,
+          "support": 1453.0
+        },
+        "Serious": {
+          "precision": 0.2690156834713871,
+          "recall": 0.2539795958874201,
+          "f1-score": 0.26128149630416136,
+          "support": 25191.0
+        },
+        "Slight": {
+          "precision": 0.78274908640925,
+          "recall": 0.5406311347337776,
+          "f1-score": 0.6395418641390206,
+          "support": 74881.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          861,
+          273,
+          319
+        ],
+        [
+          7876,
+          6398,
+          10917
+        ],
+        [
+          17286,
+          17112,
+          40483
+        ]
+      ],
+      "log_loss": 1.0093718767166138
+    },
+    "catboost": {
+      "macro_f1": 0.32382026195183666,
+      "per_class": {
+        "Fatal": {
+          "precision": 0.033846761453396525,
+          "recall": 0.5898141775636614,
+          "f1-score": 0.06401972136107273,
+          "support": 1453.0
+        },
+        "Serious": {
+          "precision": 0.2704247304844785,
+          "recall": 0.24794569489103252,
+          "f1-score": 0.2586978131212724,
+          "support": 25191.0
+        },
+        "Slight": {
+          "precision": 0.7817277999548091,
+          "recall": 0.5544263564856239,
+          "f1-score": 0.6487432513731649,
+          "support": 74881.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          857,
+          270,
+          326
+        ],
+        [
+          7679,
+          6246,
+          11266
+        ],
+        [
+          16784,
+          16581,
+          41516
+        ]
+      ],
+      "log_loss": 1.0047488300793364
+    }
+  },
+  "dependencies": {
+    "scikit-learn": "1.10.0",
+    "xgboost": "3.5.0",
+    "catboost": "1.2.10",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "joblib": "1.6.0"
+  },
+  "python": "3.12.10",
+  "limitations": [
+    "Not validated for India or Karnataka; no transfer claim.",
+    "Only police-reported injury collisions, not all journeys or damage-only events.",
+    "Serious/slight labels are subject to reporting-system changes; raw severity labels used, not adjusted estimates.",
+    "Scores are uncalibrated after class weighting; not individual accident probabilities.",
+    "Associations are not causes; scenario changes are not intervention effects.",
+    "Single temporal validation and test split; spatial external validation remains outstanding."
+  ],
+  "surpassed_dummy": true,
+  "evaluation_completed": true,
+  "prediction_enabled": false,
+  "deployment_review": "Evaluation only. Weak minority-class performance and no Karnataka validation; no operational predictions enabled."
+}

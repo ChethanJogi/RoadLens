@@ -57,3 +57,7 @@ docs/ui-ux-review/
 # Superseded presentation assets; current screenshots are in docs/screenshots
 files/screenshots/
 files/RoadLens AI Bengaluru Risk Dashboard.png
+
+# Reacquirable official research inputs; provenance hashes are committed separately
+data/external/
+catboost_info/

@@ -19,3 +19,9 @@ The three earlier JPEG popup photos had no verifiable provenance. They remain lo
 Python dependencies are installed from `requirements.lock.txt` rather than vendored. Their own upstream package licences apply. Optional externally hosted Swagger UI assets and service-provider names retain their upstream terms.
 
 Direct OpenCity API access encountered a Cloudflare challenge during this review. The public dataset pages indexed by the web research tool explicitly listed Other (Public Domain) for both datasets; that is the licensing evidence used here. This records the publishers' stated metadata, not a claim of ownership over their material.
+
+## Phase 5 separate Great Britain research
+
+Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Source: UK Department for Transport [Road safety open data](https://www.gov.uk/government/statistical-data-sets/road-safety-open-data); the [national data catalog](https://www.data.gov.uk/dataset/cb7ae6f0-4be6-4935-9277-47e5ce24a11f/road-safety-data) explicitly identifies the OGL licence.
+
+The final collision tables for 2023, 2024 and 2025 are acquired separately into ignored `data/external/stats19/` (never mixed with Karnataka tables). Official URLs, checksums, quality profiles and access results are in `data/metadata/phase5/`. The 12-row test fixture `tests/fixtures/stats19-2023-context.csv` contains the first 12 official 2023 rows restricted to the listed non-sensitive fields. It is actual source data, not fabricated cases. The dataset guide supplies `ml/severity/options.json`. All derived metrics, figures and research artifacts retain this attribution; no government endorsement is implied.

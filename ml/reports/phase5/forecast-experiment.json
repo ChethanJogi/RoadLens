@@ -1,0 +1,112 @@
+{
+  "task": "Karnataka count forecasting research",
+  "training_target": 2022,
+  "validation_target": 2023,
+  "untouched_test_target": 2024,
+  "training_rows": 38,
+  "validation_rows": 38,
+  "test_rows": 38,
+  "features": [
+    "lag_crashes",
+    "lag_killed",
+    "lag2_crashes",
+    "prior_growth"
+  ],
+  "validation": {
+    "naive-last-year": {
+      "n": 38,
+      "MAE": 109.42,
+      "RMSE": 219.16,
+      "Bias": -96.79,
+      "R2": 0.938,
+      "MdAPE": 7.26,
+      "WAPE": 9.57
+    },
+    "damped-growth-25pct": {
+      "n": 38,
+      "MAE": 89.79,
+      "RMSE": 184.6,
+      "Bias": -64.74,
+      "R2": 0.956,
+      "MdAPE": 5.42,
+      "WAPE": 7.85
+    },
+    "lag-ridge-1": {
+      "n": 38,
+      "MAE": 156.18,
+      "RMSE": 283.64,
+      "Bias": -83.67,
+      "R2": 0.897,
+      "MdAPE": 8.31,
+      "WAPE": 13.66
+    },
+    "lag-ridge-10": {
+      "n": 38,
+      "MAE": 215.91,
+      "RMSE": 379.15,
+      "Bias": -97.83,
+      "R2": 0.816,
+      "MdAPE": 14.22,
+      "WAPE": 18.89
+    },
+    "lag-ridge-100": {
+      "n": 38,
+      "MAE": 366.55,
+      "RMSE": 598.76,
+      "Bias": -102.97,
+      "R2": 0.54,
+      "MdAPE": 26.49,
+      "WAPE": 32.06
+    }
+  },
+  "test": {
+    "naive-last-year": {
+      "n": 38,
+      "MAE": 62.37,
+      "RMSE": 86.98,
+      "Bias": 9.95,
+      "R2": 0.99,
+      "MdAPE": 4.86,
+      "WAPE": 5.5
+    },
+    "damped-growth-25pct": {
+      "n": 38,
+      "MAE": 71.57,
+      "RMSE": 108.71,
+      "Bias": 33.06,
+      "R2": 0.985,
+      "MdAPE": 6.02,
+      "WAPE": 6.32
+    },
+    "lag-ridge-1": {
+      "n": 38,
+      "MAE": 121.37,
+      "RMSE": 147.76,
+      "Bias": 61.66,
+      "R2": 0.971,
+      "MdAPE": 11.52,
+      "WAPE": 10.71
+    },
+    "lag-ridge-10": {
+      "n": 38,
+      "MAE": 175.82,
+      "RMSE": 250.03,
+      "Bias": 34.66,
+      "R2": 0.918,
+      "MdAPE": 18.66,
+      "WAPE": 15.52
+    },
+    "lag-ridge-100": {
+      "n": 38,
+      "MAE": 351.87,
+      "RMSE": 529.72,
+      "Bias": -23.5,
+      "R2": 0.633,
+      "MdAPE": 26.99,
+      "WAPE": 31.05
+    }
+  },
+  "selected_by_validation": "damped-growth-25pct",
+  "active_model_unchanged": "naive-last-year",
+  "limitation": "No new compatible Karnataka district-year data acquired. One small temporal split, COVID-era training, and no independent 2025 test; no automatic promotion."
+}
