@@ -1,0 +1,23 @@
+# Local container run:
+#   1. create the first admin:  docker compose run --rm api python -m backend.create_admin admin@example.com "Admin"
+#   2. start:                   docker compose up --build
+# Put ROADLENS_ADMIN_EMAIL / ROADLENS_ADMIN_PASSWORD in .env only for the first start,
+# or use the create_admin command above. Do not enable demo mode in production.
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      ROADLENS_ENV: production
+      ROADLENS_DEMO_MODE: "0"
+      ROADLENS_COOKIE_SECURE: "0"   # set to 1 behind HTTPS
+      ROADLENS_DB_PATH: /data/roadlens.db
+      ROADLENS_UPLOADS_DIR: /data/uploads
+      ROADLENS_CORS_ORIGINS: ""
+    volumes:
+      - roadlens_data:/data
+    restart: unless-stopped
+
+volumes:
+  roadlens_data:

@@ -1,0 +1,31 @@
+{
+  "task": "District/unit next-year total crash count forecast",
+  "target": "total_crashes",
+  "features": ["total_crashes", "killed", "injured", "fatal_crashes", "non_fatal_crashes"],
+  "chronological_features": ["total_crashes", "killed"],
+  "feature_availability_note": "2020-2022 source rows have only total_crashes and killed; fatal, non-fatal and injured counts start in 2023. Chronological training therefore uses the 2 available inputs; the 5-input models are evaluated leave-one-out on 2023->2024 only.",
+  "seed": 42,
+  "last_data_year": 2024,
+  "loo_input_year": 2023,
+  "loo_target_year": 2024,
+  "forecast_target_year": 2025,
+  "chronological_transitions": [[2020, 2021], [2021, 2022], [2022, 2023], [2023, 2024]],
+  "selection_metric": "MAE",
+  "selection_split": "chronological_test_2024",
+  "models": {
+    "linear": {"type": "linear", "params": {}},
+    "ridge": {"type": "ridge", "params": {"alpha": 1.0}, "loo_params": {"cv": "RidgeCV logspace(-2,3,30)"}},
+    "lasso": {"type": "lasso", "params": {"alpha": 0.1}, "loo_params": {"cv": 5, "max_iter": 50000}},
+    "poisson": {"type": "poisson", "params": {"alpha": 0.01}},
+    "negative-binomial": {"type": "negative-binomial", "params": {"loglike_method": "nb2", "maxiter": 100}},
+    "random-forest": {"type": "random-forest", "params": {"n_estimators": 500, "max_features": "sqrt"}},
+    "gradient-boosting": {"type": "gradient-boosting", "params": {"n_estimators": 200, "max_depth": 2, "learning_rate": 0.05}}
+  },
+  "time_series_models": ["naive-last-year", "historical-mean", "unit-linear-trend"],
+  "not_installed_on_purpose": {
+    "xgboost": "Not installed. 38 units and at most 3 training years are too few to justify the extra dependency; tree ensembles already underperform the naive baseline.",
+    "lightgbm": "Not installed for the same reason as xgboost.",
+    "catboost": "Not installed for the same reason as xgboost.",
+    "arima_sarimax": "Not used: each unit has at most 5 yearly points, too few for a stable per-unit ARIMA/ETS fit."
+  }
+}

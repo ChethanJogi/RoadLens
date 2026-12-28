@@ -1,0 +1,51 @@
+{
+  "dataset_version": "roadlens-data-2026.12",
+  "latest_data_year": 2024,
+  "station_data_years": "2018-2022",
+  "feature_years": "2023-2024",
+  "forecast_target_year": 2025,
+  "files": [
+    {
+      "file": "data/raw/karnataka_bengaluru_accidents_long.csv",
+      "rows_source": "files/karnataka_bengaluru_accidents_long.csv",
+      "sha256": "728d5b9e5b12ddaebbe098ee87628885f757c8736e630535614ee7b7dbd22221"
+    },
+    {
+      "file": "data/raw/karnataka_bengaluru_accidents_with_features.csv",
+      "rows_source": "files/karnataka_bengaluru_accidents_with_features.csv",
+      "sha256": "cdccdfcab40088864ee5244e135425143fb24eecdaea69f91aa904fd157d4585"
+    },
+    {
+      "file": "data/raw/karnataka_accident_features_long.csv",
+      "rows_source": "files/karnataka_accident_features_long.csv",
+      "sha256": "c188ff82bdb4c075b25b89c08710ed34071584be5dbc80d0eb599eb8ef5c1374"
+    },
+    {
+      "file": "data/raw/karnataka_district_2020_2023.csv",
+      "rows_source": "files/karnataka_district_2020_2023.csv",
+      "sha256": "019ae7a95cbb7a927a623e12229caf59ff0a937d227c07cfb15172da1f46a2e0"
+    },
+    {
+      "file": "data/raw/btp_station_2018_2020.csv",
+      "rows_source": "files/btp_station_2018_2020.csv",
+      "sha256": "22961bfd1a8317c6ec51326e3d30a6a60c25d474823c936a31e25e986dd9334f"
+    },
+    {
+      "file": "data/raw/btp_station_2021_2022.csv",
+      "rows_source": "files/btp_station_2021_2022.csv",
+      "sha256": "42de55dd432e7d45a7202355efab0c1a6dfcf4184745821dc2245012e8d8a4c4"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "model_comparison_results.csv",
+      "sha256": "ed0ca1f92f6c63e5ad233d89f2b8c09a01b3e7ce6a0ccb9a7fa5401d5d4e29dc",
+      "rows": 18
+    },
+    {
+      "file": "model_predictions_2024.csv",
+      "sha256": "9cc9009f5f75d2f20f9206726cd8cd24e28c59b76d9432c06e8171b97b5121fe",
+      "rows": 38
+    }
+  ]
+}

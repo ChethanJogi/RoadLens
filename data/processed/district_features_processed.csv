@@ -1,0 +1,191 @@
+scope,region,zone,year,fatal_crashes,killed,non_fatal_crashes,injured,total_crashes,source,prev_total_crashes,prev_killed,prev_year,yoy_change_pct_known_year,yoy_change_pct
+Karnataka district/unit,Bagalkot,,2020,,389.0,,,781.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Bagalkot,,2021,,343.0,,,802.0,Karnataka State Police (OpenCity),781.0,389.0,2020.0,2.69,2.69
+Karnataka district/unit,Bagalkot,,2022,,379.0,,,900.0,Karnataka State Police (OpenCity),802.0,343.0,2021.0,12.22,12.22
+Karnataka district/unit,Bagalkot,,2023,384.0,402.0,478.0,1183.0,862.0,Karnataka State Police (OpenCity),900.0,379.0,2022.0,-4.22,-4.22
+Karnataka district/unit,Bagalkot,,2024,375.0,400.0,488.0,1151.0,863.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",862.0,402.0,2023.0,0.12,0.12
+Karnataka district/unit,Ballari,,2020,,361.0,,,1005.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Ballari,,2021,,437.0,,,1150.0,Karnataka State Police (OpenCity),1005.0,361.0,2020.0,14.43,14.43
+Karnataka district/unit,Ballari,,2022,,226.0,,,528.0,Karnataka State Police (OpenCity),1150.0,437.0,2021.0,-54.09,-54.09
+Karnataka district/unit,Ballari,,2023,249.0,252.0,326.0,730.0,575.0,Karnataka State Police (OpenCity),528.0,226.0,2022.0,8.9,8.9
+Karnataka district/unit,Ballari,,2024,216.0,228.0,337.0,763.0,553.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",575.0,252.0,2023.0,-3.83,-3.83
+Karnataka district/unit,Belagavi City,,2020,,114.0,,,420.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Belagavi City,,2021,,109.0,,,424.0,Karnataka State Police (OpenCity),420.0,114.0,2020.0,0.95,0.95
+Karnataka district/unit,Belagavi City,,2022,,167.0,,,565.0,Karnataka State Police (OpenCity),424.0,109.0,2021.0,33.25,33.25
+Karnataka district/unit,Belagavi City,,2023,133.0,137.0,423.0,613.0,556.0,Karnataka State Police (OpenCity),565.0,167.0,2022.0,-1.59,-1.59
+Karnataka district/unit,Belagavi City,,2024,130.0,135.0,390.0,638.0,520.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",556.0,137.0,2023.0,-6.47,-6.47
+Karnataka district/unit,Belagavi Dist,,2020,,639.0,,,1600.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Belagavi Dist,,2021,,684.0,,,1697.0,Karnataka State Police (OpenCity),1600.0,639.0,2020.0,6.06,6.06
+Karnataka district/unit,Belagavi Dist,,2022,,746.0,,,1935.0,Karnataka State Police (OpenCity),1697.0,684.0,2021.0,14.02,14.02
+Karnataka district/unit,Belagavi Dist,,2023,753.0,800.0,1333.0,3026.0,2086.0,Karnataka State Police (OpenCity),1935.0,746.0,2022.0,7.8,7.8
+Karnataka district/unit,Belagavi Dist,,2024,704.0,767.0,1235.0,2792.0,1939.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",2086.0,800.0,2023.0,-7.05,-7.05
+Karnataka district/unit,Bengaluru City,,2020,,646.0,,,3233.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Bengaluru City,,2021,,654.0,,,3213.0,Karnataka State Police (OpenCity),3233.0,646.0,2020.0,-0.62,-0.62
+Karnataka district/unit,Bengaluru City,,2022,,772.0,,,3822.0,Karnataka State Police (OpenCity),3213.0,654.0,2021.0,18.95,18.95
+Karnataka district/unit,Bengaluru City,,2023,887.0,915.0,4087.0,4162.0,4974.0,Karnataka State Police (OpenCity),3822.0,772.0,2022.0,30.14,30.14
+Karnataka district/unit,Bengaluru City,,2024,869.0,894.0,3900.0,4022.0,4769.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",4974.0,915.0,2023.0,-4.12,-4.12
+Karnataka district/unit,Bengaluru Dist,,2020,,567.0,,,1850.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Bengaluru Dist,,2021,,519.0,,,1743.0,Karnataka State Police (OpenCity),1850.0,567.0,2020.0,-5.78,-5.78
+Karnataka district/unit,Bengaluru Dist,,2022,,613.0,,,2129.0,Karnataka State Police (OpenCity),1743.0,519.0,2021.0,22.15,22.15
+Karnataka district/unit,Bengaluru Dist,,2023,650.0,694.0,1801.0,2546.0,2451.0,Karnataka State Police (OpenCity),2129.0,613.0,2022.0,15.12,15.12
+Karnataka district/unit,Bengaluru Dist,,2024,726.0,760.0,1844.0,2546.0,2570.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",2451.0,694.0,2023.0,4.86,4.86
+Karnataka district/unit,Bidar,,2020,,233.0,,,1069.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Bidar,,2021,,270.0,,,1086.0,Karnataka State Police (OpenCity),1069.0,233.0,2020.0,1.59,1.59
+Karnataka district/unit,Bidar,,2022,,332.0,,,1136.0,Karnataka State Police (OpenCity),1086.0,270.0,2021.0,4.6,4.6
+Karnataka district/unit,Bidar,,2023,330.0,335.0,767.0,1404.0,1097.0,Karnataka State Police (OpenCity),1136.0,332.0,2022.0,-3.43,-3.43
+Karnataka district/unit,Bidar,,2024,323.0,347.0,737.0,1440.0,1060.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",1097.0,335.0,2023.0,-3.37,-3.37
+Karnataka district/unit,Chamarajanagar,,2020,,156.0,,,529.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Chamarajanagar,,2021,,164.0,,,495.0,Karnataka State Police (OpenCity),529.0,156.0,2020.0,-6.43,-6.43
+Karnataka district/unit,Chamarajanagar,,2022,,197.0,,,604.0,Karnataka State Police (OpenCity),495.0,164.0,2021.0,22.02,22.02
+Karnataka district/unit,Chamarajanagar,,2023,178.0,179.0,497.0,938.0,675.0,Karnataka State Police (OpenCity),604.0,197.0,2022.0,11.75,11.75
+Karnataka district/unit,Chamarajanagar,,2024,234.0,256.0,535.0,1140.0,769.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",675.0,179.0,2023.0,13.93,13.93
+Karnataka district/unit,Chickballapura,,2020,,234.0,,,585.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Chickballapura,,2021,,273.0,,,634.0,Karnataka State Police (OpenCity),585.0,234.0,2020.0,8.38,8.38
+Karnataka district/unit,Chickballapura,,2022,,281.0,,,768.0,Karnataka State Police (OpenCity),634.0,273.0,2021.0,21.14,21.14
+Karnataka district/unit,Chickballapura,,2023,312.0,346.0,628.0,1082.0,940.0,Karnataka State Police (OpenCity),768.0,281.0,2022.0,22.4,22.4
+Karnataka district/unit,Chickballapura,,2024,316.0,339.0,541.0,910.0,857.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",940.0,346.0,2023.0,-8.83,-8.83
+Karnataka district/unit,Chikkamagaluru,,2020,,185.0,,,765.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Chikkamagaluru,,2021,,186.0,,,818.0,Karnataka State Police (OpenCity),765.0,185.0,2020.0,6.93,6.93
+Karnataka district/unit,Chikkamagaluru,,2022,,234.0,,,985.0,Karnataka State Police (OpenCity),818.0,186.0,2021.0,20.42,20.42
+Karnataka district/unit,Chikkamagaluru,,2023,257.0,281.0,753.0,1325.0,1010.0,Karnataka State Police (OpenCity),985.0,234.0,2022.0,2.54,2.54
+Karnataka district/unit,Chikkamagaluru,,2024,239.0,255.0,711.0,1365.0,950.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",1010.0,281.0,2023.0,-5.94,-5.94
+Karnataka district/unit,Chitradurga,,2020,,383.0,,,1484.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Chitradurga,,2021,,398.0,,,1485.0,Karnataka State Police (OpenCity),1484.0,383.0,2020.0,0.07,0.07
+Karnataka district/unit,Chitradurga,,2022,,435.0,,,1722.0,Karnataka State Police (OpenCity),1485.0,398.0,2021.0,15.96,15.96
+Karnataka district/unit,Chitradurga,,2023,441.0,472.0,1309.0,2634.0,1750.0,Karnataka State Police (OpenCity),1722.0,435.0,2022.0,1.63,1.63
+Karnataka district/unit,Chitradurga,,2024,417.0,451.0,1278.0,2439.0,1695.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",1750.0,472.0,2023.0,-3.14,-3.14
+Karnataka district/unit,Dakshina Kannada,,2020,,109.0,,,654.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Dakshina Kannada,,2021,,146.0,,,751.0,Karnataka State Police (OpenCity),654.0,109.0,2020.0,14.83,14.83
+Karnataka district/unit,Dakshina Kannada,,2022,,156.0,,,943.0,Karnataka State Police (OpenCity),751.0,146.0,2021.0,25.57,25.57
+Karnataka district/unit,Dakshina Kannada,,2023,127.0,134.0,770.0,1306.0,897.0,Karnataka State Police (OpenCity),943.0,156.0,2022.0,-4.88,-4.88
+Karnataka district/unit,Dakshina Kannada,,2024,148.0,155.0,705.0,1320.0,853.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",897.0,134.0,2023.0,-4.91,-4.91
+Karnataka district/unit,Davanagere,,2020,,227.0,,,929.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Davanagere,,2021,,258.0,,,977.0,Karnataka State Police (OpenCity),929.0,227.0,2020.0,5.17,5.17
+Karnataka district/unit,Davanagere,,2022,,330.0,,,1053.0,Karnataka State Police (OpenCity),977.0,258.0,2021.0,7.78,7.78
+Karnataka district/unit,Davanagere,,2023,289.0,304.0,792.0,1526.0,1081.0,Karnataka State Police (OpenCity),1053.0,330.0,2022.0,2.66,2.66
+Karnataka district/unit,Davanagere,,2024,287.0,290.0,740.0,1306.0,1027.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",1081.0,304.0,2023.0,-5.0,-5.0
+Karnataka district/unit,Dharwad,,2020,,178.0,,,422.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Dharwad,,2021,,203.0,,,436.0,Karnataka State Police (OpenCity),422.0,178.0,2020.0,3.32,3.32
+Karnataka district/unit,Dharwad,,2022,,250.0,,,472.0,Karnataka State Police (OpenCity),436.0,203.0,2021.0,8.26,8.26
+Karnataka district/unit,Dharwad,,2023,234.0,255.0,281.0,783.0,515.0,Karnataka State Police (OpenCity),472.0,250.0,2022.0,9.11,9.11
+Karnataka district/unit,Dharwad,,2024,186.0,200.0,285.0,788.0,471.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",515.0,255.0,2023.0,-8.54,-8.54
+Karnataka district/unit,Gadag,,2020,,164.0,,,336.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Gadag,,2021,,150.0,,,291.0,Karnataka State Police (OpenCity),336.0,164.0,2020.0,-13.39,-13.39
+Karnataka district/unit,Gadag,,2022,,172.0,,,329.0,Karnataka State Police (OpenCity),291.0,150.0,2021.0,13.06,13.06
+Karnataka district/unit,Gadag,,2023,150.0,170.0,194.0,434.0,344.0,Karnataka State Police (OpenCity),329.0,172.0,2022.0,4.56,4.56
+Karnataka district/unit,Gadag,,2024,149.0,162.0,163.0,472.0,312.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",344.0,170.0,2023.0,-9.3,-9.3
+Karnataka district/unit,Hassan,,2020,,372.0,,,1772.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Hassan,,2021,,432.0,,,1800.0,Karnataka State Police (OpenCity),1772.0,372.0,2020.0,1.58,1.58
+Karnataka district/unit,Hassan,,2022,,477.0,,,1975.0,Karnataka State Police (OpenCity),1800.0,432.0,2021.0,9.72,9.72
+Karnataka district/unit,Hassan,,2023,489.0,502.0,1649.0,2272.0,2138.0,Karnataka State Police (OpenCity),1975.0,477.0,2022.0,8.25,8.25
+Karnataka district/unit,Hassan,,2024,472.0,497.0,1746.0,2377.0,2218.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",2138.0,502.0,2023.0,3.74,3.74
+Karnataka district/unit,Haveri,,2020,,216.0,,,660.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Haveri,,2021,,230.0,,,753.0,Karnataka State Police (OpenCity),660.0,216.0,2020.0,14.09,14.09
+Karnataka district/unit,Haveri,,2022,,284.0,,,835.0,Karnataka State Police (OpenCity),753.0,230.0,2021.0,10.89,10.89
+Karnataka district/unit,Haveri,,2023,258.0,281.0,538.0,1390.0,796.0,Karnataka State Police (OpenCity),835.0,284.0,2022.0,-4.67,-4.67
+Karnataka district/unit,Haveri,,2024,266.0,309.0,564.0,1354.0,830.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",796.0,281.0,2023.0,4.27,4.27
+Karnataka district/unit,Hubballi Dharwad City,,2020,,91.0,,,342.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Hubballi Dharwad City,,2021,,114.0,,,428.0,Karnataka State Police (OpenCity),342.0,91.0,2020.0,25.15,25.15
+Karnataka district/unit,Hubballi Dharwad City,,2022,,111.0,,,518.0,Karnataka State Police (OpenCity),428.0,114.0,2021.0,21.03,21.03
+Karnataka district/unit,Hubballi Dharwad City,,2023,115.0,118.0,429.0,539.0,544.0,Karnataka State Police (OpenCity),518.0,111.0,2022.0,5.02,5.02
+Karnataka district/unit,Hubballi Dharwad City,,2024,100.0,109.0,329.0,460.0,429.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",544.0,118.0,2023.0,-21.14,-21.14
+Karnataka district/unit,K.G.F,,2020,,31.0,,,130.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,K.G.F,,2021,,41.0,,,108.0,Karnataka State Police (OpenCity),130.0,31.0,2020.0,-16.92,-16.92
+Karnataka district/unit,K.G.F,,2022,,49.0,,,154.0,Karnataka State Police (OpenCity),108.0,41.0,2021.0,42.59,42.59
+Karnataka district/unit,K.G.F,,2023,67.0,71.0,136.0,178.0,203.0,Karnataka State Police (OpenCity),154.0,49.0,2022.0,31.82,31.82
+Karnataka district/unit,K.G.F,,2024,68.0,70.0,126.0,204.0,194.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",203.0,71.0,2023.0,-4.43,-4.43
+Karnataka district/unit,Kalaburagi,,2020,,284.0,,,839.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Kalaburagi,,2021,,283.0,,,762.0,Karnataka State Police (OpenCity),839.0,284.0,2020.0,-9.18,-9.18
+Karnataka district/unit,Kalaburagi,,2022,,327.0,,,852.0,Karnataka State Police (OpenCity),762.0,283.0,2021.0,11.81,11.81
+Karnataka district/unit,Kalaburagi,,2023,320.0,360.0,599.0,1153.0,919.0,Karnataka State Police (OpenCity),852.0,327.0,2022.0,7.86,7.86
+Karnataka district/unit,Kalaburagi,,2024,283.0,311.0,558.0,1141.0,841.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",919.0,360.0,2023.0,-8.49,-8.49
+Karnataka district/unit,Kalaburagi City,,2020,,121.0,,,455.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Kalaburagi City,,2021,,127.0,,,454.0,Karnataka State Police (OpenCity),455.0,121.0,2020.0,-0.22,-0.22
+Karnataka district/unit,Kalaburagi City,,2022,,128.0,,,451.0,Karnataka State Police (OpenCity),454.0,127.0,2021.0,-0.66,-0.66
+Karnataka district/unit,Kalaburagi City,,2023,118.0,129.0,376.0,606.0,494.0,Karnataka State Police (OpenCity),451.0,128.0,2022.0,9.53,9.53
+Karnataka district/unit,Kalaburagi City,,2024,115.0,128.0,364.0,575.0,479.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",494.0,129.0,2023.0,-3.04,-3.04
+Karnataka district/unit,Karnataka Railways,,2020,,3.0,,,4.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Karnataka Railways,,2021,,0.0,,,1.0,Karnataka State Police (OpenCity),4.0,3.0,2020.0,-75.0,-75.0
+Karnataka district/unit,Karnataka Railways,,2022,,1.0,,,5.0,Karnataka State Police (OpenCity),1.0,0.0,2021.0,400.0,400.0
+Karnataka district/unit,Karnataka Railways,,2023,1.0,1.0,3.0,4.0,4.0,Karnataka State Police (OpenCity),5.0,1.0,2022.0,-20.0,-20.0
+Karnataka district/unit,Karnataka Railways,,2024,2.0,2.0,0.0,0.0,2.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",4.0,1.0,2023.0,-50.0,-50.0
+Karnataka district/unit,Kodagu,,2020,,66.0,,,387.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Kodagu,,2021,,66.0,,,380.0,Karnataka State Police (OpenCity),387.0,66.0,2020.0,-1.81,-1.81
+Karnataka district/unit,Kodagu,,2022,,68.0,,,448.0,Karnataka State Police (OpenCity),380.0,66.0,2021.0,17.89,17.89
+Karnataka district/unit,Kodagu,,2023,81.0,88.0,463.0,750.0,544.0,Karnataka State Police (OpenCity),448.0,68.0,2022.0,21.43,21.43
+Karnataka district/unit,Kodagu,,2024,83.0,89.0,419.0,710.0,502.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",544.0,88.0,2023.0,-7.72,-7.72
+Karnataka district/unit,Kolar,,2020,,198.0,,,551.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Kolar,,2021,,170.0,,,549.0,Karnataka State Police (OpenCity),551.0,198.0,2020.0,-0.36,-0.36
+Karnataka district/unit,Kolar,,2022,,257.0,,,741.0,Karnataka State Police (OpenCity),549.0,170.0,2021.0,34.97,34.97
+Karnataka district/unit,Kolar,,2023,246.0,255.0,520.0,778.0,766.0,Karnataka State Police (OpenCity),741.0,257.0,2022.0,3.37,3.37
+Karnataka district/unit,Kolar,,2024,264.0,283.0,543.0,749.0,807.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",766.0,255.0,2023.0,5.35,5.35
+Karnataka district/unit,Koppal,,2020,,224.0,,,527.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Koppal,,2021,,232.0,,,600.0,Karnataka State Police (OpenCity),527.0,224.0,2020.0,13.85,13.85
+Karnataka district/unit,Koppal,,2022,,262.0,,,653.0,Karnataka State Police (OpenCity),600.0,232.0,2021.0,8.83,8.83
+Karnataka district/unit,Koppal,,2023,248.0,277.0,400.0,978.0,648.0,Karnataka State Police (OpenCity),653.0,262.0,2022.0,-0.77,-0.77
+Karnataka district/unit,Koppal,,2024,272.0,285.0,391.0,1099.0,663.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",648.0,277.0,2023.0,2.31,2.31
+Karnataka district/unit,Mandya,,2020,,385.0,,,1739.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Mandya,,2021,,406.0,,,1704.0,Karnataka State Police (OpenCity),1739.0,385.0,2020.0,-2.01,-2.01
+Karnataka district/unit,Mandya,,2022,,474.0,,,1978.0,Karnataka State Police (OpenCity),1704.0,406.0,2021.0,16.08,16.08
+Karnataka district/unit,Mandya,,2023,493.0,515.0,1667.0,2620.0,2160.0,Karnataka State Police (OpenCity),1978.0,474.0,2022.0,9.2,9.2
+Karnataka district/unit,Mandya,,2024,503.0,536.0,1598.0,2636.0,2101.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",2160.0,515.0,2023.0,-2.73,-2.73
+Karnataka district/unit,Mangaluru City,,2020,,116.0,,,692.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Mangaluru City,,2021,,130.0,,,797.0,Karnataka State Police (OpenCity),692.0,116.0,2020.0,15.17,15.17
+Karnataka district/unit,Mangaluru City,,2022,,159.0,,,927.0,Karnataka State Police (OpenCity),797.0,130.0,2021.0,16.31,16.31
+Karnataka district/unit,Mangaluru City,,2023,160.0,166.0,848.0,1156.0,1008.0,Karnataka State Police (OpenCity),927.0,159.0,2022.0,8.74,8.74
+Karnataka district/unit,Mangaluru City,,2024,171.0,176.0,852.0,1169.0,1023.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",1008.0,166.0,2023.0,1.49,1.49
+Karnataka district/unit,Mysuru City,,2020,,122.0,,,633.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Mysuru City,,2021,,121.0,,,651.0,Karnataka State Police (OpenCity),633.0,122.0,2020.0,2.84,2.84
+Karnataka district/unit,Mysuru City,,2022,,171.0,,,776.0,Karnataka State Police (OpenCity),651.0,121.0,2021.0,19.2,19.2
+Karnataka district/unit,Mysuru City,,2023,162.0,168.0,791.0,992.0,953.0,Karnataka State Police (OpenCity),776.0,171.0,2022.0,22.81,22.81
+Karnataka district/unit,Mysuru City,,2024,161.0,172.0,969.0,1159.0,1130.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",953.0,168.0,2023.0,18.57,18.57
+Karnataka district/unit,Mysuru Dist,,2020,,382.0,,,1365.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Mysuru Dist,,2021,,361.0,,,1311.0,Karnataka State Police (OpenCity),1365.0,382.0,2020.0,-3.96,-3.96
+Karnataka district/unit,Mysuru Dist,,2022,,482.0,,,1599.0,Karnataka State Police (OpenCity),1311.0,361.0,2021.0,21.97,21.97
+Karnataka district/unit,Mysuru Dist,,2023,439.0,472.0,1297.0,1982.0,1736.0,Karnataka State Police (OpenCity),1599.0,482.0,2022.0,8.57,8.57
+Karnataka district/unit,Mysuru Dist,,2024,449.0,465.0,1594.0,2381.0,2043.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",1736.0,472.0,2023.0,17.68,17.68
+Karnataka district/unit,Raichur,,2020,,294.0,,,635.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Raichur,,2021,,335.0,,,705.0,Karnataka State Police (OpenCity),635.0,294.0,2020.0,11.02,11.02
+Karnataka district/unit,Raichur,,2022,,330.0,,,658.0,Karnataka State Police (OpenCity),705.0,335.0,2021.0,-6.67,-6.67
+Karnataka district/unit,Raichur,,2023,264.0,279.0,366.0,855.0,630.0,Karnataka State Police (OpenCity),658.0,330.0,2022.0,-4.26,-4.26
+Karnataka district/unit,Raichur,,2024,320.0,350.0,370.0,902.0,690.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",630.0,279.0,2023.0,9.52,9.52
+Karnataka district/unit,Ramanagara,,2020,,304.0,,,1251.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Ramanagara,,2021,,274.0,,,1077.0,Karnataka State Police (OpenCity),1251.0,304.0,2020.0,-13.91,-13.91
+Karnataka district/unit,Ramanagara,,2022,,376.0,,,1410.0,Karnataka State Police (OpenCity),1077.0,274.0,2021.0,30.92,30.92
+Karnataka district/unit,Ramanagara,,2023,383.0,421.0,1244.0,1677.0,1627.0,Karnataka State Police (OpenCity),1410.0,376.0,2022.0,15.39,15.39
+Karnataka district/unit,Ramanagara,,2024,409.0,441.0,1178.0,1677.0,1587.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",1627.0,421.0,2023.0,-2.46,-2.46
+Karnataka district/unit,Shivamogga,,2020,,291.0,,,1270.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Shivamogga,,2021,,310.0,,,1275.0,Karnataka State Police (OpenCity),1270.0,291.0,2020.0,0.39,0.39
+Karnataka district/unit,Shivamogga,,2022,,362.0,,,1395.0,Karnataka State Police (OpenCity),1275.0,310.0,2021.0,9.41,9.41
+Karnataka district/unit,Shivamogga,,2023,343.0,368.0,1140.0,2021.0,1483.0,Karnataka State Police (OpenCity),1395.0,362.0,2022.0,6.31,6.31
+Karnataka district/unit,Shivamogga,,2024,360.0,384.0,1139.0,2246.0,1499.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",1483.0,368.0,2023.0,1.08,1.08
+Karnataka district/unit,Tumakuru,,2020,,681.0,,,2127.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Tumakuru,,2021,,635.0,,,2020.0,Karnataka State Police (OpenCity),2127.0,681.0,2020.0,-5.03,-5.03
+Karnataka district/unit,Tumakuru,,2022,,772.0,,,2257.0,Karnataka State Police (OpenCity),2020.0,635.0,2021.0,11.73,11.73
+Karnataka district/unit,Tumakuru,,2023,732.0,783.0,1869.0,2891.0,2601.0,Karnataka State Police (OpenCity),2257.0,772.0,2022.0,15.24,15.24
+Karnataka district/unit,Tumakuru,,2024,741.0,797.0,1897.0,3006.0,2638.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",2601.0,783.0,2023.0,1.42,1.42
+Karnataka district/unit,Udupi,,2020,,193.0,,,990.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Udupi,,2021,,196.0,,,1010.0,Karnataka State Police (OpenCity),990.0,193.0,2020.0,2.02,2.02
+Karnataka district/unit,Udupi,,2022,,245.0,,,1232.0,Karnataka State Police (OpenCity),1010.0,196.0,2021.0,21.98,21.98
+Karnataka district/unit,Udupi,,2023,244.0,253.0,1028.0,1447.0,1272.0,Karnataka State Police (OpenCity),1232.0,245.0,2022.0,3.25,3.25
+Karnataka district/unit,Udupi,,2024,226.0,236.0,990.0,1450.0,1216.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",1272.0,253.0,2023.0,-4.4,-4.4
+Karnataka district/unit,Uttara Kannada,,2020,,217.0,,,891.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Uttara Kannada,,2021,,205.0,,,950.0,Karnataka State Police (OpenCity),891.0,217.0,2020.0,6.62,6.62
+Karnataka district/unit,Uttara Kannada,,2022,,252.0,,,1053.0,Karnataka State Police (OpenCity),950.0,205.0,2021.0,10.84,10.84
+Karnataka district/unit,Uttara Kannada,,2023,233.0,248.0,796.0,1739.0,1029.0,Karnataka State Police (OpenCity),1053.0,252.0,2022.0,-2.28,-2.28
+Karnataka district/unit,Uttara Kannada,,2024,249.0,264.0,725.0,1622.0,974.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",1029.0,248.0,2023.0,-5.34,-5.34
+Karnataka district/unit,Vijayanagara,,2020,,,,,,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Vijayanagara,,2021,,,,,,Karnataka State Police (OpenCity),,,2020.0,,
+Karnataka district/unit,Vijayanagara,,2022,,237.0,,,616.0,Karnataka State Police (OpenCity),,,2021.0,,
+Karnataka district/unit,Vijayanagara,,2023,249.0,274.0,356.0,790.0,605.0,Karnataka State Police (OpenCity),616.0,237.0,2022.0,-1.79,-1.79
+Karnataka district/unit,Vijayanagara,,2024,206.0,222.0,357.0,697.0,563.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",605.0,274.0,2023.0,-6.94,-6.94
+Karnataka district/unit,Vijayapur,,2020,,431.0,,,851.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Vijayapur,,2021,,418.0,,,896.0,Karnataka State Police (OpenCity),851.0,431.0,2020.0,5.29,5.29
+Karnataka district/unit,Vijayapur,,2022,,407.0,,,918.0,Karnataka State Police (OpenCity),896.0,418.0,2021.0,2.46,2.46
+Karnataka district/unit,Vijayapur,,2023,426.0,446.0,599.0,1287.0,1025.0,Karnataka State Police (OpenCity),918.0,407.0,2022.0,11.66,11.66
+Karnataka district/unit,Vijayapur,,2024,423.0,459.0,563.0,1215.0,986.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",1025.0,446.0,2023.0,-3.8,-3.8
+Karnataka district/unit,Yadgir,,2020,,153.0,,,405.0,Karnataka State Police (OpenCity),,,,,
+Karnataka district/unit,Yadgir,,2021,,158.0,,,414.0,Karnataka State Police (OpenCity),405.0,153.0,2020.0,2.22,2.22
+Karnataka district/unit,Yadgir,,2022,,181.0,,,420.0,Karnataka State Police (OpenCity),414.0,158.0,2021.0,1.45,1.45
+Karnataka district/unit,Yadgir,,2023,158.0,170.0,284.0,750.0,442.0,Karnataka State Police (OpenCity),420.0,181.0,2022.0,5.24,5.24
+Karnataka district/unit,Yadgir,,2024,154.0,166.0,285.0,670.0,439.0,"Karnataka State Police, Road Accidents in Karnataka 2024 report",442.0,170.0,2023.0,-0.68,-0.68

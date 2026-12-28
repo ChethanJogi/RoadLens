@@ -1,0 +1,19 @@
+feature_set,model,R2,MAE,RMSE,median_abs_pct_error,WAPE,bias
+Naive baseline,Same as 2023 (previous year),0.99,62.37,86.98,4.86,5.5,9.95
+B: last-year totals only (5),LassoCV,0.98,79.19,125.2,6.12,6.99,13.16
+B: last-year totals only (5),Linear Regression,0.978,79.46,130.01,5.68,7.01,12.87
+B: last-year totals only (5),Ridge Regression,0.978,80.54,130.03,5.86,7.11,15.57
+A: all 43 features,LassoCV,0.982,84.69,117.25,7.8,7.47,3.48
+C: last-year features only (38),LassoCV,0.978,102.27,129.86,8.81,9.03,-5.4
+B: last-year totals only (5),Gradient Boosting,0.819,156.15,371.97,9.09,13.78,-23.15
+B: last-year totals only (5),Random Forest,0.795,161.12,396.35,8.16,14.22,-45.64
+A: all 43 features,Gradient Boosting,0.756,180.45,432.28,10.39,15.92,-49.63
+A: all 43 features,Random Forest,0.744,188.15,442.48,9.96,16.6,-54.55
+C: last-year features only (38),Gradient Boosting,0.736,215.68,449.65,13.53,19.03,-59.03
+C: last-year features only (38),Random Forest,0.712,219.37,469.67,14.02,19.36,-66.9
+A: all 43 features,Ridge Regression,0.277,231.12,743.77,11.42,20.4,-128.05
+C: last-year features only (38),Ridge Regression,0.136,235.41,813.17,9.34,20.77,-125.71
+C: last-year features only (38),Linear Regression,-1.442,547.62,1367.12,19.06,48.32,102.13
+A: all 43 features,Linear Regression,-2.608,662.66,1661.83,35.96,58.48,-251.71
+B: last-year totals only (5),Poisson Regression,-11.06,722.12,3038.36,21.91,63.72,486.92
+B: last-year totals only (5),Negative Binomial Regression,,,,,,

@@ -1,0 +1,265 @@
+{
+ "Adugodi": {
+  "lat": 12.94402,
+  "lon": 77.60889,
+  "q": "Adugodi, Bengaluru",
+  "display": "Adugodi, A Adugodi, Bengaluru South City Corporation, Bengaluru, Bangalore South"
+ },
+ "Airport": {
+  "lat": 12.95147,
+  "lon": 77.67062,
+  "q": "HAL Airport, Bengaluru",
+  "display": "HAL Airport, Airport Arrival Road, Vibhootipura, Bengaluru East City Corporation"
+ },
+ "Ashokanagar": {
+  "lat": 12.94216,
+  "lon": 77.55176,
+  "q": "Ashoka Nagar, Bengaluru",
+  "display": "Sri Ram Nursing Home, Bengaluru Urban, 6th Main Road, T.R Shamanna Nagar, Bengal"
+ },
+ "B.Pura": {
+  "lat": 13.06832,
+  "lon": 77.59101,
+  "q": "Byatarayanapura, Bengaluru",
+  "display": "Byatarayanapura, Bengaluru North City Corporation, Bengaluru, Yelahanka taluku, "
+ },
+ "Banasawadi": {
+  "lat": 13.01416,
+  "lon": 77.65185,
+  "q": "Banaswadi, Bengaluru",
+  "display": "Banaswadi, Bengaluru North City Corporation, Bengaluru, Bangalore East, Bengalur"
+ },
+ "Banashankari": {
+  "lat": 12.92782,
+  "lon": 77.55662,
+  "q": "Banashankari, Bengaluru",
+  "display": "Banashankari, Kathriguppe, Bengaluru West City Corporation, Bengaluru, Bangalore"
+ },
+ "Basavanagudi": {
+  "lat": 12.94173,
+  "lon": 77.5755,
+  "q": "Basavanagudi, Bengaluru",
+  "display": "Basavanagudi, Sunkenahalli, Bengaluru Central City Corporation, Bengaluru, Banga"
+ },
+ "Chamarajapet": {
+  "lat": 12.95776,
+  "lon": 77.56653,
+  "q": "Chamarajpet, Bengaluru",
+  "display": "Chamarajpet, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Ben"
+ },
+ "Chickpet": {
+  "lat": 12.968,
+  "lon": 77.57864,
+  "q": "Chickpet, Bengaluru",
+  "display": "Chickpet Cross, Avenue Road, Mamulpete, Chikkapete, Chickpete, Bengaluru Central"
+ },
+ "Chikjala": {
+  "lat": 13.16792,
+  "lon": 77.63728,
+  "q": "Chikkajala, Bengaluru",
+  "display": "Chikkajala, Yelahanka taluku, Bengaluru Urban, Karnataka, India"
+ },
+ "City Market": {
+  "lat": 12.96089,
+  "lon": 77.57468,
+  "q": "K.R. Market, Bengaluru",
+  "display": "Krishna Rajendra Market, Krishna Rajendra Road, K.R Market, Bengaluru Central Ci"
+ },
+ "Cubbon Park": {
+  "lat": 12.97425,
+  "lon": 77.59219,
+  "q": "Cubbon Park, Bengaluru",
+  "display": "Cubbon Park, Sampangirama Nagar, Bengaluru Central City Corporation, Bengaluru, "
+ },
+ "Devanahalli": {
+  "lat": 13.24835,
+  "lon": 77.71344,
+  "q": "Devanahalli, Bengaluru",
+  "display": "Devanahalli, Devanahalli taluku, Bengaluru North, Karnataka, 562110, India"
+ },
+ "Electronic City": {
+  "lat": 12.84876,
+  "lon": 77.64825,
+  "q": "Electronic City, Bengaluru",
+  "display": "Prime City Apartments, Electronic City, Bengaluru, Bangalore South, Bengaluru Ur"
+ },
+ "F.Town": {
+  "lat": 12.99759,
+  "lon": 77.61367,
+  "q": "Frazer Town, Bengaluru",
+  "display": "Frazer Town, Pulakeshi Nagar, Bengaluru North City Corporation, Bengaluru, Banga"
+ },
+ "H.Grounds": {
+  "lat": 12.98651,
+  "lon": 77.58308,
+  "q": "High Grounds, Bengaluru",
+  "display": "High Grounds, Sampangirama Nagar, Bengaluru Central City Corporation, Bengaluru,"
+ },
+ "HSR Layout": {
+  "lat": 12.91162,
+  "lon": 77.63886,
+  "q": "HSR Layout, Bengaluru",
+  "display": "HSR Layout, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengal"
+ },
+ "Hebbala": {
+  "lat": 13.03822,
+  "lon": 77.5919,
+  "q": "Hebbal, Bengaluru",
+  "display": "Hebbal, Bengaluru North City Corporation, Bengaluru, Bangalore North, Bengaluru "
+ },
+ "HuliMavu": {
+  "lat": 12.87735,
+  "lon": 77.6028,
+  "q": "Hulimavu, Bengaluru",
+  "display": "Hulimavu, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengalur"
+ },
+ "Indiranagar": {
+  "lat": 12.97329,
+  "lon": 77.64047,
+  "q": "Indiranagar, Bengaluru",
+  "display": "Indiranagar, Jogpalya, Bengaluru Central City Corporation, Bengaluru, Bangalore "
+ },
+ "Jalahalli": {
+  "lat": 13.03941,
+  "lon": 77.51974,
+  "q": "Jalahalli, Bengaluru",
+  "display": "Jalahalli, Tumkur Road, Peenya Industrial Area, Peenya, Bengaluru West City Corp"
+ },
+ "Jayanagar": {
+  "lat": 12.92927,
+  "lon": 77.58242,
+  "q": "Jayanagar, Bengaluru",
+  "display": "Jayanagar, Tilak Nagara, Bengaluru South City Corporation, Bengaluru, Bangalore "
+ },
+ "K G Halli": {
+  "lat": 13.0207,
+  "lon": 77.62155,
+  "q": "Kadugondanahalli, Bengaluru",
+  "display": "Kadugondanahalli, K.G.Halli, Bengaluru North City Corporation, Bengaluru, Bangal"
+ },
+ "K.R.Pura": {
+  "lat": 13.00247,
+  "lon": 76.10528,
+  "q": "K.R. Puram, Bengaluru",
+  "display": "Bengaluru - Mangaluru Road, Shareef Colony, Ameer Mohalla, Hassan, Hasana taluk,"
+ },
+ "K.Swamy Lyt.": {
+  "lat": 12.91504,
+  "lon": 77.56789,
+  "q": "Kumaraswamy Layout, Bengaluru",
+  "display": "Kumaraswamy Layout, Bengaluru South City Corporation, Bengaluru, Bangalore South"
+ },
+ "Kamakshipalya": {
+  "lat": 12.98587,
+  "lon": 77.53318,
+  "q": "Kamakshipalya, Bengaluru",
+  "display": "Kamakshipalya, Bengaluru West City Corporation, Bengaluru, Bangalore North, Beng"
+ },
+ "Kengeri": {
+  "lat": 12.91766,
+  "lon": 77.48376,
+  "q": "Kengeri, Bengaluru",
+  "display": "Kengeri, Kengeri Main Road, Kengeri, Bengaluru West City Corporation, Bengaluru,"
+ },
+ "Madivala": {
+  "lat": 12.92189,
+  "lon": 77.61773,
+  "q": "Madiwala, Bengaluru",
+  "display": "Madiwala, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengalur"
+ },
+ "Magadi Road": {
+  "lat": 12.97561,
+  "lon": 77.55536,
+  "q": "Magadi Road, Bengaluru",
+  "display": "Magadi Road, K.P Agrahara, Bengaluru West City Corporation, Bengaluru, Bangalore"
+ },
+ "Malleswaram": {
+  "lat": 13.00274,
+  "lon": 77.57033,
+  "q": "Malleshwaram, Bengaluru",
+  "display": "Malleswaram, Malleshwaram, Bengaluru West City Corporation, Bengaluru, Bangalore"
+ },
+ "Mico layout": {
+  "lat": 12.91299,
+  "lon": 77.60378,
+  "q": "Mico Layout, Bengaluru",
+  "display": "MICO Layout, BTM Layout 2nd Stage, Viswamanava Kuvempu Ward, Bengaluru South Cit"
+ },
+ "Peenya": {
+  "lat": 13.03305,
+  "lon": 77.53322,
+  "q": "Peenya, Bengaluru",
+  "display": "Peenya, Tumkur Road, Peenya Industrial Area, Goragunte Palya, Peenya, Bengaluru "
+ },
+ "RT Nagar": {
+  "lat": 13.02542,
+  "lon": 77.59601,
+  "q": "R.T. Nagar, Bengaluru",
+  "display": "R.T Nagar, Bengaluru North City Corporation, Bengaluru, Bangalore North, Bengalu"
+ },
+ "Rajajinagar": {
+  "lat": 13.00052,
+  "lon": 77.54962,
+  "q": "Rajajinagar, Bengaluru",
+  "display": "Rajajinagar, Chord Road, Nagapura, Mahalakshmipuram, Nagapura, Bengaluru West Ci"
+ },
+ "S.S.Nagar": {
+  "lat": 12.96661,
+  "lon": 77.59251,
+  "q": "Sampangi Rama Nagar, Bengaluru",
+  "display": "Sampangi Rama Nagar Vegetables Market, 6th Cross Road, D'Souza Layout, Shanthala"
+ },
+ "Shivajinagar": {
+  "lat": 12.98553,
+  "lon": 77.60545,
+  "q": "Shivajinagar, Bengaluru",
+  "display": "Shivajinagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Be"
+ },
+ "U.Gate": {
+  "lat": null,
+  "lon": null,
+  "q": "Ulsoor Gate, Bengaluru"
+ },
+ "Ulsoor": {
+  "lat": 12.97788,
+  "lon": 77.62467,
+  "q": "Ulsoor, Bengaluru",
+  "display": "Halasuru, Ulsoor, Bengaluru Central City Corporation, Bengaluru, Bangalore North"
+ },
+ "Upparpet": {
+  "lat": 12.97451,
+  "lon": 77.57496,
+  "q": "Upparpet, Bengaluru",
+  "display": "Upparpet Traffic Police Station, Tank Bund Road, Gandhinagar, Nehru Nagar, Benga"
+ },
+ "Vijayanagar": {
+  "lat": 12.97095,
+  "lon": 77.53739,
+  "q": "Vijayanagar, Bengaluru",
+  "display": "Vijayanagar, Chord Road, M C Layout, Dr. Vishnuvardhan Ward, Bengaluru West City"
+ },
+ "W.Garden": {
+  "lat": 12.94893,
+  "lon": 77.59683,
+  "q": "Wilson Garden, Bengaluru",
+  "display": "Wilson Garden, Hombegowda Nagara, Bengaluru Central City Corporation, Bengaluru,"
+ },
+ "White Field": {
+  "lat": 12.99574,
+  "lon": 77.75795,
+  "q": "Whitefield, Bengaluru",
+  "display": "Whitefield (Kadugodi), SH35, Belathur, Bengaluru East City Corporation, Bengalur"
+ },
+ "Y.Pura": {
+  "lat": 13.01769,
+  "lon": 77.5555,
+  "q": "Yeshwanthpur, Bengaluru",
+  "display": "BMTC Depot 8 (Yeshwanthpura), Subedarpalya, Bengaluru West City Corporation, Ben"
+ },
+ "Yelahanka": {
+  "lat": 13.1007,
+  "lon": 77.59635,
+  "q": "Yelahanka, Bengaluru",
+  "display": "Yelahanka, Yelahanka Old Town, Bengaluru North City Corporation, Bengaluru, Yela"
+ }
+}

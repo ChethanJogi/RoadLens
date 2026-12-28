@@ -1,0 +1,393 @@
+{
+  "tables": {
+    "karnataka_bengaluru_accidents_long.csv": {
+      "file": "files/karnataka_bengaluru_accidents_long.csv",
+      "label": "Merged long table (district/unit + Bengaluru station)",
+      "errors": [],
+      "warnings": [],
+      "missing": {
+        "zone": 190,
+        "fatal_crashes": 114,
+        "killed": 2,
+        "non_fatal_crashes": 114,
+        "injured": 114,
+        "total_crashes": 2
+      },
+      "checks": {
+        "duplicate_rows": 0,
+        "duplicate_keys": 0,
+        "sum_consistency_violations": 0,
+        "rows_without_full_breakdown": 112
+      },
+      "rows": 410,
+      "columns": [
+        "scope",
+        "region",
+        "zone",
+        "year",
+        "fatal_crashes",
+        "killed",
+        "non_fatal_crashes",
+        "injured",
+        "total_crashes",
+        "source"
+      ],
+      "sha256": "728d5b9e5b12ddaebbe098ee87628885f757c8736e630535614ee7b7dbd22221",
+      "years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    },
+    "karnataka_accident_features_long.csv": {
+      "file": "files/karnataka_accident_features_long.csv",
+      "label": "Feature table (cause, junction, vehicle)",
+      "errors": [],
+      "warnings": [],
+      "missing": {
+        "total_injured": 684
+      },
+      "checks": {
+        "duplicate_rows": 0,
+        "duplicate_keys": 0
+      },
+      "rows": 1444,
+      "columns": [
+        "scope",
+        "region",
+        "year",
+        "feature_group",
+        "feature",
+        "feature_label",
+        "accidents",
+        "killed",
+        "grievously_injured",
+        "minor_injured",
+        "total_injured",
+        "source"
+      ],
+      "sha256": "c188ff82bdb4c075b25b89c08710ed34071584be5dbc80d0eb599eb8ef5c1374",
+      "years": [
+        2023,
+        2024
+      ]
+    },
+    "karnataka_bengaluru_accidents_with_features.csv": {
+      "file": "files/karnataka_bengaluru_accidents_with_features.csv",
+      "label": "Merged wide table with 2023/2024 features",
+      "errors": [],
+      "warnings": [],
+      "missing": {
+        "zone": 190,
+        "fatal_crashes": 114,
+        "killed": 2,
+        "non_fatal_crashes": 114,
+        "injured": 114,
+        "total_crashes": 2,
+        "cause_overspeeding_accidents": 334,
+        "cause_drunken_driving_accidents": 334,
+        "cause_wrong_side_accidents": 334,
+        "cause_jumping_red_light_accidents": 334,
+        "cause_mobile_phone_accidents": 336,
+        "junction_t_junction_accidents": 334,
+        "junction_y_junction_accidents": 334,
+        "junction_four_arm_junction_accidents": 334,
+        "junction_staggered_junction_accidents": 334,
+        "junction_roundabout_junction_accidents": 334,
+        "vehicle_motorised_two_wheeler_accidents": 334,
+        "vehicle_autorickshaw_accidents": 334,
+        "vehicle_car_jeep_van_taxi_accidents": 334,
+        "vehicle_bus_accidents": 334,
+        "vehicle_truck_lorry_accidents": 334,
+        "vehicle_e_rickshaw_accidents": 334,
+        "vehicle_bicycle_accidents": 334,
+        "vehicle_pedestrian_accidents": 334,
+        "vehicle_others_accidents": 334,
+        "cause_overspeeding_killed": 334,
+        "cause_drunken_driving_killed": 334,
+        "cause_wrong_side_killed": 334,
+        "cause_jumping_red_light_killed": 334,
+        "cause_mobile_phone_killed": 336,
+        "junction_t_junction_killed": 334,
+        "junction_y_junction_killed": 334,
+        "junction_four_arm_junction_killed": 334,
+        "junction_staggered_junction_killed": 334,
+        "junction_roundabout_junction_killed": 334,
+        "vehicle_motorised_two_wheeler_killed": 334,
+        "vehicle_autorickshaw_killed": 334,
+        "vehicle_car_jeep_van_taxi_killed": 334,
+        "vehicle_bus_killed": 334,
+        "vehicle_truck_lorry_killed": 334,
+        "vehicle_e_rickshaw_killed": 334,
+        "vehicle_bicycle_killed": 334,
+        "vehicle_pedestrian_killed": 334,
+        "vehicle_others_killed": 334
+      },
+      "checks": {
+        "duplicate_rows": 0,
+        "duplicate_keys": 0
+      },
+      "rows": 410,
+      "columns": [
+        "scope",
+        "region",
+        "zone",
+        "year",
+        "fatal_crashes",
+        "killed",
+        "non_fatal_crashes",
+        "injured",
+        "total_crashes",
+        "source",
+        "cause_overspeeding_accidents",
+        "cause_drunken_driving_accidents",
+        "cause_wrong_side_accidents",
+        "cause_jumping_red_light_accidents",
+        "cause_mobile_phone_accidents",
+        "junction_t_junction_accidents",
+        "junction_y_junction_accidents",
+        "junction_four_arm_junction_accidents",
+        "junction_staggered_junction_accidents",
+        "junction_roundabout_junction_accidents",
+        "vehicle_motorised_two_wheeler_accidents",
+        "vehicle_autorickshaw_accidents",
+        "vehicle_car_jeep_van_taxi_accidents",
+        "vehicle_bus_accidents",
+        "vehicle_truck_lorry_accidents",
+        "vehicle_e_rickshaw_accidents",
+        "vehicle_bicycle_accidents",
+        "vehicle_pedestrian_accidents",
+        "vehicle_others_accidents",
+        "cause_overspeeding_killed",
+        "cause_drunken_driving_killed",
+        "cause_wrong_side_killed",
+        "cause_jumping_red_light_killed",
+        "cause_mobile_phone_killed",
+        "junction_t_junction_killed",
+        "junction_y_junction_killed",
+        "junction_four_arm_junction_killed",
+        "junction_staggered_junction_killed",
+        "junction_roundabout_junction_killed",
+        "vehicle_motorised_two_wheeler_killed",
+        "vehicle_autorickshaw_killed",
+        "vehicle_car_jeep_van_taxi_killed",
+        "vehicle_bus_killed",
+        "vehicle_truck_lorry_killed",
+        "vehicle_e_rickshaw_killed",
+        "vehicle_bicycle_killed",
+        "vehicle_pedestrian_killed",
+        "vehicle_others_killed"
+      ],
+      "sha256": "cdccdfcab40088864ee5244e135425143fb24eecdaea69f91aa904fd157d4585",
+      "years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    },
+    "karnataka_district_2020_2023.csv": {
+      "file": "files/karnataka_district_2020_2023.csv",
+      "label": "Source extract: district crashes and deaths 2020-2023",
+      "errors": [],
+      "warnings": [],
+      "missing": {
+        "Sl No": 1,
+        "Road Crashes 2020": 1,
+        "Deaths 2020": 1,
+        "Road Crashes 2021": 1,
+        "Deaths 2021": 1
+      },
+      "checks": {
+        "duplicate_rows": 0,
+        "duplicate_keys": 0
+      },
+      "rows": 39,
+      "columns": [
+        "_id",
+        "Sl No",
+        "District",
+        "Road Crashes 2020",
+        "Deaths 2020",
+        "Road Crashes 2021",
+        "Deaths 2021",
+        "Road Crashes 2022",
+        "Deaths 2022",
+        "Road Crashes 2023",
+        "Deaths 2023"
+      ],
+      "sha256": "019ae7a95cbb7a927a623e12229caf59ff0a937d227c07cfb15172da1f46a2e0"
+    },
+    "btp_station_2018_2020.csv": {
+      "file": "files/btp_station_2018_2020.csv",
+      "label": "Bengaluru station source extract 2018-2020",
+      "errors": [],
+      "warnings": [],
+      "missing": {
+        "Zone": 1
+      },
+      "checks": {
+        "duplicate_rows": 0,
+        "duplicate_keys": 0
+      },
+      "rows": 45,
+      "columns": [
+        "_id",
+        "Zone",
+        "Station",
+        "2018 - Fatal",
+        "2018 - Killed",
+        "2018 - Non-Fatal",
+        "2018 - Injured",
+        "2018 - Total Cases",
+        "2019 - Fatal",
+        "2019 - Killed",
+        "2019 - Non-Fatal",
+        "2019 - Injured",
+        "2019 - Total Cases",
+        "2020 - Fatal",
+        "2020 - Killed",
+        "2020 - Non-Fatal",
+        "2020 - Injured",
+        "2020 - Total Cases"
+      ],
+      "sha256": "22961bfd1a8317c6ec51326e3d30a6a60c25d474823c936a31e25e986dd9334f"
+    },
+    "btp_station_2021_2022.csv": {
+      "file": "files/btp_station_2021_2022.csv",
+      "label": "Bengaluru station source extract 2021-2022",
+      "errors": [],
+      "warnings": [],
+      "missing": {
+        "Zone": 1
+      },
+      "checks": {
+        "duplicate_rows": 0,
+        "duplicate_keys": 0
+      },
+      "rows": 45,
+      "columns": [
+        "_id",
+        "Zone",
+        "Station",
+        "2021 - Fatal",
+        "2021 - Killed",
+        "2021 - Non-Fatal",
+        "2021 - Injured",
+        "2021 - Total Cases",
+        "2022 - Fatal",
+        "2022 - Killed",
+        "2022 - Non-Fatal",
+        "2022 - Injured",
+        "2022 - Total Cases"
+      ],
+      "sha256": "42de55dd432e7d45a7202355efab0c1a6dfcf4184745821dc2245012e8d8a4c4"
+    },
+    "model_comparison_results.csv": {
+      "file": "files/model_comparison_results.csv",
+      "label": "Model comparison results",
+      "errors": [],
+      "warnings": [],
+      "missing": {
+        "R2": 1,
+        "MAE": 1,
+        "RMSE": 1,
+        "median_abs_pct_error": 1,
+        "WAPE": 1,
+        "bias": 1
+      },
+      "checks": {
+        "duplicate_rows": 0,
+        "duplicate_keys": 0
+      },
+      "rows": 18,
+      "columns": [
+        "feature_set",
+        "model",
+        "R2",
+        "MAE",
+        "RMSE",
+        "median_abs_pct_error",
+        "WAPE",
+        "bias"
+      ],
+      "sha256": "ed0ca1f92f6c63e5ad233d89f2b8c09a01b3e7ce6a0ccb9a7fa5401d5d4e29dc"
+    },
+    "model_predictions_2024.csv": {
+      "file": "files/model_predictions_2024.csv",
+      "label": "2024 leave-one-out backtest predictions and 2025 forecasts",
+      "errors": [],
+      "warnings": [],
+      "missing": {},
+      "checks": {
+        "duplicate_rows": 0,
+        "duplicate_keys": 0
+      },
+      "rows": 38,
+      "columns": [
+        "district",
+        "actual_2024_crashes",
+        "pred_baseline_2023",
+        "pred_best_model",
+        "pred_lasso_forecast_2025",
+        "pred_preferred_forecast_2025",
+        "error_best"
+      ],
+      "sha256": "9cc9009f5f75d2f20f9206726cd8cd24e28c59b76d9432c06e8171b97b5121fe"
+    }
+  },
+  "cross_checks": [
+    {
+      "check": "region names match between totals and feature tables",
+      "status": "warn",
+      "detail": {
+        "only_in_totals": [],
+        "only_in_features": [
+          "Kalaburagi city"
+        ]
+      }
+    },
+    {
+      "check": "known name variant: Kalaburagi city",
+      "status": "warn",
+      "detail": "Appears in the feature table with zero counts next to \"Kalaburagi City\". Kept as published; reported, not merged."
+    },
+    {
+      "check": "model input availability by year",
+      "status": "info",
+      "detail": {
+        "years_without_column": {
+          "2020": [
+            "injured",
+            "fatal_crashes",
+            "non_fatal_crashes"
+          ],
+          "2021": [
+            "injured",
+            "fatal_crashes",
+            "non_fatal_crashes"
+          ],
+          "2022": [
+            "injured",
+            "fatal_crashes",
+            "non_fatal_crashes"
+          ]
+        },
+        "note": "2020-2022 rows have only total_crashes and killed. Chronological training uses those two inputs."
+      }
+    }
+  ],
+  "summary": {
+    "tables": 8,
+    "errors": 0,
+    "warnings": 2,
+    "ok": true
+  }
+}

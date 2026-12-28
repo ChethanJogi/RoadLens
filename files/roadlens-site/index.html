@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RoadLens — Traffic Accident Prediction &amp; Analysis</title>
+<meta name="description" content="RoadLens: geospatial road safety intelligence for Karnataka and Bengaluru. Predict. Visualize. Prevent.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 6 44 40 H4 Z' fill='none' stroke='%232fe0c4' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/vendor/leaflet.css">
+<link rel="stylesheet" href="style.css?v=rl10">
+</head>
+<body class="logged-out">
+<a class="skip-link" href="#mainContent">Skip to content</a>
+<!-- ================= LOGIN ================= -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="brand" style="padding:0;border:0">
+        <svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 6 L44 40 H4 Z" fill="none" stroke="#2fe0c4" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M24 17 L34 40 H14 Z" fill="#f5b942"/>
+          <path d="M24 17 L24 40" stroke="#050505" stroke-width="2.4"/>
+          <circle cx="24" cy="27" r="2.4" fill="#2fe0c4"/>
+        </svg>
+        <div>
+          <div class="brand-name">RoadLens</div>
+          <div class="brand-sub">Predict. Visualize. Prevent.</div>
+        </div>
+      </div>
+      <h1>Traffic Accident Prediction &amp; Analysis</h1>
+      <p>Predict. Visualize. Prevent. Karnataka and Bengaluru crash data, a working risk map and honest, explainable models in one dashboard.</p>
+      <ul class="login-points">
+        <li>Interactive risk map with district and station data</li>
+        <li>Model predictions for all 38 districts and units</li>
+        <li>Charts, dataset explorer, reports and data downloads</li>
+      </ul>
+      <div class="login-art">
+        <svg viewBox="0 0 260 90" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="#151515" stroke="#333333" stroke-width="0.8">
+            <rect x="6" y="42" width="22" height="48"/><rect x="32" y="30" width="18" height="60"/>
+            <rect x="54" y="52" width="26" height="38"/><rect x="84" y="22" width="16" height="68"/>
+            <rect x="104" y="40" width="24" height="50"/><rect x="132" y="14" width="20" height="76"/>
+            <rect x="156" y="36" width="26" height="54"/><rect x="186" y="48" width="24" height="42"/>
+            <rect x="214" y="28" width="20" height="62"/><rect x="238" y="46" width="18" height="44"/>
+          </g>
+          <g fill="#2fe0c4" opacity="0.55">
+            <rect x="38" y="40" width="3" height="3"/><rect x="44" y="40" width="3" height="3"/><rect x="88" y="32" width="3" height="3"/>
+            <rect x="137" y="26" width="3" height="3"/><rect x="162" y="46" width="3" height="3"/><rect x="220" y="38" width="3" height="3"/>
+          </g>
+          <path d="M0 80 C50 68 110 62 260 72" fill="none" stroke="#2fe0c4" stroke-width="2" opacity="0.8"/>
+          <path d="M0 86 C60 76 140 72 260 80" fill="none" stroke="#f5b942" stroke-width="1.2" opacity="0.7"/>
+        </svg>
+      </div>
+    </div>
+    <div class="login-form-wrap">
+      <span class="eyebrow" id="loginModeLabel">Demo sign in</span>
+      <h2>Welcome back</h2>
+      <p class="muted small" id="loginModeHelp">Sign in to open the dashboard. Demo accounts are stored only in this browser.</p>
+      <form id="loginForm" autocomplete="off" novalidate>
+        <label class="field-label" for="loginEmail">Email</label>
+        <input class="input" id="loginEmail" type="email" placeholder="name@roadlens.in" autocomplete="off">
+        <label class="field-label" for="loginPassword">Password</label>
+        <input class="input" id="loginPassword" type="password" placeholder="Enter your password" autocomplete="off">
+        <div class="login-error" id="loginError" role="alert"></div>
+        <button class="btn primary login-submit" type="submit">Sign in</button>
+      </form>
+      <button class="btn login-guest" id="guestBtn" type="button">Continue as guest</button>
+      <div class="demo-box">
+        <div class="demo-title">Demo accounts</div>
+        <div class="demo-row">
+          <div><b>User</b><span>user@roadlens.in &middot; user123</span></div>
+          <button class="btn small" type="button" data-demo="user@roadlens.in">Sign in as User</button>
+        </div>
+        <div class="demo-row">
+          <div><b>Admin</b><span>admin@roadlens.in &middot; admin123</span></div>
+          <button class="btn small" type="button" data-demo="admin@roadlens.in">Sign in as Admin</button>
+        </div>
+      </div>
+      <p class="muted small login-foot">Demo only: do not use real passwords. New accounts added by an admin also work in this browser.<br>RoadLens · Geospatial Road Safety Intelligence · Developer: Chethan G Jogi</p>
+    </div>
+  </div>
+</div>
+
+<aside class="sidebar">
+  <button class="side-toggle" id="sideToggle" type="button" aria-label="Collapse or expand the menu" title="Collapse menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <div class="brand">
+    <svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M24 6 L44 40 H4 Z" fill="none" stroke="#2fe0c4" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M24 17 L34 40 H14 Z" fill="#f5b942"/>
+      <path d="M24 17 L24 40" stroke="#050505" stroke-width="2.4"/>
+      <circle cx="24" cy="27" r="2.4" fill="#2fe0c4"/>
+    </svg>
+    <div>
+      <div class="brand-name">RoadLens</div>
+      <div class="brand-sub">Predict. Visualize. Prevent.</div>
+    </div>
+  </div>
+
+  <nav class="nav" aria-label="Main navigation" tabindex="0">
+    <div class="nav-group">Workspace</div>
+    <button class="nav-item" data-view="overview">
+      <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Overview</span>
+    </button>
+    <button class="nav-item active" data-view="map">
+      <svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5A7 7 0 1 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6" fill="#050505"/></svg>
+      <span>Intelligence Map</span>
+    </button>
+    <button class="nav-item" data-view="analytics">
+      <svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 5-8 4 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Accident Analytics</span>
+    </button>
+    <button class="nav-item" data-view="compare">
+      <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>District Comparison</span>
+    </button>
+    <button class="nav-item" data-view="risk">
+      <svg viewBox="0 0 24 24"><path d="M12 4 3 20h18z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 16.6v.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Risk &amp; Hotspots</span>
+    </button>
+    <div class="nav-group">AI &amp; Machine Learning</div>
+    <button class="nav-item" data-view="predict">
+      <svg viewBox="0 0 24 24"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="16" y="3" width="4" height="17" rx="1"/></svg>
+      <span>Accident Predictions</span>
+    </button>
+    <button class="nav-item" data-view="xai">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M9.4 9.6a2.7 2.7 0 1 1 4 2.4c-.8.5-1.3 1-1.3 1.9M12 16.8v.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <span>Explainable AI</span>
+    </button>
+    <button class="nav-item" data-view="whatif">
+      <svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span>What-If Simulator</span>
+    </button>
+    <button class="nav-item" data-view="lab">
+      <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A1.8 1.8 0 0 0 6 21h12a1.8 1.8 0 0 0 1.5-2.5L14 9V3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M7.5 15h9" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>
+      <span>ML Intelligence Lab</span>
+    </button>
+    <button class="nav-item" data-view="assistant">
+      <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <span>RoadLens Assistant</span>
+    </button>
+    <div class="nav-group">Data &amp; Research</div>
+    <button class="nav-item" data-view="explorer">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M3 9h18M3 14h18M9 4v16" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span>Dataset Explorer</span>
+    </button>
+    <button class="nav-item" data-view="reports">
+      <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Reports &amp; Insights</span>
+    </button>
+    <button class="nav-item" data-view="research">
+      <svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M5 17a3 3 0 0 1 3-3h11" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>
+      <span>Research &amp; Methodology</span>
+    </button>
+    <div class="nav-group">System</div>
+    <button class="nav-item" data-view="admin" id="navAdmin" style="display:none">
+      <svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="M9 12l2 2 4-4" fill="none" stroke="#050505" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Administration</span>
+    </button>
+    <button class="nav-item" data-view="weather"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg><span>Weather &amp; Traffic</span></button>
+    <button class="nav-item" data-view="settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <div class="side-promo">
+    <div class="promo-text">Safer Roads<br>Smarter Cities</div>
+    <svg viewBox="0 0 220 90" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="#151515" stroke="#333333" stroke-width="0.8">
+        <rect x="6" y="42" width="22" height="48"/><rect x="32" y="30" width="18" height="60"/>
+        <rect x="54" y="52" width="26" height="38"/><rect x="84" y="22" width="16" height="68"/>
+        <rect x="104" y="40" width="24" height="50"/><rect x="132" y="14" width="20" height="76"/>
+        <rect x="156" y="36" width="26" height="54"/><rect x="186" y="48" width="24" height="42"/>
+      </g>
+      <g fill="#2fe0c4" opacity="0.55">
+        <rect x="38" y="40" width="3" height="3"/><rect x="44" y="40" width="3" height="3"/><rect x="38" y="50" width="3" height="3"/>
+        <rect x="88" y="32" width="3" height="3"/><rect x="93" y="44" width="3" height="3"/><rect x="137" y="26" width="3" height="3"/>
+        <rect x="143" y="38" width="3" height="3"/><rect x="162" y="46" width="3" height="3"/><rect x="110" y="52" width="3" height="3"/>
+      </g>
+      <path d="M0 80 C50 68 110 62 220 72" fill="none" stroke="#2fe0c4" stroke-width="2" opacity="0.8"/>
+      <path d="M0 86 C60 76 140 72 220 80" fill="none" stroke="#f5b942" stroke-width="1.2" opacity="0.7"/>
+    </svg>
+  </div>
+</aside>
+
+<div class="app">
+  <header class="topbar">
+    <div class="title-block">
+      <h1>Traffic Accident Prediction &amp; Analysis</h1>
+      <p>Using Machine Learning and Data Visualization</p>
+    </div>
+    <div class="top-controls">
+      <button class="pill-select theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <span>Light</span>
+      </button>
+      <label class="pill-select">
+        <svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5A7 7 0 1 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6" fill="#050505"/></svg>
+        <select id="areaSelect" aria-label="Map area">
+          <option value="karnataka">Karnataka, India</option>
+          <option value="bengaluru">Bengaluru City</option>
+        </select>
+      </label>
+      <span class="pill-static">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Data year 2024
+      </span>
+      <div class="user-box">
+        <div class="avatar" title="Signed in account">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        </div>
+        <div class="user-meta">
+          <b id="userName">Guest</b>
+          <span id="userRole">Not signed in</span>
+        </div>
+        <button class="btn small" id="logoutBtn" type="button">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" tabindex="-1">
+    <!-- ================= OVERVIEW ================= -->
+    <section id="view-overview" class="view">
+      <div class="notice" id="noticeOverview" hidden></div>
+      <div class="hero">
+        <div>
+          <span class="eyebrow">Karnataka • 2020–2024</span>
+          <h2>Road safety, from data to decisions.</h2>
+          <p>Explore district crash records, a working risk map, and a model that predicts next-year crashes from last year's totals. All numbers come from Karnataka State Police and Bengaluru Traffic Police tables.</p>
+          <div class="hero-actions">
+            <button class="btn primary" data-goto="map">Open risk map</button>
+            <button class="btn" data-goto="predict">See the model</button>
+            <button class="btn" data-goto="reports">Download data</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-label">2024 at a glance</div>
+          <div class="hero-big">43,062</div>
+          <div class="hero-card-sub">crashes recorded across 38 districts and units</div>
+          <div class="hero-mini">
+            <div><b>12,390</b><span>people killed</span></div>
+            <div><b>52,591</b><span>people injured</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-row" id="overviewKpis"></div>
+      <p id="overviewDataStatus" class="muted small" role="status" hidden></p>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head"><h3>What the data says</h3><span class="chip">Key findings</span></div>
+          <ul class="findings">
+            <li><b>Crashes peaked in 2023.</b> They rose from 34,178 in 2020 to 43,440 in 2023, then slipped 0.9% to 43,062 in 2024.</li>
+            <li><b>Deaths kept rising.</b> People killed went from 9,760 in 2020 to 12,390 in 2024.</li>
+            <li><b>Over speeding is the main violation.</b> It is tied to 39,070 crashes (90.7% of all crashes) in 2024.</li>
+            <li><b>Two-wheelers and pedestrians are most at risk.</b> They appear in 44.7% and 18.0% of 2024 crashes.</li>
+            <li><b>T-junctions are the top junction type.</b> They account for 36.5% of junction crashes.</li>
+            <li><b>The 2024 model is simple.</b> Last year's totals predict the next year well. The "same as last year" rule still beats every trained model.</li>
+          </ul>
+        </div>
+        <div class="card model-glance">
+          <div class="card-head"><h3>Model at a glance</h3><span class="chip teal">Lasso regression</span></div>
+          <div class="glance-grid">
+            <div class="glance-box"><b>0.98</b><span>R² (leave-one-out)</span></div>
+            <div class="glance-box"><b>79</b><span>average error (crashes)</span></div>
+            <div class="glance-box"><b>6.1%</b><span>median error</span></div>
+            <div class="glance-box"><b>38</b><span>districts tested</span></div>
+          </div>
+          <p class="muted">Test: predict each district's 2024 crashes from its 2023 totals, leaving one district out at a time.</p>
+          <div class="callout warn">The baseline "same as last year" scores R² 0.99 and an average error of 62 crashes. It is still the best result. The trained model does not beat it.</div>
+          <button class="btn small" data-goto="predict">Compare all models</button>
+        </div>
+      </div>
+
+      <div class="explore-grid">
+        <button class="explore-card" data-goto="map">
+          <span class="explore-ic teal">◉</span>
+          <b>Risk Map</b>
+          <p>District risk from the model, crash size, hotspots and Bengaluru stations. Click any area for details.</p>
+        </button>
+        <button class="explore-card" data-goto="analytics">
+          <span class="explore-ic amber">▤</span>
+          <b>Analytics</b>
+          <p>Charts for state trends, coastal districts, top stations and cause/junction/vehicle splits.</p>
+        </button>
+        <button class="explore-card" data-goto="reports">
+          <span class="explore-ic blue">⤓</span>
+          <b>Data &amp; Reports</b>
+          <p>Merged tables, feature table, model results and the chart PDF.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= RISK MAP ================= -->
+    <section id="view-map" class="view active">
+      <div class="notice" id="noticeMap" hidden></div>
+      <div class="kpi-row" id="mapKpis"></div>
+
+      <div class="dash-grid">
+        <div class="card map-card">
+          <div class="map-head">
+            <div>
+              <h3>Accident Risk Map</h3>
+              <span class="muted small">Click a district, hotspot or station for a recent record card and the full profile. Hover for quick facts. Search or change the colour to explore.</span>
+            </div>
+            <div class="segmented" id="modeToggle" role="group" aria-label="Data mode">
+              <button class="seg-btn active" data-mode="historical">Historical (Observed)</button>
+              <button class="seg-btn" data-mode="forecast">2024 Backtest (Predicted)</button>
+            </div>
+          </div>
+          <div class="map-tools">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <input id="mapSearch" class="input" placeholder="Search a district, unit or station (e.g. Mysuru, Yelahanka)" autocomplete="off" aria-label="Search the map">
+              <div class="search-results" id="searchResults" hidden></div>
+            </div>
+            <label class="pill-select map-metric">
+              <select id="metricSelect" aria-label="Colour districts by">
+                <option value="risk">Colour: Risk band</option>
+                <option value="crashes2024">Colour: Total crashes 2024</option>
+                <option value="predicted2024">Colour: 2024 backtest (predicted)</option>
+                <option value="predicted2025">Colour: 2025 forecast (preferred: same as 2024)</option>
+                <option value="change">Colour: Change vs 2023 (%)</option>
+                <option value="fatal2024">Colour: Fatal crashes 2024</option>
+                <option value="killed2024">Colour: People killed 2024</option>
+                <option value="injured2024">Colour: People injured 2024</option>
+              </select>
+            </label>
+            <button class="btn small" id="mapTimeline" type="button" aria-pressed="false">Play crash history</button>
+            <label class="pill-select map-metric">
+              <select id="baseSelect" aria-label="Base map style">
+                <option value="dark">Base: Dark</option>
+                <option value="streets">Base: Roads &amp; street names</option>
+                <option value="satellite">Base: Satellite</option>
+              </select>
+            </label>
+            <button class="btn small" id="resetMapBtn" type="button">Reset view</button>
+            <button class="btn small" id="fullMapBtn" type="button">Full screen</button>
+          </div>
+          <div class="map-wrap">
+            <div id="map"></div>
+            <div class="map-boxes">
+            <div class="map-overlay layers" id="layerBox">
+              <button class="ov-title ov-toggle" type="button" data-ov-toggle aria-expanded="true"><span>Map Layers</span><i class="ov-caret"></i></button>
+              <div class="ov-body">
+                <label><input type="checkbox" data-layer="risk" checked><span class="tick"></span>Risk / colour map</label>
+                <label><input type="checkbox" data-layer="hist" checked><span class="tick"></span>Crash size circles (30)</label>
+                <label><input type="checkbox" data-layer="hotspots" checked><span class="tick"></span>Accident hotspots (12)</label>
+                <label><input type="checkbox" data-layer="heat"><span class="tick"></span>Crash heat (approx. points)</label>
+                <label><input type="checkbox" data-layer="blackspots"><span class="tick"></span>Top 10 stations by fatal crashes</label>
+                <label><input type="checkbox" data-layer="labels" checked><span class="tick"></span>Area names</label>
+                <label><input type="checkbox" data-layer="roads" checked><span class="tick"></span>Roads &amp; names</label>
+                <label><input type="checkbox" data-layer="stations" checked><span class="tick"></span>Bengaluru stations (44)</label>
+                <div class="ov-note">Heat periods: state view = district totals, 2024. City zoom = station totals, 2018–2022. Different periods, do not compare directly. Top 10 stations = rank by fatal crashes, not an official blackspot list.</div>
+              </div>
+            </div>
+            <div class="map-overlay legend" id="mapLegend" role="region" aria-label="Map legend" tabindex="0"></div>
+            </div>
+            <div class="map-note">District boundaries: 2011 Census set (30 districts). Points are approximate OpenStreetMap locations. Heat layer uses district 2024 totals at state view and station 2018–2022 totals at city zoom. Click a mark for a recent record card. Photos in cards are illustrations, not real crash photos.</div>
+          </div>
+        </div>
+
+        <aside class="card detail-panel" id="detailPanel" tabindex="0" aria-label="Selected district details"></aside>
+      </div>
+
+      <div class="bottom-grid">
+        <div class="card">
+          <div class="card-head"><h3>Crash Severity, 2024</h3><span class="chip">Observed</span></div>
+          <div id="severityDonut" class="donut-wrap"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Crash Trend, 2020–2024</h3><span class="chip">Karnataka</span></div>
+          <div id="trendChart" class="trend-wrap"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Model Performance</h3><span class="chip teal">Lasso</span></div>
+          <div id="modelPerf"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PREDICT ================= -->
+    <section id="view-predict" class="view">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Model &amp; Predictions</span>
+          <h2>Predict crashes by district</h2>
+          <p>The best trained model is a <b>Lasso regression</b>. It uses only last year's totals: total crashes, people killed, people injured, fatal crashes and non-fatal crashes. It predicts the next year's total crashes. The <b>preferred forecast</b> is the simple previous-year rule ("same as last year"), because no trained model beats it in chronological testing.</p>
+          <p class="muted small">Latest data year: 2024 · Forecast target: 2025 (untested) · Station data: 2018–2022</p>
+        </div>
+      </div>
+
+      <div class="two-col predict-top">
+        <div class="card">
+          <div class="card-head"><h3>Try the model</h3><span class="chip">2024 backtest</span></div>
+          <label class="field-label" for="predictSelect">Pick a district or unit</label>
+          <select id="predictSelect" class="select"></select>
+          <div id="predictResult" class="predict-result"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>How the test works</h3><span class="chip teal">Leave-one-out</span></div>
+          <ol class="steps">
+            <li><b>Input:</b> a district's 2023 totals (crashes, killed, injured, fatal, non-fatal).</li>
+            <li><b>Target:</b> the same district's 2024 total crashes.</li>
+            <li><b>Test:</b> train on 37 districts, predict the one left out. Repeat for all 38.</li>
+            <li><b>Compare:</b> score each model with R², MAE (average error in crashes), RMSE and median error %.</li>
+          </ol>
+          <div class="callout">R² is high mainly because Bengaluru is very large. MAE and median error % are the better guides here.</div>
+          <div class="callout warn">The "same as last year" baseline is still the best result in both tests: the 2024 leave-one-out backtest and the chronological rolling-origin test (test years 2022–2024). No trained model beats it on this small dataset, so the preferred 2025 forecast is the baseline.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Model comparison</h3><span class="chip">Sorted by average error</span></div>
+        <div class="table-wrap"><table class="data-table" id="modelTable"></table></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>2024 backtest for all 38 districts and units</h3><span class="chip">Lasso model · leave-one-out</span></div>
+        <p class="muted small" style="margin-bottom:10px">The 2024 column is a backtest: each district is predicted by a model trained on the other 37. The preferred 2025 forecast is the previous-year baseline (same as 2024 recorded crashes), kept because no trained model beats it. The Lasso 2025 column is the research model trained on the 2023 to 2024 pairs and applied to 2024 totals. Both are untested: this release has no comparable 2025 district totals. Latest data year: 2024 · Forecast target: 2025.</p>
+        <div class="table-wrap"><table class="data-table" id="districtTable"></table></div>
+      </div>
+    </section>
+
+    <!-- ================= ANALYTICS ================= -->
+    <section id="view-analytics" class="view">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Data Visualization</span>
+          <h2>Charts and splits</h2>
+          <p>All charts come from the merged accident files. Click any chart to open it larger, or download the PDF from the Reports page.</p>
+        </div>
+      </div>
+
+      <div class="chart-grid">
+        <figure class="card chart-card">
+          <img src="assets/01_karnataka_crash_trend.png" loading="lazy" decoding="async" alt="Karnataka crash and death trend 2020 to 2024" tabindex="0" role="button" title="Click to enlarge">
+          <figcaption><b>Crash trend.</b> Crashes peaked in 2023 at 43,440. Deaths rose every year to 12,390 in 2024.</figcaption>
+        </figure>
+        <figure class="card chart-card">
+          <img src="assets/02_coastal_districts.png" loading="lazy" decoding="async" alt="Coastal Karnataka crashes and deaths by district" tabindex="0" role="button" title="Click to enlarge">
+          <figcaption><b>Coastal districts.</b> Dakshina Kannada, including Mangaluru City, has the most coastal crashes and deaths.</figcaption>
+        </figure>
+        <figure class="card chart-card">
+          <img src="assets/03_top_bengaluru_stations.png" loading="lazy" decoding="async" alt="Top Bengaluru traffic police stations by crashes 2018 to 2022" tabindex="0" role="button" title="Click to enlarge">
+          <figcaption><b>Top Bengaluru stations.</b> Yelahanka, K.R. Pura and Kamakshipalya lead for 2018–2022.</figcaption>
+        </figure>
+        <figure class="card chart-card">
+          <img src="assets/04_cause_junction_vehicle_2024.png" loading="lazy" decoding="async" alt="Cause, junction and vehicle splits for 2024" tabindex="0" role="button" title="Click to enlarge">
+          <figcaption><b>Cause, junction and vehicle.</b> Over speeding is 90.7% of all crashes. T-junctions are 36.5% of junction crashes. Two-wheelers are 44.7% of all crashes.</figcaption>
+        </figure>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>2024 splits at a glance</h3><span class="chip">KSP feature tables</span></div>
+        <div class="split-grid" id="splitCards"></div>
+      </div>
+    </section>
+
+    <!-- ================= REPORTS ================= -->
+    <section id="view-reports" class="view">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Open Data</span>
+          <h2>Downloads, method and limits</h2>
+          <p>Use these files for your own analysis, or to check the numbers on this site.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Download files</h3><span class="chip teal">CSV / PDF</span></div>
+        <div class="dl-grid">
+          <a class="dl" href="downloads/karnataka_bengaluru_accidents_with_features.csv" download><b>Merged table with features</b><span>410 rows, 48 columns (CSV)</span></a>
+          <a class="dl" href="downloads/karnataka_bengaluru_accidents_long.csv" download><b>Merged long table</b><span>410 rows, 10 columns (CSV)</span></a>
+          <a class="dl" href="downloads/karnataka_accident_features_long.csv" download><b>Feature table (long)</b><span>1,444 rows for cause, junction, vehicle (CSV)</span></a>
+          <a class="dl" href="downloads/model_comparison_results.csv" download><b>Model comparison results</b><span>All tested models and scores (CSV)</span></a>
+          <a class="dl" href="downloads/model_predictions_2024.csv" download><b>2024 backtest predictions</b><span>Actual vs leave-one-out predicted per district (CSV)</span></a>
+          <a class="dl" href="downloads/accident_charts.pdf" download><b>All charts</b><span>Four charts in one file (PDF)</span></a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Printable reports</h3><span class="chip teal">Print / Save as PDF</span></div>
+        <div class="report-controls">
+          <div>
+            <label class="field-label" for="reportKind">Report</label>
+            <select id="reportKind" class="select">
+              <option value="karnataka">Karnataka accident summary, 2024</option>
+              <option value="bengaluru">Bengaluru summary, 2018–2024</option>
+              <option value="compare">District comparison (top 10 and bottom 10)</option>
+              <option value="trend">Historical trend, 2020–2024</option>
+              <option value="model">Model evaluation report</option>
+              <option value="explain">Prediction explanation report</option>
+              <option value="quality">Dataset quality report</option>
+            </select>
+          </div>
+          <button class="btn primary" id="reportBtn" type="button">Build report</button>
+        </div>
+        <div id="reportOut" class="report-sheet" hidden></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head"><h3>Method</h3></div>
+          <ul class="findings">
+            <li><b>Data:</b> Karnataka district/unit crash totals for 2020–2024, and Bengaluru traffic police station totals for 2018–2022.</li>
+            <li><b>Features:</b> cause, junction and vehicle tables from the KSP 2023 and 2024 reports add 19 categories per district.</li>
+            <li><b>Model:</b> Lasso regression with 5 inputs from the previous year. Alpha is chosen by 5-fold cross-validation inside the training data.</li>
+            <li><b>Evaluation:</b> leave-one-district-out cross-validation on 38 districts, predicting 2024 from 2023. The 2024 predictions shown on the site are these leave-one-out predictions, so each district is scored by a model that never saw it. A chronological rolling-origin test (test years 2022–2024, inputs available in all years: total crashes and people killed) is the closer check of future performance; the naive baseline wins there too.</li>
+            <li><b>Risk score:</b> percentile rank of the model's 2024 leave-one-out predictions across the 38 units. It is a relative score, not a probability.</li>
+            <li><b>2025 forecast:</b> the <b>preferred</b> forecast is the previous-year baseline (same as 2024), because no trained model beats it. The Lasso research model, retrained on the 2023 to 2024 pairs and applied to the 2024 totals, gives a second forecast shown next to it. Both are untested with wide uncertainty, not backtests. Latest data year: 2024 · Forecast target: 2025.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Limits to keep in mind</h3></div>
+          <ul class="findings">
+            <li><b>Yearly totals only.</b> The files are district aggregates, not accident-level records.</li>
+            <li><b>No population adjustment.</b> Risk reflects the size of a district, not its population. The source files have no district population counts, so crashes per lakh people are not shown.</li>
+            <li><b>Small sample.</b> Only two years have the feature columns (2023 and 2024), so the model has one forecast step and 38 examples.</li>
+            <li><b>Same-year features are circular.</b> Cause, junction and vehicle counts are parts of the same year's crashes. They are not used as model inputs.</li>
+            <li><b>Do not double count.</b> "Bengaluru City" is one district unit and 44 police stations in another table. "Mangaluru City" is inside Dakshina Kannada.</li>
+            <li><b>Old map boundaries.</b> The boundary file has 30 districts (2011). Vijayanagara is shown inside Ballari, and city units share their parent district polygon.</li>
+            <li><b>Approximate points.</b> Station and hotspot dots use OpenStreetMap locality centres. They are not exact police station or junction coordinates.</li>
+            <li><b>2020 is low</b> because of COVID-19 travel limits.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Sources</h3></div>
+        <ul class="findings" id="sourcesList"></ul>
+        <p class="muted small">Made for a student research project: "Traffic Accident Prediction and Analysis Using Machine Learning and Data Visualization".</p>
+      </div>
+    </section>
+
+    <!-- ================= DISTRICT COMPARISON ================= -->
+    <section id="view-compare" class="view">
+      <div class="page-head">
+        <span class="eyebrow">Workspace</span>
+        <h2>District comparison</h2>
+        <p>Compare two districts or units side by side for 2024. Numbers are recorded KSP totals, the model backtest and the 2025 forecast. No population adjustment is possible because the data has no population counts.</p>
+      </div>
+      <div class="card">
+        <div class="cmp-controls">
+          <div><label class="field-label" for="cmpA">Area A</label><select id="cmpA" class="select"></select></div>
+          <div><label class="field-label" for="cmpB">Area B</label><select id="cmpB" class="select"></select></div>
+        </div>
+        <div id="compareOut"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Top 10 and bottom 10 by recorded crashes, 2024</h3><span class="chip">38 units</span></div>
+        <div id="compareRank"></div>
+      </div>
+    </section>
+
+    <!-- ================= RISK & HOTSPOTS ================= -->
+    <section id="view-risk" class="view">
+      <div class="page-head">
+        <span class="eyebrow">Workspace</span>
+        <h2>Risk &amp; hotspots</h2>
+        <p>The risk score is a percentile rank of the model's 2024 backtest predictions across 38 units. It is a relative score, not a probability. "High" means high within Karnataka.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head"><h3>How the risk score is built</h3><span class="chip">Relative, not probability</span></div>
+          <ul class="findings">
+            <li><b>Predict first.</b> For each unit, a Lasso model trained on the other 37 predicts 2024 crashes from 2023 totals.</li>
+            <li><b>Rank the predictions.</b> The lowest predicted unit gets 0.00, the highest gets 1.00.</li>
+            <li><b>Bands:</b> High ≥ 0.70, Medium 0.40–0.70, Low below 0.40. 12 units are High, 11 Medium, 15 Low.</li>
+            <li><b>Limit:</b> because risk reflects district size, the large units rank high. This is not crashes per person.</li>
+          </ul>
+          <div class="callout warn">Use the band to sort units for review, not to claim that one district is more dangerous than another per trip or per person.</div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>High-risk hotspots</h3><span class="chip">12 areas</span></div>
+          <div id="hotspotList" class="hotspot-list"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>All 38 units by risk score</h3><span class="chip">2024 backtest</span></div>
+        <div class="table-wrap"><table class="data-table" id="riskTable"></table></div>
+        <div class="dp-note">Backtest = leave-one-out Lasso prediction for 2024. Forecast 2025 = full model applied to 2024 totals; untested.</div>
+      </div>
+    </section>
+
+    <!-- ================= EXPLAINABLE AI ================= -->
+    <section id="view-xai" class="view">
+      <div class="page-head">
+        <span class="eyebrow">AI &amp; Machine Learning</span>
+        <h2>Explainable AI</h2>
+        <p>The deployed Lasso model is a weighted sum, so the explanation is exact arithmetic: prediction = intercept + sum of (coefficient × scaled input). It shows what the model did, not what causes crashes in real life.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head"><h3>Global model weights</h3><span class="chip teal" id="xaiVersion"></span></div>
+          <div id="xaiGlobal"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Explain one prediction</h3><span class="chip">Local</span></div>
+          <label class="field-label" for="xaiSelect">Pick a district or unit</label>
+          <select id="xaiSelect" class="select"></select>
+          <div id="xaiOut"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>What the explanation does and does not say</h3></div>
+        <ul class="findings">
+          <li><b>Zero weight means unused.</b> Lasso set killed, injured, fatal and non-fatal crashes to zero. The model ignores them. That does not mean they are not important for road safety.</li>
+          <li><b>Backtest vs full model.</b> Backtest predictions come from the leave-one-out model. This explanation comes from the full model trained on all 38 units. Both are shown with labels.</li>
+          <li><b>Association, not cause.</b> A positive weight on last year's crashes means more crashes last year gives a higher prediction. It is not proof of what causes crashes.</li>
+          <li><b>Model version.</b> The explanation belongs to the exact model version shown above. If the model changes, the weights change.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= WHAT-IF SIMULATOR ================= -->
+    <section id="view-whatif" class="view">
+      <div class="page-head">
+        <span class="eyebrow">AI &amp; Machine Learning</span>
+        <h2>What-If Simulator</h2>
+        <p>Change the inputs the model uses and see how its prediction moves. This is hypothetical scenario analysis, not a road safety guarantee.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head"><h3>Scenario inputs</h3><span class="chip" id="wiVersion"></span></div>
+          <label class="field-label" for="whatifUnit">District or unit</label>
+          <select id="whatifUnit" class="select"></select>
+          <p class="muted small" style="margin:12px 0 8px">Inputs are last year's totals. The starting point is the unit's recorded 2024 totals, which gives the Lasso research forecast for 2025. Edit any value and the scenario prediction updates. The simulator runs the Lasso research model, not the preferred baseline forecast.</p>
+          <div class="wi-grid">
+            <div><label class="field-label" for="wiCrashes">Total crashes, previous year</label><input class="input" id="wiCrashes" type="number" min="0" step="1" inputmode="numeric"></div>
+            <div><label class="field-label" for="wiKilled">People killed, previous year <span class="wi-zero">no model effect</span></label><input class="input wi-dim" id="wiKilled" type="number" min="0" step="1" inputmode="numeric"></div>
+            <div><label class="field-label" for="wiInjured">People injured, previous year <span class="wi-zero">no model effect</span></label><input class="input wi-dim" id="wiInjured" type="number" min="0" step="1" inputmode="numeric"></div>
+            <div><label class="field-label" for="wiFatal">Fatal crashes, previous year <span class="wi-zero">no model effect</span></label><input class="input wi-dim" id="wiFatal" type="number" min="0" step="1" inputmode="numeric"></div>
+            <div><label class="field-label" for="wiNonfatal">Non-fatal crashes, previous year <span class="wi-zero">no model effect</span></label><input class="input wi-dim" id="wiNonfatal" type="number" min="0" step="1" inputmode="numeric"></div>
+          </div>
+          <div class="form-foot"><button class="btn small" id="wiReset" type="button">Reset to recorded 2024 values</button></div>
+          <div class="callout">Only <b>total crashes</b> changes the prediction in this model. Lasso gave the other four inputs a weight of zero, so they are dimmed and marked "no model effect". They still must be valid counts, and <b>fatal + non-fatal must equal total crashes</b>. All inputs must be whole numbers of 0 or more. A scenario is not calculated while validation fails, and a warning appears when a value is outside the 2023 training range.</div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Scenario result</h3><span class="chip teal">Hypothetical</span></div>
+          <div id="whatifOut"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ML INTELLIGENCE LAB ================= -->
+    <section id="view-lab" class="view">
+      <div class="page-head">
+        <span class="eyebrow">AI &amp; Machine Learning</span>
+        <h2>ML Intelligence Lab</h2>
+        <p>Evaluation details for the deployed models and the alternatives that were tested. Training runs in the Python package (<code>python3 -m ml.train</code>), not in the browser, and writes model artifacts, reports and a model registry. A new model is never promoted automatically. The preferred forecast is the previous-year baseline; the Lasso model is the best trained model and powers the explanations and the What-If Simulator.</p>
+      </div>
+      <div id="labTop"></div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head"><h3>Actual vs backtest prediction, 2024</h3><span class="chip">38 units</span></div>
+          <div id="labScatter"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Error summary</h3><span class="chip">Backtest errors</span></div>
+          <div id="labErrors"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Chronological rolling-origin test</h3><span class="chip">Test years 2022, 2023, 2024</span></div>
+        <p class="muted small" style="margin-bottom:10px">This is the closer test of future performance. Each model is fitted only on earlier year steps and tested on the next year. Inputs: total crashes and people killed, the only columns present in every year (2020–2022 rows have no fatal, non-fatal or injured breakdown). Hyperparameters are fixed, with no tuning on the test year. MAE, RMSE and bias are in crashes; WAPE is the weighted absolute percentage error.</p>
+        <div class="table-wrap"><table class="data-table" id="labChrono"></table></div>
+        <div class="dp-note">The naive baseline (same as last year) has the lowest 2024 test MAE and stays the preferred forecast. Full report: <code>ml/reports/MODEL_EVALUATION.md</code>.</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>All tested models, 2023 → 2024 leave-one-out</h3><span class="chip">Sorted by MAE</span></div>
+        <div class="table-wrap"><table class="data-table" id="labTable"></table></div>
+        <div class="dp-note">Every trained model is scored against the naive baseline (same as last year). The baseline still has the lowest error. This is a cross-sectional test across 38 units, so it is not proof of future performance.</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>District-wise errors</h3><span class="chip">Largest absolute errors first</span></div>
+        <div class="table-wrap"><table class="data-table" id="labResiduals"></table></div>
+      </div>
+      <div class="callout warn">Training and promotion are not available in this static demo: there is no backend running. Run <code>python3 -m ml.train</code> to retrain and update the registry, then rebuild the site data. In backend mode, training is an admin API job and never replaces the active model automatically.</div>
+    </section>
+
+    <!-- ================= ROADLENS ASSISTANT ================= -->
+    <section id="view-assistant" class="view">
+      <div class="page-head">
+        <span class="eyebrow">AI &amp; Machine Learning</span>
+        <h2>RoadLens Assistant</h2>
+        <p>A deterministic question-and-answer tool. It reads the datasets loaded on this site and answers fixed query types with real numbers. No language model is connected, so it cannot invent answers. If it does not understand a question, it says so.</p>
+      </div>
+      <div class="card">
+        <div class="asst-chips" id="asstChips"></div>
+        <form class="asst-form" id="asstForm" autocomplete="off">
+          <input class="input" id="asstInput" maxlength="500" placeholder="Ask: Which districts recorded the most accidents? Compare Udupi and Dakshina Kannada" aria-label="Ask the assistant">
+          <button class="btn primary" type="submit" id="asstBtn">Ask</button>
+        </form>
+        <div id="asstOut" class="asst-out" aria-live="polite"></div>
+        <div class="dp-note">Answers cite the dataset and period they come from. Historical records, backtests and forecasts are always labelled separately. This assistant does not use a paid AI service and needs no API key.</div>
+      </div>
+    </section>
+
+    <!-- ================= DATASET EXPLORER ================= -->
+    <section id="view-explorer" class="view">
+      <div class="page-head">
+        <span class="eyebrow">Data &amp; Research</span>
+        <h2>Dataset Explorer</h2>
+        <p>Search, filter, sort and export the tables behind the dashboard. Missing values are shown as a dash, not as zero.</p>
+      </div>
+      <div class="card">
+        <div class="ex-controls">
+          <div><label class="field-label" for="exDataset">Dataset</label><select id="exDataset" class="select"></select></div>
+          <div><label class="field-label" for="exSearch">Search any column</label><input class="input" id="exSearch" placeholder="e.g. Mysuru, 2024, over speeding" autocomplete="off"></div>
+          <div><label class="field-label" for="exYear">Year</label><select id="exYear" class="select"></select></div>
+          <div><label class="field-label" for="exGroup">Feature group</label><select id="exGroup" class="select"><option value="">All groups</option><option value="cause">Cause</option><option value="junction">Junction</option><option value="vehicle">Vehicle</option></select></div>
+        </div>
+        <details class="ex-cols" id="exColsWrap"><summary>Choose columns</summary><div id="exCols" class="ex-cols-body"></div></details>
+        <div class="ex-meta"><span id="exInfo" class="muted small" aria-live="polite"></span><button class="btn small" id="exExport" type="button">Export filtered CSV</button></div>
+        <div class="table-wrap ex-table-wrap" role="region" aria-label="Dataset results" tabindex="0"><table class="data-table" id="exTable"></table></div>
+        <div class="ex-pager" id="exPager"></div>
+      </div>
+    </section>
+
+    <!-- ================= RESEARCH & METHODOLOGY ================= -->
+    <section id="view-research" class="view">
+      <div class="page-head">
+        <span class="eyebrow">Data &amp; Research</span>
+        <h2>Research &amp; Methodology</h2>
+        <p>RoadLens is a student research project: "Traffic Accident Prediction and Analysis Using Machine Learning and Data Visualization" by Chethan G Jogi. This page explains how the results are made.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head"><h3>Objectives</h3></div>
+          <ul class="findings">
+            <li>Collect and merge Karnataka and Bengaluru road accident statistics into clean tables.</li>
+            <li>Visualize crashes, deaths, causes, junctions and vehicles on charts and a map.</li>
+            <li>Test whether machine learning predicts next-year district crashes better than a naive rule.</li>
+            <li>Explain each prediction in plain arithmetic and state limits honestly.</li>
+          </ul>
+          <div class="card-head" style="margin-top:16px"><h3>Data sources</h3></div>
+          <ul class="findings">
+            <li><b>Karnataka State Police</b> district and unit totals 2020–2024, and cause, junction and vehicle tables for 2023 and 2024, via OpenCity.</li>
+            <li><b>Bengaluru Traffic Police</b> station tables 2018–2022, via OpenCity.</li>
+            <li><b>Boundaries:</b> 30-district 2011 Census shapefile (datta07/INDIAN-SHAPEFILES).</li>
+            <li><b>Points:</b> approximate OpenStreetMap locality centres. Basemap tiles from Esri.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Method</h3></div>
+          <ul class="findings">
+            <li><b>Preprocessing:</b> merge sources by scope, region and year; normalise names; check duplicates, negative values and totals; keep missing values blank.</li>
+            <li><b>Features:</b> five previous-year totals for the model. Same-year causes, junctions and vehicles are used for analysis only, never as model inputs.</li>
+            <li><b>Models:</b> previous-year baseline, historical mean, per-unit linear trend, Linear, Ridge, Lasso, Poisson, Negative Binomial, Random Forest and Gradient Boosting, on three feature sets. XGBoost, LightGBM, CatBoost and ARIMA were not used: too few rows per unit and year.</li>
+            <li><b>Validation:</b> leave-one-unit-out on 38 units (2023 → 2024) and a chronological rolling-origin test (test years 2022, 2023, 2024, fitted only on earlier year steps). Scaling and feature selection fit inside each training fold, so no leakage.</li>
+            <li><b>Model choice:</b> the active forecast model is chosen by chronological test MAE. No trained model beats the previous-year baseline, so the baseline is the preferred forecast. The Lasso model is kept as the best trained model for explanations.</li>
+            <li><b>Metrics:</b> R², MAE, RMSE, median absolute percentage error, WAPE and bias. R² is not called accuracy.</li>
+            <li><b>Explainable AI:</b> exact linear contributions for Lasso, with intercept and per-input push. Zero-weight inputs are shown as unused.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head"><h3>Limitations</h3></div>
+          <ul class="findings">
+            <li>Yearly aggregates only; two feature years; 38 units; one forecast step.</li>
+            <li>No population or vehicle counts, so no rates per person or per vehicle.</li>
+            <li>The naive baseline beats every trained model. RoadLens says so on every model page and keeps it as the preferred forecast.</li>
+            <li>2020–2022 rows only have crashes and people killed; fatal, non-fatal and injured counts start in 2023. The chronological test is limited to two inputs.</li>
+            <li>Map uses 2011 boundaries; city units share parent district polygons; points are approximate.</li>
+            <li>Demo sign-in is browser-only and not secure for public use.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Ethics and future work</h3></div>
+          <ul class="findings">
+            <li><b>Ethics:</b> no personal data is stored; aggregated public statistics only. Do not use risk bands to blame or shame an area.</li>
+            <li><b>Honesty:</b> no fake accuracy, no fake AI answers, no invented live traffic.</li>
+            <li><b>Next:</b> add more years and population data, road-segment data, and connect the frontend to the FastAPI backend for secure sign-in and admin. Poisson and negative-binomial models are tested and do not beat the baseline.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SETTINGS ================= -->
+    <section id="view-weather" class="view">
+      <div class="card" style="padding:20px"><h2>Weather &amp; Traffic Intelligence</h2>
+      <p>Modelled weather at approximate district representative points. Weather does not affect RoadLens accident predictions.</p>
+      <label for="weatherDistrict">Mapped district</label> <select id="weatherDistrict"></select>
+      <button class="btn small" id="weatherLoad" type="button">Load weather</button>
+      <label for="weatherLayer">Map layer</label> <select id="weatherLayer"><option value="temperature_2m">Temperature</option><option value="rain">Rainfall</option><option value="relative_humidity_2m">Humidity</option><option value="wind_speed_10m">Wind speed</option></select>
+      <p id="weatherStatus" role="status" aria-live="polite">Weather requires the backend and an internet connection. Offline demo remains available.</p>
+      <div id="weatherMap" style="height:360px;max-width:100%" aria-label="Weather representative points map"></div>
+      <div id="weatherOut"></div>
+      <p>Traffic congestion: unavailable. No verified credential-free live congestion feed is integrated.</p>
+      <p><a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo</a> &middot; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Values are reformatted for display. Forecasts and recent past model data are not certified observations.</p></div>
+    </section>
+    <section id="view-settings" class="view">
+      <div class="page-head">
+        <span class="eyebrow">System</span>
+        <h2>Settings</h2>
+        <p>Display preferences are saved in this browser only.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head"><h3>Appearance</h3></div>
+          <div class="set-row"><span>Theme</span>
+            <div class="segmented" id="themeSeg" role="group" aria-label="Theme">
+              <button class="seg-btn" type="button" data-theme="dark">Dark</button>
+              <button class="seg-btn" type="button" data-theme="light">Light</button>
+              <button class="seg-btn" type="button" data-theme="system">System</button>
+            </div>
+          </div>
+          <div class="set-row"><span>Sidebar</span>
+            <label class="set-check"><input type="checkbox" id="setSide"> Start with the menu collapsed</label>
+          </div>
+          <div class="form-foot"><button class="btn small" id="resetUi" type="button">Reset display settings</button><span class="muted small" id="setMsg"></span></div>
+          <div class="dp-note">"System" follows your device setting for light or dark mode.</div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Data and model</h3><span class="chip" id="setVersion"></span></div>
+          <ul class="findings" id="setInfo"></ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>About RoadLens</h3></div>
+        <p class="muted small">RoadLens — Predict. Visualize. Prevent. Geospatial road safety intelligence for Karnataka and Bengaluru. Student research project: "Traffic Accident Prediction and Analysis Using Machine Learning and Data Visualization" by Chethan G Jogi. RoadLens gives no guarantee of accident prevention or safe navigation.</p>
+      </div>
+    </section>
+
+    <!-- ================= ADMIN ================= -->
+    <section id="view-admin" class="view">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Admin only</span>
+          <h2>Admin panel</h2>
+          <p id="adminIntro">Manage demo accounts, publish a dashboard notice and review recent activity. Everything is stored in this browser only.</p>
+        </div>
+      </div>
+
+      <div class="two-col admin-top">
+        <div class="card">
+          <div class="card-head"><h3>Accounts</h3><span class="chip teal" id="accountCount"></span></div>
+          <div class="table-wrap"><table class="data-table" id="usersTable"></table></div>
+          <div class="admin-form">
+            <h4>Add an account</h4>
+            <div class="form-grid">
+              <div><label class="field-label" for="newName">Name</label><input class="input" id="newName" placeholder="e.g. Analyst One"></div>
+              <div><label class="field-label" for="newEmail">Email</label><input class="input" id="newEmail" placeholder="name@roadlens.in"></div>
+              <div><label class="field-label" for="newPassword">Password</label><input class="input" id="newPassword" type="password" autocomplete="new-password"></div>
+              <div><label class="field-label" for="newRole">Role</label><select class="select" id="newRole"><option value="user">User</option><option value="admin">Admin</option></select></div>
+            </div>
+            <div class="form-foot"><button class="btn primary small" id="addUserBtn" type="button">Add account</button><span class="muted small" id="userMsg"></span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Dashboard notice</h3><span class="chip">Shown to all users</span></div>
+          <p class="muted small" style="margin-bottom:10px">Write a short message for the Overview and Risk Map pages. Leave it empty to hide it.</p>
+          <textarea class="input textarea" id="noticeText" rows="4" placeholder="Example: Data updated for 2024. Reports close on Friday."></textarea>
+          <div class="form-foot"><button class="btn primary small" id="saveNoticeBtn" type="button">Save notice</button><span class="muted small" id="noticeMsg"></span></div>
+          <div id="adminNoticeStorage" class="callout">Accounts and the notice are saved in this browser's local storage. They do not sync to a server.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Activity log</h3><span class="chip">Latest first</span></div>
+        <div class="table-wrap"><table class="data-table" id="logTable"></table></div>
+        <div class="form-foot"><button class="btn small" id="clearLogBtn" type="button">Clear log</button><span class="muted small" id="logMsg"></span></div>
+      </div>
+
+      <div id="serverMaintenance" class="card" hidden>
+        <div class="card-head"><h3>Datasets and model jobs</h3><button id="refreshMaintenance" class="btn small" type="button">Refresh</button></div>
+        <p id="maintenanceStatus" class="muted small" role="status"></p>
+        <div class="two-col"><div><h4>Dataset validation</h4><ul id="reviewDatasets" class="findings"></ul></div>
+        <div><h4>Training jobs</h4><ul id="reviewJobs" class="findings"></ul></div></div>
+        <div class="form-foot">
+          <button id="startTraining" class="btn small" type="button">Run training</button>
+          <button id="promoteBaseline" class="btn small" type="button">Promote baseline</button>
+          <button id="rollbackBaseline" class="btn small" type="button">Restore baseline</button>
+          <span id="modelJobStatus" class="muted small" role="status"></span>
+        </div>
+        <form id="reviewUpload" class="form-foot">
+          <label for="reviewFile">CSV for validation</label><input id="reviewFile" type="file" accept=".csv,text/csv" required>
+          <button id="reviewSubmit" class="btn small" type="submit">Validate CSV</button>
+          <span id="reviewStatus" class="muted small" role="status"></span>
+        </form>
+      </div>
+
+      <div id="adminDemoWarning" class="callout warn">Demo security only: passwords are kept in plain text in this browser and there is no server. Do not use real accounts or private data.</div>
+    </section>
+  </main>
+</div>
+
+<div class="lightbox" id="chartLightbox" hidden role="dialog" aria-modal="true" aria-label="Chart preview">
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">×</button>
+  <img id="lightboxImg" alt="">
+  <div class="lightbox-cap" id="lightboxCap"></div>
+</div>
+
+<script src="assets/vendor/leaflet.js"></script>
+<script src="geo.js"></script>
+<script src="data.js?v=rl2"></script>
+<script src="site-config.js"></script>
+<script src="api.js?v=rl3"></script>
+<script src="pages.js?v=rl11"></script>
+<script src="app.js?v=rl16"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Phase 3: Weather and Traffic Intelligence
+
+Implemented 2026-12-28. Open-Meteo terms reviewed at https://open-meteo.com/en/terms and forecast documentation at https://open-meteo.com/en/docs.
+
+The free service permits noncommercial use only, under 10,000 calls/day, 5,000/hour and 600/minute, with CC BY 4.0 attribution. Academic use is supported; commercial portfolio promotion requires a separate terms assessment. Production defaults to disabled. Set ROADLENS_WEATHER_ENABLED=1 only for a permitted use. No API keys are required or sent to the browser. All provider requests originate at the backend, use a fixed HTTPS host and a 12-second timeout, and are cached per district for 15 minutes. The cache is process-local; run one worker for shared quota control. Cached failures have a 60-second cooldown. Previously fetched responses are marked stale on provider outages.
+
+GET /api/weather/locations lists 30 boundaries from the existing map. GET /api/weather?district=Bangalore returns current weather, hourly visibility, seven future and seven recent past daily values. Coordinates are reproducible bounding-box midpoints of the existing boundaries, not actual stations, district averages or accident coordinates. The older 30-boundary geography does not cover all 38 police units separately. No weather data is written into accident datasets or ML inputs.
+
+The Weather & Traffic page uses the existing sidebar, cards, themes and Leaflet. Clicking a district selects its weather; changing the weather layer updates previously loaded points. Only loaded districts have weather markers. Null values display Unavailable. Offline demo explicitly declines live requests and generates no weather. Source attribution, provider valid time and retrieval time are displayed.
+
+Recent past weather is model history from the forecast API, not station observations or a long-term ERA5 archive. Arbitrary historical date ranges and an overlay inside the original accident map remain future work. No credential-free congestion feed with verified Karnataka coverage and usable terms was established. TomTom traffic documentation was reviewed (https://docs.tomtom.com/traffic-api/documentation/tomtom-maps/v1/traffic-flow/vector-flow-tiles); no account was created, credential configured or traffic request made. Traffic remains unavailable.
+
+## Verification
+
+The pre-change collection contains 36 tests: data pipeline 6, station import 4, API 17, export 1, ML 8. The earlier UI review recorded 30 passed, whereas the maintenance report recorded 36. The current repository cannot establish the exact older invocation without Git/history operations; no missing tests were found. A full run after this change executes 39 tests, including three new weather tests. All 39 passed using the existing virtual environment and a workspace-local basetemp. A default-temp invocation encountered Windows permissions (15 passed, 21 setup errors); it is not counted as a successful run.
+
+A live Open-Meteo request succeeded. Ten dedicated Chromium checks passed for real page data, 14 daily rows, interactive map, provider failure handling and six dark/light desktop/tablet/mobile layouts. Node syntax checks passed. Existing browser regression results are recorded separately when complete.
+
+Final browser regression: 80/80 backend acceptance checks passed, including independent sidebar wheel/keyboard scrolling and hidden scrollbar styling. The existing matrix covered 84 states with zero horizontal overflow and zero axe findings. Six additional weather-page axe scans also found zero violations. The first browser invocation passed 78/80 because the navigation began at its scroll limit; resetting the browser test scroll position before the assertion resolved those two setup failures. No application scrollbar regression was identified.

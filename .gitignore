@@ -1,0 +1,59 @@
+# local artifacts
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.local
+.env.*
+!.env.example
+.DS_Store
+node_modules/
+.venv/
+venv/
+env/
+.qa*/
+.qa*
+.publication*/
+.coverage
+htmlcov/
+coverage/
+playwright-report/
+test-results/
+*.log
+*.tmp
+*.bak
+*.zip
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.pem
+*.key
+credentials*.json
+secrets*.json
+.vscode/
+.idea/
+Thumbs.db
+
+# runtime databases and uploads (not committed)
+data/*.db
+data/*.db-*
+data/roadlens-demo.db*
+data/uploads/
+
+# working screenshots and downloaded source PDFs (large, not part of the deliverable)
+raw/*.png
+raw/*.pdf
+raw/geo/india_district.geojson
+raw/geo/india_states.geojson
+raw/btp_station_2020_2022.csv
+
+# Unverified legacy popup photography is retained locally, replaced by original SVGs
+files/roadlens-site/assets/incident-*.jpg
+# Old audit screenshots may contain those unverified photos; publish fresh screenshots instead
+docs/ui-ux-review/
+
+# Superseded presentation assets; current screenshots are in docs/screenshots
+files/screenshots/
+files/RoadLens AI Bengaluru Risk Dashboard.png

@@ -1,0 +1,245 @@
+{
+  "version": "v1.0-lasso-2023-2024",
+  "trained_at": "2026-12-27T08:41:20Z",
+  "config": {
+    "task": "District/unit next-year total crash count forecast",
+    "target": "total_crashes",
+    "features": [
+      "total_crashes",
+      "killed",
+      "injured",
+      "fatal_crashes",
+      "non_fatal_crashes"
+    ],
+    "chronological_features": [
+      "total_crashes",
+      "killed"
+    ],
+    "feature_availability_note": "2020-2022 source rows have only total_crashes and killed; fatal, non-fatal and injured counts start in 2023. Chronological training therefore uses the 2 available inputs; the 5-input models are evaluated leave-one-out on 2023->2024 only.",
+    "seed": 42,
+    "last_data_year": 2024,
+    "loo_input_year": 2023,
+    "loo_target_year": 2024,
+    "forecast_target_year": 2025,
+    "chronological_transitions": [
+      [
+        2020,
+        2021
+      ],
+      [
+        2021,
+        2022
+      ],
+      [
+        2022,
+        2023
+      ],
+      [
+        2023,
+        2024
+      ]
+    ],
+    "selection_metric": "MAE",
+    "selection_split": "chronological_test_2024",
+    "models": {
+      "linear": {
+        "type": "linear",
+        "params": {}
+      },
+      "ridge": {
+        "type": "ridge",
+        "params": {
+          "alpha": 1.0
+        },
+        "loo_params": {
+          "cv": "RidgeCV logspace(-2,3,30)"
+        }
+      },
+      "lasso": {
+        "type": "lasso",
+        "params": {
+          "alpha": 0.1
+        },
+        "loo_params": {
+          "cv": 5,
+          "max_iter": 50000
+        }
+      },
+      "poisson": {
+        "type": "poisson",
+        "params": {
+          "alpha": 0.01
+        }
+      },
+      "negative-binomial": {
+        "type": "negative-binomial",
+        "params": {
+          "loglike_method": "nb2",
+          "maxiter": 100
+        }
+      },
+      "random-forest": {
+        "type": "random-forest",
+        "params": {
+          "n_estimators": 500,
+          "max_features": "sqrt"
+        }
+      },
+      "gradient-boosting": {
+        "type": "gradient-boosting",
+        "params": {
+          "n_estimators": 200,
+          "max_depth": 2,
+          "learning_rate": 0.05
+        }
+      }
+    },
+    "time_series_models": [
+      "naive-last-year",
+      "historical-mean",
+      "unit-linear-trend"
+    ],
+    "not_installed_on_purpose": {
+      "xgboost": "Not installed. 38 units and at most 3 training years are too few to justify the extra dependency; tree ensembles already underperform the naive baseline.",
+      "lightgbm": "Not installed for the same reason as xgboost.",
+      "catboost": "Not installed for the same reason as xgboost.",
+      "arima_sarimax": "Not used: each unit has at most 5 yearly points, too few for a stable per-unit ARIMA/ETS fit."
+    }
+  },
+  "explain": {
+    "features": [
+      "total_crashes",
+      "killed",
+      "injured",
+      "fatal_crashes",
+      "non_fatal_crashes"
+    ],
+    "mean": [
+      1143.1579,
+      324.2368,
+      1382.8158,
+      305.3421,
+      837.8158
+    ],
+    "scale": [
+      883.1672,
+      205.1507,
+      865.3325,
+      194.9323,
+      712.7413
+    ],
+    "coef": [
+      849.1585,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "intercept": 1133.21
+  },
+  "alpha": 21.5686,
+  "input_range": {
+    "total_crashes": {
+      "min": 4,
+      "max": 4974,
+      "p95": 2474
+    },
+    "killed": {
+      "min": 1,
+      "max": 915,
+      "p95": 786
+    },
+    "injured": {
+      "min": 4,
+      "max": 4162,
+      "p95": 2911
+    },
+    "fatal_crashes": {
+      "min": 1,
+      "max": 887,
+      "p95": 735
+    },
+    "non_fatal_crashes": {
+      "min": 3,
+      "max": 4087,
+      "p95": 1811
+    }
+  },
+  "train": {
+    "units": 38,
+    "featureYear": 2023,
+    "targetYear": 2024,
+    "features": 5,
+    "cv": 5,
+    "seed": 42,
+    "pipeline": "StandardScaler -> LassoCV(cv=5, random_state=42)",
+    "featuresList": [
+      "total_crashes",
+      "killed",
+      "injured",
+      "fatal_crashes",
+      "non_fatal_crashes"
+    ]
+  },
+  "metrics_lasso_loo": {
+    "n": 38,
+    "MAE": 79.19,
+    "RMSE": 125.2,
+    "Bias": 13.16,
+    "R2": 0.98,
+    "MdAPE": 6.12,
+    "WAPE": 6.99
+  },
+  "metrics_baseline_loo": {
+    "n": 38,
+    "MAE": 62.37,
+    "RMSE": 86.98,
+    "Bias": 9.95,
+    "R2": 0.99,
+    "MdAPE": 4.86,
+    "WAPE": 5.5
+  },
+  "units": [
+    "Bagalkot",
+    "Ballari",
+    "Belagavi City",
+    "Belagavi Dist",
+    "Bengaluru City",
+    "Bengaluru Dist",
+    "Bidar",
+    "Chamarajanagar",
+    "Chickballapura",
+    "Chikkamagaluru",
+    "Chitradurga",
+    "Dakshina Kannada",
+    "Davanagere",
+    "Dharwad",
+    "Gadag",
+    "Hassan",
+    "Haveri",
+    "Hubballi Dharwad City",
+    "K.G.F",
+    "Kalaburagi",
+    "Kalaburagi City",
+    "Karnataka Railways",
+    "Kodagu",
+    "Kolar",
+    "Koppal",
+    "Mandya",
+    "Mangaluru City",
+    "Mysuru City",
+    "Mysuru Dist",
+    "Raichur",
+    "Ramanagara",
+    "Shivamogga",
+    "Tumakuru",
+    "Udupi",
+    "Uttara Kannada",
+    "Vijayanagara",
+    "Vijayapur",
+    "Yadgir"
+  ],
+  "forecast_2025_lasso_total": 42699.0,
+  "forecast_2025_preferred_total": 43062.0,
+  "selected_forecast_model": "naive-last-year"
+}

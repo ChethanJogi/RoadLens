@@ -1,0 +1,829 @@
+{
+  "generated_at": "2026-12-27T08:41:20Z",
+  "config": {
+    "task": "District/unit next-year total crash count forecast",
+    "target": "total_crashes",
+    "features": [
+      "total_crashes",
+      "killed",
+      "injured",
+      "fatal_crashes",
+      "non_fatal_crashes"
+    ],
+    "chronological_features": [
+      "total_crashes",
+      "killed"
+    ],
+    "feature_availability_note": "2020-2022 source rows have only total_crashes and killed; fatal, non-fatal and injured counts start in 2023. Chronological training therefore uses the 2 available inputs; the 5-input models are evaluated leave-one-out on 2023->2024 only.",
+    "seed": 42,
+    "last_data_year": 2024,
+    "loo_input_year": 2023,
+    "loo_target_year": 2024,
+    "forecast_target_year": 2025,
+    "chronological_transitions": [
+      [
+        2020,
+        2021
+      ],
+      [
+        2021,
+        2022
+      ],
+      [
+        2022,
+        2023
+      ],
+      [
+        2023,
+        2024
+      ]
+    ],
+    "selection_metric": "MAE",
+    "selection_split": "chronological_test_2024",
+    "models": {
+      "linear": {
+        "type": "linear",
+        "params": {}
+      },
+      "ridge": {
+        "type": "ridge",
+        "params": {
+          "alpha": 1.0
+        },
+        "loo_params": {
+          "cv": "RidgeCV logspace(-2,3,30)"
+        }
+      },
+      "lasso": {
+        "type": "lasso",
+        "params": {
+          "alpha": 0.1
+        },
+        "loo_params": {
+          "cv": 5,
+          "max_iter": 50000
+        }
+      },
+      "poisson": {
+        "type": "poisson",
+        "params": {
+          "alpha": 0.01
+        }
+      },
+      "negative-binomial": {
+        "type": "negative-binomial",
+        "params": {
+          "loglike_method": "nb2",
+          "maxiter": 100
+        }
+      },
+      "random-forest": {
+        "type": "random-forest",
+        "params": {
+          "n_estimators": 500,
+          "max_features": "sqrt"
+        }
+      },
+      "gradient-boosting": {
+        "type": "gradient-boosting",
+        "params": {
+          "n_estimators": 200,
+          "max_depth": 2,
+          "learning_rate": 0.05
+        }
+      }
+    },
+    "time_series_models": [
+      "naive-last-year",
+      "historical-mean",
+      "unit-linear-trend"
+    ],
+    "not_installed_on_purpose": {
+      "xgboost": "Not installed. 38 units and at most 3 training years are too few to justify the extra dependency; tree ensembles already underperform the naive baseline.",
+      "lightgbm": "Not installed for the same reason as xgboost.",
+      "catboost": "Not installed for the same reason as xgboost.",
+      "arima_sarimax": "Not used: each unit has at most 5 yearly points, too few for a stable per-unit ARIMA/ETS fit."
+    }
+  },
+  "deployed": {
+    "version": "v1.0-lasso-2023-2024",
+    "trained_at": "2026-12-27T08:41:20Z",
+    "alpha": 21.5686,
+    "input_range": {
+      "total_crashes": {
+        "min": 4,
+        "max": 4974,
+        "p95": 2474
+      },
+      "killed": {
+        "min": 1,
+        "max": 915,
+        "p95": 786
+      },
+      "injured": {
+        "min": 4,
+        "max": 4162,
+        "p95": 2911
+      },
+      "fatal_crashes": {
+        "min": 1,
+        "max": 887,
+        "p95": 735
+      },
+      "non_fatal_crashes": {
+        "min": 3,
+        "max": 4087,
+        "p95": 1811
+      }
+    },
+    "train": {
+      "units": 38,
+      "featureYear": 2023,
+      "targetYear": 2024,
+      "features": 5,
+      "cv": 5,
+      "seed": 42,
+      "pipeline": "StandardScaler -> LassoCV(cv=5, random_state=42)",
+      "featuresList": [
+        "total_crashes",
+        "killed",
+        "injured",
+        "fatal_crashes",
+        "non_fatal_crashes"
+      ]
+    },
+    "metrics_lasso_loo": {
+      "n": 38,
+      "MAE": 79.19,
+      "RMSE": 125.2,
+      "Bias": 13.16,
+      "R2": 0.98,
+      "MdAPE": 6.12,
+      "WAPE": 6.99
+    },
+    "metrics_baseline_loo": {
+      "n": 38,
+      "MAE": 62.37,
+      "RMSE": 86.98,
+      "Bias": 9.95,
+      "R2": 0.99,
+      "MdAPE": 4.86,
+      "WAPE": 5.5
+    },
+    "forecast_2025_lasso_total": 42699.0,
+    "forecast_2025_preferred_total": 43062.0,
+    "selected_forecast_model": "naive-last-year"
+  },
+  "loo_cross_sectional": [
+    {
+      "feature_set": "Naive baseline",
+      "model": "Same as 2023 (previous year)",
+      "R2": 0.99,
+      "MAE": 62.37,
+      "RMSE": 86.98,
+      "median_abs_pct_error": 4.86,
+      "WAPE": 5.5,
+      "bias": 9.95,
+      "note": null
+    },
+    {
+      "feature_set": "B: last-year totals only (5)",
+      "model": "LassoCV",
+      "R2": 0.98,
+      "MAE": 79.19,
+      "RMSE": 125.2,
+      "median_abs_pct_error": 6.12,
+      "WAPE": 6.99,
+      "bias": 13.16,
+      "note": null
+    },
+    {
+      "feature_set": "B: last-year totals only (5)",
+      "model": "Linear Regression",
+      "R2": 0.978,
+      "MAE": 79.46,
+      "RMSE": 130.01,
+      "median_abs_pct_error": 5.68,
+      "WAPE": 7.01,
+      "bias": 12.87,
+      "note": null
+    },
+    {
+      "feature_set": "B: last-year totals only (5)",
+      "model": "Ridge Regression",
+      "R2": 0.978,
+      "MAE": 80.54,
+      "RMSE": 130.03,
+      "median_abs_pct_error": 5.86,
+      "WAPE": 7.11,
+      "bias": 15.57,
+      "note": null
+    },
+    {
+      "feature_set": "A: all 43 features",
+      "model": "LassoCV",
+      "R2": 0.982,
+      "MAE": 84.69,
+      "RMSE": 117.25,
+      "median_abs_pct_error": 7.8,
+      "WAPE": 7.47,
+      "bias": 3.48,
+      "note": null
+    },
+    {
+      "feature_set": "C: last-year features only (38)",
+      "model": "LassoCV",
+      "R2": 0.978,
+      "MAE": 102.27,
+      "RMSE": 129.86,
+      "median_abs_pct_error": 8.81,
+      "WAPE": 9.03,
+      "bias": -5.4,
+      "note": null
+    },
+    {
+      "feature_set": "B: last-year totals only (5)",
+      "model": "Gradient Boosting",
+      "R2": 0.819,
+      "MAE": 156.15,
+      "RMSE": 371.97,
+      "median_abs_pct_error": 9.09,
+      "WAPE": 13.78,
+      "bias": -23.15,
+      "note": null
+    },
+    {
+      "feature_set": "B: last-year totals only (5)",
+      "model": "Random Forest",
+      "R2": 0.795,
+      "MAE": 161.12,
+      "RMSE": 396.35,
+      "median_abs_pct_error": 8.16,
+      "WAPE": 14.22,
+      "bias": -45.64,
+      "note": null
+    },
+    {
+      "feature_set": "A: all 43 features",
+      "model": "Gradient Boosting",
+      "R2": 0.756,
+      "MAE": 180.45,
+      "RMSE": 432.28,
+      "median_abs_pct_error": 10.39,
+      "WAPE": 15.92,
+      "bias": -49.63,
+      "note": null
+    },
+    {
+      "feature_set": "A: all 43 features",
+      "model": "Random Forest",
+      "R2": 0.744,
+      "MAE": 188.15,
+      "RMSE": 442.48,
+      "median_abs_pct_error": 9.96,
+      "WAPE": 16.6,
+      "bias": -54.55,
+      "note": null
+    },
+    {
+      "feature_set": "C: last-year features only (38)",
+      "model": "Gradient Boosting",
+      "R2": 0.736,
+      "MAE": 215.68,
+      "RMSE": 449.65,
+      "median_abs_pct_error": 13.53,
+      "WAPE": 19.03,
+      "bias": -59.03,
+      "note": null
+    },
+    {
+      "feature_set": "C: last-year features only (38)",
+      "model": "Random Forest",
+      "R2": 0.712,
+      "MAE": 219.37,
+      "RMSE": 469.67,
+      "median_abs_pct_error": 14.02,
+      "WAPE": 19.36,
+      "bias": -66.9,
+      "note": null
+    },
+    {
+      "feature_set": "A: all 43 features",
+      "model": "Ridge Regression",
+      "R2": 0.277,
+      "MAE": 231.12,
+      "RMSE": 743.77,
+      "median_abs_pct_error": 11.42,
+      "WAPE": 20.4,
+      "bias": -128.05,
+      "note": null
+    },
+    {
+      "feature_set": "C: last-year features only (38)",
+      "model": "Ridge Regression",
+      "R2": 0.136,
+      "MAE": 235.41,
+      "RMSE": 813.17,
+      "median_abs_pct_error": 9.34,
+      "WAPE": 20.77,
+      "bias": -125.71,
+      "note": null
+    },
+    {
+      "feature_set": "C: last-year features only (38)",
+      "model": "Linear Regression",
+      "R2": -1.442,
+      "MAE": 547.62,
+      "RMSE": 1367.12,
+      "median_abs_pct_error": 19.06,
+      "WAPE": 48.32,
+      "bias": 102.13,
+      "note": null
+    },
+    {
+      "feature_set": "A: all 43 features",
+      "model": "Linear Regression",
+      "R2": -2.608,
+      "MAE": 662.66,
+      "RMSE": 1661.83,
+      "median_abs_pct_error": 35.96,
+      "WAPE": 58.48,
+      "bias": -251.71,
+      "note": null
+    },
+    {
+      "feature_set": "B: last-year totals only (5)",
+      "model": "Poisson Regression",
+      "R2": -11.06,
+      "MAE": 722.12,
+      "RMSE": 3038.36,
+      "median_abs_pct_error": 21.91,
+      "WAPE": 63.72,
+      "bias": 486.92,
+      "note": null
+    },
+    {
+      "feature_set": "B: last-year totals only (5)",
+      "model": "Negative Binomial Regression",
+      "R2": null,
+      "MAE": null,
+      "RMSE": null,
+      "median_abs_pct_error": null,
+      "WAPE": null,
+      "bias": null,
+      "note": "evaluation failed: Singular matrix"
+    }
+  ],
+  "chronological": {
+    "split": "expanding-window rolling-origin: train on earlier transitions only; test folds 2022, 2023, 2024",
+    "fold_years": [
+      2022,
+      2023,
+      2024
+    ],
+    "models": [
+      {
+        "model": "naive-last-year",
+        "label": "Same as last year (naive baseline)",
+        "test_year": 2024,
+        "MAE": 62.37,
+        "RMSE": 86.98,
+        "R2": 0.99,
+        "MdAPE": 4.86,
+        "WAPE": 5.5,
+        "Bias": 9.95,
+        "pooled_MAE": 109.48,
+        "pooled_RMSE": 183.43,
+        "pooled_WAPE": 9.85,
+        "folds": {
+          "2022": {
+            "n": 37,
+            "MAE": 157.92,
+            "RMSE": 213.67,
+            "Bias": -121.59,
+            "R2": 0.913,
+            "MdAPE": 13.85,
+            "WAPE": 14.93
+          },
+          "2023": {
+            "n": 38,
+            "MAE": 109.42,
+            "RMSE": 219.16,
+            "Bias": -96.79,
+            "R2": 0.938,
+            "MdAPE": 7.26,
+            "WAPE": 9.57
+          },
+          "2024": {
+            "n": 38,
+            "MAE": 62.37,
+            "RMSE": 86.98,
+            "Bias": 9.95,
+            "R2": 0.99,
+            "MdAPE": 4.86,
+            "WAPE": 5.5
+          }
+        },
+        "rank_test_2024": 1
+      },
+      {
+        "model": "unit-linear-trend",
+        "label": "Per-unit linear trend",
+        "test_year": 2024,
+        "MAE": 107.93,
+        "RMSE": 144.43,
+        "R2": 0.973,
+        "MdAPE": 9.32,
+        "WAPE": 9.52,
+        "Bias": 75.46,
+        "pooled_MAE": 123.78,
+        "pooled_RMSE": 181.69,
+        "pooled_WAPE": 11.13,
+        "folds": {
+          "2022": {
+            "n": 37,
+            "MAE": 158.47,
+            "RMSE": 206.44,
+            "Bias": -127.93,
+            "R2": 0.919,
+            "MdAPE": 14.81,
+            "WAPE": 14.98
+          },
+          "2023": {
+            "n": 38,
+            "MAE": 105.85,
+            "RMSE": 189.23,
+            "Bias": -49.1,
+            "R2": 0.954,
+            "MdAPE": 9.2,
+            "WAPE": 9.26
+          },
+          "2024": {
+            "n": 38,
+            "MAE": 107.93,
+            "RMSE": 144.43,
+            "Bias": 75.46,
+            "R2": 0.973,
+            "MdAPE": 9.32,
+            "WAPE": 9.52
+          }
+        },
+        "rank_test_2024": 2
+      },
+      {
+        "model": "gradient-boosting",
+        "label": "Gradient Boosting",
+        "test_year": 2024,
+        "MAE": 116.7,
+        "RMSE": 139.6,
+        "R2": 0.975,
+        "MdAPE": 11.56,
+        "WAPE": 10.3,
+        "Bias": 80.8,
+        "pooled_MAE": 130.28,
+        "pooled_RMSE": 223.99,
+        "pooled_WAPE": 11.72,
+        "folds": {
+          "2022": {
+            "n": 37,
+            "MAE": 151.26,
+            "RMSE": 214.09,
+            "Bias": -107.44,
+            "R2": 0.913,
+            "MdAPE": 13.68,
+            "WAPE": 14.3
+          },
+          "2023": {
+            "n": 38,
+            "MAE": 123.44,
+            "RMSE": 291.68,
+            "Bias": -69.29,
+            "R2": 0.891,
+            "MdAPE": 7.68,
+            "WAPE": 10.8
+          },
+          "2024": {
+            "n": 38,
+            "MAE": 116.7,
+            "RMSE": 139.6,
+            "Bias": 80.8,
+            "R2": 0.975,
+            "MdAPE": 11.56,
+            "WAPE": 10.3
+          }
+        },
+        "rank_test_2024": 3
+      },
+      {
+        "model": "ridge",
+        "label": "Ridge Regression",
+        "test_year": 2024,
+        "MAE": 123.46,
+        "RMSE": 181.93,
+        "R2": 0.957,
+        "MdAPE": 10.55,
+        "WAPE": 10.89,
+        "Bias": 107.24,
+        "pooled_MAE": 122.4,
+        "pooled_RMSE": 195.84,
+        "pooled_WAPE": 11.01,
+        "folds": {
+          "2022": {
+            "n": 37,
+            "MAE": 159.96,
+            "RMSE": 230.13,
+            "Bias": -108.17,
+            "R2": 0.899,
+            "MdAPE": 11.1,
+            "WAPE": 15.12
+          },
+          "2023": {
+            "n": 38,
+            "MAE": 84.77,
+            "RMSE": 171.41,
+            "Bias": -25.53,
+            "R2": 0.962,
+            "MdAPE": 5.53,
+            "WAPE": 7.42
+          },
+          "2024": {
+            "n": 38,
+            "MAE": 123.46,
+            "RMSE": 181.93,
+            "Bias": 107.24,
+            "R2": 0.957,
+            "MdAPE": 10.55,
+            "WAPE": 10.89
+          }
+        },
+        "rank_test_2024": 4
+      },
+      {
+        "model": "lasso",
+        "label": "Lasso Regression",
+        "test_year": 2024,
+        "MAE": 124.43,
+        "RMSE": 193.07,
+        "R2": 0.951,
+        "MdAPE": 9.41,
+        "WAPE": 10.98,
+        "Bias": 108.62,
+        "pooled_MAE": 119.83,
+        "pooled_RMSE": 191.52,
+        "pooled_WAPE": 10.78,
+        "folds": {
+          "2022": {
+            "n": 37,
+            "MAE": 151.64,
+            "RMSE": 216.24,
+            "Bias": -109.17,
+            "R2": 0.911,
+            "MdAPE": 12.29,
+            "WAPE": 14.33
+          },
+          "2023": {
+            "n": 38,
+            "MAE": 84.25,
+            "RMSE": 162.09,
+            "Bias": -26.52,
+            "R2": 0.966,
+            "MdAPE": 5.91,
+            "WAPE": 7.37
+          },
+          "2024": {
+            "n": 38,
+            "MAE": 124.43,
+            "RMSE": 193.07,
+            "Bias": 108.62,
+            "R2": 0.951,
+            "MdAPE": 9.41,
+            "WAPE": 10.98
+          }
+        },
+        "rank_test_2024": 5
+      },
+      {
+        "model": "linear",
+        "label": "Linear Regression",
+        "test_year": 2024,
+        "MAE": 124.45,
+        "RMSE": 193.34,
+        "R2": 0.951,
+        "MdAPE": 9.44,
+        "WAPE": 10.98,
+        "Bias": 108.63,
+        "pooled_MAE": 119.84,
+        "pooled_RMSE": 191.58,
+        "pooled_WAPE": 10.78,
+        "folds": {
+          "2022": {
+            "n": 37,
+            "MAE": 151.63,
+            "RMSE": 216.23,
+            "Bias": -109.17,
+            "R2": 0.911,
+            "MdAPE": 12.31,
+            "WAPE": 14.33
+          },
+          "2023": {
+            "n": 38,
+            "MAE": 84.29,
+            "RMSE": 161.98,
+            "Bias": -26.56,
+            "R2": 0.966,
+            "MdAPE": 5.92,
+            "WAPE": 7.37
+          },
+          "2024": {
+            "n": 38,
+            "MAE": 124.45,
+            "RMSE": 193.34,
+            "Bias": 108.63,
+            "R2": 0.951,
+            "MdAPE": 9.44,
+            "WAPE": 10.98
+          }
+        },
+        "rank_test_2024": 6
+      },
+      {
+        "model": "random-forest",
+        "label": "Random Forest",
+        "test_year": 2024,
+        "MAE": 126.3,
+        "RMSE": 175.27,
+        "R2": 0.96,
+        "MdAPE": 12.03,
+        "WAPE": 11.15,
+        "Bias": 63.6,
+        "pooled_MAE": 150.26,
+        "pooled_RMSE": 274.7,
+        "pooled_WAPE": 13.51,
+        "folds": {
+          "2022": {
+            "n": 37,
+            "MAE": 183.22,
+            "RMSE": 278.28,
+            "Bias": -119.62,
+            "R2": 0.852,
+            "MdAPE": 14.96,
+            "WAPE": 17.32
+          },
+          "2023": {
+            "n": 38,
+            "MAE": 142.13,
+            "RMSE": 343.92,
+            "Bias": -80.48,
+            "R2": 0.848,
+            "MdAPE": 9.86,
+            "WAPE": 12.43
+          },
+          "2024": {
+            "n": 38,
+            "MAE": 126.3,
+            "RMSE": 175.27,
+            "Bias": 63.6,
+            "R2": 0.96,
+            "MdAPE": 12.03,
+            "WAPE": 11.15
+          }
+        },
+        "rank_test_2024": 7
+      },
+      {
+        "model": "historical-mean",
+        "label": "Historical mean baseline",
+        "test_year": 2024,
+        "MAE": 145.96,
+        "RMSE": 241.84,
+        "R2": 0.924,
+        "MdAPE": 8.38,
+        "WAPE": 12.88,
+        "Bias": -125.0,
+        "pooled_MAE": 167.93,
+        "pooled_RMSE": 263.73,
+        "pooled_WAPE": 15.1,
+        "folds": {
+          "2022": {
+            "n": 37,
+            "MAE": 158.47,
+            "RMSE": 206.44,
+            "Bias": -127.93,
+            "R2": 0.919,
+            "MdAPE": 14.81,
+            "WAPE": 14.98
+          },
+          "2023": {
+            "n": 38,
+            "MAE": 199.11,
+            "RMSE": 326.86,
+            "Bias": -179.83,
+            "R2": 0.863,
+            "MdAPE": 15.28,
+            "WAPE": 17.42
+          },
+          "2024": {
+            "n": 38,
+            "MAE": 145.96,
+            "RMSE": 241.84,
+            "Bias": -125.0,
+            "R2": 0.924,
+            "MdAPE": 8.38,
+            "WAPE": 12.88
+          }
+        },
+        "rank_test_2024": 8
+      },
+      {
+        "model": "poisson",
+        "label": "Poisson Regression",
+        "test_year": 2024,
+        "MAE": 396.8,
+        "RMSE": 1436.89,
+        "R2": -1.697,
+        "MdAPE": 13.85,
+        "WAPE": 35.02,
+        "Bias": 283.55,
+        "pooled_MAE": 274.94,
+        "pooled_RMSE": 874.12,
+        "pooled_WAPE": 24.73,
+        "folds": {
+          "2022": {
+            "n": 37,
+            "MAE": 231.57,
+            "RMSE": 287.67,
+            "Bias": -115.1,
+            "R2": 0.842,
+            "MdAPE": 22.97,
+            "WAPE": 21.89
+          },
+          "2023": {
+            "n": 38,
+            "MAE": 195.3,
+            "RMSE": 356.29,
+            "Bias": 22.2,
+            "R2": 0.837,
+            "MdAPE": 13.46,
+            "WAPE": 17.08
+          },
+          "2024": {
+            "n": 38,
+            "MAE": 396.8,
+            "RMSE": 1436.89,
+            "Bias": 283.55,
+            "R2": -1.697,
+            "MdAPE": 13.85,
+            "WAPE": 35.02
+          }
+        },
+        "rank_test_2024": 9
+      },
+      {
+        "model": "negative-binomial",
+        "label": "Negative Binomial Regression",
+        "test_year": 2024,
+        "MAE": 1075.57,
+        "RMSE": 5332.58,
+        "R2": -36.149,
+        "MdAPE": 10.66,
+        "WAPE": 94.91,
+        "Bias": 986.69,
+        "pooled_MAE": 588.2,
+        "pooled_RMSE": 3241.95,
+        "pooled_WAPE": 52.9,
+        "folds": {
+          "2022": {
+            "n": 37,
+            "MAE": 284.45,
+            "RMSE": 558.7,
+            "Bias": -33.28,
+            "R2": 0.405,
+            "MdAPE": 20.34,
+            "WAPE": 26.89
+          },
+          "2023": {
+            "n": 38,
+            "MAE": 396.58,
+            "RMSE": 1585.46,
+            "Bias": 269.09,
+            "R2": -2.223,
+            "MdAPE": 10.69,
+            "WAPE": 34.69
+          },
+          "2024": {
+            "n": 38,
+            "MAE": 1075.57,
+            "RMSE": 5332.58,
+            "Bias": 986.69,
+            "R2": -36.149,
+            "MdAPE": 10.66,
+            "WAPE": 94.91
+          }
+        },
+        "rank_test_2024": 10
+      }
+    ],
+    "selected_forecast_model": "naive-last-year",
+    "trained_beats_baseline": false
+  }
+}
