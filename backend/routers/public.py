@@ -261,6 +261,7 @@ def assistant_report(req: AssistantReport, request: Request):
         chart=result['chart']
         report['sections'].append({'heading':chart['title'], 'table':{'headers':['Label',*[row['name'] for row in chart['series']]],
             'rows':[[str(label),*[str(row['values'][i]) if row['values'][i] is not None else 'Unavailable' for row in chart['series']]] for i,label in enumerate(chart['labels'])]}})
+    report['sections'].append({'heading':'Versions and citations','paragraph':json.dumps(result['versions'],sort_keys=True)+'; '+ '; '.join(c['url'] for c in result['citations'])})
     if req.format=='json':return report
     if req.format=='html':return HTMLResponse(reports.render_html(report))
     pdf=reports.render_pdf(report)

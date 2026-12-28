@@ -150,6 +150,7 @@ def answer(question: str, context_unit: str | None = None, context: dict | None 
         rows=base['tool_data']['units']
         out['chart']={'title':'Recorded crashes, 2024','labels':[row['unit'] for row in rows], 'series':[{'name':'Recorded crashes','values':[row['crashes2024'] for row in rows]}],'unit':'count'}
     out['versions'] = D.release()
+    if base['tool_data'].get('research_version'): out['versions']['research_version']=base['tool_data']['research_version']
     out['uncertainty'] = ('GB severity research is not validated for Karnataka; scores are uncalibrated and predictions remain disabled.'
                           if base['intent'] == 'severity_research' else 'Forecasts are untested estimates. Error bands are descriptive plus/minus RMSE, not confidence intervals. Recorded totals are counts, not individual accident probabilities.')
     source_url = ('https://www.gov.uk/government/statistical-data-sets/road-safety-open-data' if base['intent'] == 'severity_research'
