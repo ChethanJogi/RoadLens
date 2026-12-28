@@ -47,6 +47,43 @@
       }).join('');
     }
 
+    let researchPromise;
+    function loadResearch() {
+      if (!researchPromise) researchPromise = (api.server ? api.server.get('/api/research') : Promise.resolve(window.ROADLENS_RESEARCH)).then(data => {
+        if (!data || !data.severity) throw new Error('Research snapshot unavailable.');
+        if (api.server && data.research_version !== window.ROADLENS_RESEARCH?.research_version) throw new Error('Research versions differ. Rebuild the research snapshot and reload.');
+        return data;
+      }).catch(error => { researchPromise = null; throw error; });
+      return researchPromise;
+    }
+    const f4 = value => Number(value).toFixed(4);
+    function severityEvidenceHtml(data) {
+      const sev = data.severity, selected = sev.test[sev.selected_model];
+      return `<p>Research version: ${esc(data.research_version)}. ${esc(sev.source)}. <a href="${esc(sev.source_url)}" target="_blank" rel="noopener">Official source and data guide</a>.</p>
+        <p>${esc(sev.license)} Training ${sev.split.training.year}: ${fmt(sev.split.training.rows)} collisions; validation ${sev.split.validation.year}: ${fmt(sev.split.validation.rows)}; test ${sev.split.test.year}: ${fmt(sev.split.test.rows)}.</p>
+        <p>${esc(sev.selection_rule)} ${esc(sev.class_weighting)} Scores are uncalibrated after class weighting. No individual predictions or severity What-If calculations are enabled.</p>
+        <h3>Model comparison (macro-F1, not accuracy)</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Severity model metrics"><table><thead><tr><th>Model</th><th>Validation macro-F1</th><th>Test macro-F1</th><th>Fatal recall</th><th>Serious recall</th><th>Slight recall</th></tr></thead><tbody>${Object.entries(sev.test).map(([name, row]) => `<tr><td>${esc(name)}${name === sev.selected_model ? ' (selected on validation)' : ''}</td><td>${f4(sev.validation[name].macro_f1)}</td><td>${f4(row.macro_f1)}</td>${sev.class_order.map(label => `<td>${f4(row.per_class[label].recall)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+        <h3>Selected model: ${esc(sev.selected_model)}</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Severity class precision and recall"><table><thead><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr></thead><tbody>${Object.entries(selected.per_class).map(([label, row]) => `<tr><td>${esc(label)}</td><td>${f4(row.precision)}</td><td>${f4(row.recall)}</td><td>${f4(row['f1-score'])}</td><td>${fmt(row.support)}</td></tr>`).join('')}</tbody></table></div>
+        <h3>Confusion matrix: observed rows, predicted columns</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Severity confusion matrix"><table><thead><tr><th>Observed / predicted</th>${sev.class_order.map(label => `<th>${esc(label)}</th>`).join('')}</tr></thead><tbody>${selected.confusion_matrix.map((row, i) => `<tr><th scope="row">${esc(sev.class_order[i])}</th>${row.map(value => `<td>${fmt(value)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+        <h3>Explainability: validation permutation importance</h3><p>${esc(data.severity_explanations.limitations)}</p><div class="table-wrap" tabindex="0" role="region" aria-label="Research feature importance"><table><thead><tr><th>Feature</th><th>Mean decrease in macro-F1</th><th>Repeat standard deviation</th></tr></thead><tbody>${data.severity_explanations.features.map(row => `<tr><td>${esc(row.feature)}</td><td>${f4(row.mean_decrease_macro_f1)}</td><td>${f4(row.repeat_std)}</td></tr>`).join('')}</tbody></table></div>
+        <h3>Count forecasting remains separate</h3><p>The new lag-engineering experiment selected ${esc(data.forecast.selected_by_validation)} on 2023 validation, but its 2024 test MAE is ${esc(data.forecast.test[data.forecast.selected_by_validation].MAE)}, versus ${esc(data.forecast.test['naive-last-year'].MAE)} for the baseline. The active count model remains naive-last-year.</p>
+        <h3>Data intelligence limitations</h3><p>${esc(data.intelligence.population_rates)} ${esc(data.intelligence.karnataka_weather_analysis)}</p><p>GB recorded weather/severity association (2023 reported injury collisions): Cramer's V ${f4(data.intelligence.cramers_v)}. ${esc(data.intelligence.interpretation)}</p>
+        <ul class="findings">${sev.limitations.map(note => `<li>${esc(note)}</li>`).join('')}</ul>`;
+    }
+    async function initSeverity() {
+      const host = document.getElementById('severityResearch');
+      host.innerHTML = '<p role="status">Loading verified evaluation...</p>';
+      try { host.innerHTML = severityEvidenceHtml(await loadResearch()); }
+      catch (error) { host.innerHTML = `<p role="alert">${esc(error.message)}</p>`; }
+    }
+    async function labResearch() {
+      const host = document.getElementById('labResearch');
+      try {
+        const data = await loadResearch(), sev = data.severity, metrics = sev.test[sev.selected_model];
+        host.innerHTML = `<div class="card-head"><h3>Separate severity research: Great Britain</h3></div><p>${esc(sev.selected_model)} test macro-F1 ${f4(metrics.macro_f1)}. Prediction serving is disabled: fatal precision ${(metrics.per_class.Fatal.precision * 100).toFixed(2)}%, serious recall ${(metrics.per_class.Serious.recall * 100).toFixed(2)}%, and no Karnataka validation. See Severity Research for all models and confusion matrices.</p>`;
+      } catch (error) { host.innerHTML = `<p role="alert">Research evidence unavailable: ${esc(error.message)}</p>`; }
+    }
+
     /* ---------------- District Comparison ---------------- */
     let cmpReady = false;
     function renderCompare() {
@@ -319,6 +356,7 @@
     /* ---------------- ML Intelligence Lab ---------------- */
     let labReady = false;
     function initLab() {
+      labResearch();
       if (labReady) return;
       labReady = true;
       const m = D.model, t = m.train || {}, b = m.baseline;
@@ -454,6 +492,12 @@
     }
     function asstAnswer(qRaw) {
       const q = qRaw.toLowerCase().trim();
+      if (/\b(severity|catboost|xgboost|macro.f1)\b/.test(q)) {
+        const sev = window.ROADLENS_RESEARCH?.severity;
+        if (!sev) return { html: '<p>Severity research evidence is unavailable.</p>', src: 'No verified snapshot' };
+        const metrics = sev.test[sev.selected_model];
+        return { html: `<p>Separate Great Britain severity research: ${esc(sev.selected_model)}, 2025 test macro-F1 ${f4(metrics.macro_f1)}. Fatal precision ${(metrics.per_class.Fatal.precision * 100).toFixed(2)}%; serious recall ${(metrics.per_class.Serious.recall * 100).toFixed(2)}%. Prediction is disabled, and this is not validated for Karnataka or a model of accident occurrence.</p>`, src: sev.source };
+      }
       const units = findUnits(q);
       if (!q) return { html: '<p>Type a question or pick a suggestion above.</p>', src: '' };
       if (/\b(best model|which model|model perform|model comparison|accuracy|r2|r²|which performs)/.test(q)) {
@@ -785,6 +829,11 @@
       return `<div class="rep-foot"><p><b>Method.</b> ${method}</p><p><b>Limitations.</b> ${limits}</p><p class="rep-small">RoadLens is a student research project. It gives no guarantee of accident prevention or safe navigation. Numbers are yearly aggregates, not single-crash records.</p></div>`;
     }
     function buildReport(kind) {
+      if (kind === 'severity') {
+        const data = window.ROADLENS_RESEARCH;
+        if (!data) return '<p>Research evidence unavailable.</p>';
+        return repHead('GB severity research - prediction disabled', '2023 training / 2024 validation / 2025 test', 'Department for Transport STATS19, OGL v3.0') + severityEvidenceHtml(data) + repFoot('Separate Great Britain severity research. Class weighting uses only 2023 training data.', 'Prediction disabled. Not validated for Karnataka; uncalibrated scores are not accident probabilities.');
+      }
       const k = D.kpis, m = D.model, b = m.baseline, list = byCrash();
       if (kind === 'bengaluru') {
         const B = unitMap['Bengaluru City'], R = unitMap['Bengaluru Dist'];
@@ -1013,7 +1062,7 @@
     return {
       renderers: {
         compare: initCompare, risk: renderRisk, xai: initXai, whatif: initWhatif, lab: initLab,
-        assistant: initAssistant, explorer: initExplorer, reports: initReports, settings: initSettings, weather: initWeather
+        assistant: initAssistant, explorer: initExplorer, reports: initReports, settings: initSettings, weather: initWeather, severity: initSeverity
       }
     };
   }

@@ -118,7 +118,7 @@ Weather is optional. Set `ROADLENS_WEATHER_ENABLED=1` only for permitted noncomm
 - The existing map has 30 older district boundaries. Stations and weather use approximate locality/representative points, not accident coordinates. The top-10 station ranking is not an official blackspot list.
 - The crash heat layer mixes district 2024 and station 2018-2022 periods and is labelled accordingly.
 - Weather consists of model-grid current data, forecasts and seven recent past days; it is not station observations or a long-term historical archive. No verified credential-free live congestion feed is connected.
-- The legacy severity classifier has no usable dataset/model in this baseline; it is not merged into count forecasting.
+- Karnataka severity prediction remains unavailable. A separate GB STATS19 severity research module evaluates five classifiers, reports poor minority-class performance transparently and keeps prediction serving disabled. It is not merged into count forecasting.
 - RoadLens does not guarantee accident prevention or safe navigation.
 
 Project code is [MIT licensed](LICENSE). Third-party data and assets retain their own terms; see [third-party notices](THIRD_PARTY_NOTICES.md), [source metadata](data/metadata/sources.json) and [weather terms](docs/WEATHER_TRAFFIC.md).
@@ -161,3 +161,11 @@ Virtual environments, local databases, uploads, caches, credentials and generate
 **Chethan G Jogi** - RoadLens developer and student researcher. [GitHub](https://github.com/ChethanJogi)
 
 This baseline replaces the repository's older application files in a normal descendant commit. Original Git history remains available; the old CatBoost source is not merged into RoadLens. Future development starts from this full-stack baseline.
+
+## Phase 5 development (local develop branch)
+
+The local `develop` branch contains an evaluation-only **Severity Research** page, backend evidence endpoints, grounded Assistant answers, report/PDF support and a synchronized offline research snapshot. Stable `main` remains unchanged until an explicitly approved merge.
+
+Official GB STATS19 data are used only for separate accident-level research. The selected Random Forest has held-out macro-F1 0.3308, fatal precision 3.42% and serious recall 23.19%; predictions are disabled and no Karnataka validity is claimed. New lag-feature count models did not beat the baseline on the held-out 2024 test. Newer KSP/BTP downloads remain blocked by source access restrictions. Population-adjusted rates and Karnataka historical weather joins are unavailable pending compatible data.
+
+See [Phase 5 sources, actual results and reproduction](docs/PHASE5_RESEARCH.md). Optional intentional model training uses `requirements-research.lock.txt`; ordinary application runtime needs only the existing base lockfile. Reacquire the ignored official research CSVs with `python -m data_pipeline.acquire_external --source stats19`. Regression tests use committed artifacts and a small actual-source fixture, not live downloads or model retraining.

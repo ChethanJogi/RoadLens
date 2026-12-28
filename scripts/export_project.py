@@ -8,12 +8,12 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 ROOT_FILES = (
-    '.dockerignore', '.env.example', '.gitattributes', '.gitignore', 'AGENTS.md', 'CHANGELOG.md', 'Dockerfile',
-    'LICENSE', 'THIRD_PARTY_NOTICES.md', 'README.md', 'docker-compose.yml', 'pytest.ini', 'requirements.txt', 'requirements.lock.txt',
+    '.github/workflows/ci.yml', '.dockerignore', '.env.example', '.gitattributes', '.gitignore', 'AGENTS.md', 'CHANGELOG.md', 'Dockerfile',
+    'LICENSE', 'THIRD_PARTY_NOTICES.md', 'README.md', 'docker-compose.yml', 'pytest.ini', 'requirements.txt', 'requirements.lock.txt', 'requirements-research.lock.txt',
 )
 SOURCE_TREES = {
     'backend': {'.py'}, 'data_pipeline': {'.py'}, 'scripts': {'.py', '.ps1'},
-    'tests': {'.py', '.mjs'}, 'docs': {'.md', '.png'}, 'ml': {'.py', '.json', '.md', '.joblib'},
+    'tests': {'.py', '.mjs', '.csv'}, 'docs': {'.md', '.png'}, 'ml': {'.py', '.json', '.md', '.joblib', '.png'},
     'raw': {'.py', '.csv', '.json', '.geojson'}, 'data/metadata': {'.json'},
     'data/raw': {'.csv'}, 'data/processed': {'.csv'}, 'files': {'.csv', '.pdf', '.png'},
     'files/roadlens-site': {'.html', '.css', '.js', '.csv', '.pdf', '.png', '.jpg', '.gif', '.svg'},

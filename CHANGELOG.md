@@ -109,3 +109,11 @@
 - Updated the local origin URL, README clone/setup commands and documentation references.
 - Set the repository description and eight project topics.
 - No application functionality or public deployment changes.
+
+## Phase 5 - Local develop research
+
+- Acquired and profiled official GB STATS19 2023-2025 collision records; pinned sources and hashes, while recording blocked newer KSP/BTP acquisitions.
+- Evaluated Decision Tree, Random Forest, Extra Trees, XGBoost and CatBoost with chronological splits and class-imbalance handling. Kept prediction serving disabled because of weak minority-class performance and lack of Karnataka validation.
+- Added separate severity evidence, confusion matrices, validation permutation importance, read-only API, Severity Research page, ML Lab summary, grounded Assistant answers and reports/PDFs with synchronized offline evidence.
+- Evaluated new temporal lag features for count forecasting; retained the baseline after the new candidates lost on the held-out test.
+- Added population denominator compatibility gates, documented missing local historical weather/exposure data, and preserved all existing count datasets/model artifacts.

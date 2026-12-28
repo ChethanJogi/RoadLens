@@ -78,3 +78,7 @@ Screenshots were captured with the preview browser tool for the login, overview,
 ## Publication CI portability follow-up
 
 The first Linux CI run exposed an expired-cache test which incorrectly assumed system uptime exceeded 15 minutes. The corrected test covers both fresh and long-running hosts using a controlled clock. The local full suite passed 40/40 after the correction; the earlier publication baseline had 39 cases.
+
+## Phase 5 local develop verification
+
+50 Python regressions passed after adding the official-input checksum guard. The clean source export passed the preceding 49-case suite without the ignored raw corpus. Browser checks passed 86/86 in backend mode and 76/76 offline, including 90 theme/viewport states each with zero horizontal overflow and zero axe findings. Two additional mobile long-conversation scans and 10 existing weather checks passed. No GitHub CI run or paid LLM verification was performed. Full methodology, test failures corrected during development and limits: [Phase 5 research](PHASE5_RESEARCH.md).

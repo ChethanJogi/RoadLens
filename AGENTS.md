@@ -80,3 +80,7 @@ After editing frontend files, bump the `?v=` query in `index.html`, and rebuild 
 ## Publication baseline
 
 Git must resolve its top-level to this RoadLens folder before any operation; do not operate on the parent Windows profile repository. Main continues the existing remote history without importing legacy source. Generated ZIPs, QA folders and the unverified incident JPEGs are excluded. Retain THIRD_PARTY_NOTICES.md and original SVG popup illustrations. Use the committed Python lockfile for installation. Publish only after reviewing staged paths and running regressions; do not enable paid providers during QA.
+
+## Phase 5 development rules
+
+Continue on `develop`; `main` is the stable published baseline. Commit verified milestones locally. Do not push develop, merge main or deploy without approval. Never mix the separate GB STATS19 corpus with Karnataka counts. Severity evidence is evaluation-only and POST /api/severity/predict stays disabled until an explicitly reviewed, suitable model and target-domain validation exist. Keep research artifacts out of the count-model registry. Optional extras are pinned in requirements-research.lock.txt; routine startup/tests must not refit models or download datasets. Refresh research-data.js through raw/build_research_data.py after artifact changes.

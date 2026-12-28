@@ -69,7 +69,7 @@ class AssistantQuery(BaseModel):
 
 
 class ReportRequest(BaseModel):
-    kind: Literal['karnataka', 'bengaluru', 'compare', 'trend', 'model', 'explain', 'quality'] = 'karnataka'
+    kind: Literal['karnataka', 'bengaluru', 'compare', 'trend', 'model', 'explain', 'quality', 'severity'] = 'karnataka'
     format: Literal['json', 'html', 'pdf'] = 'json'
     unit: str | None = Field(default=None, max_length=120)
 

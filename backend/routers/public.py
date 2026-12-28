@@ -227,3 +227,22 @@ def district_weather(request: Request, district: str):
     from ..services.weather import weather
     _limit(request, 'weather', 30)
     return weather(district)
+
+
+@router.get('/research')
+def research_summary():
+    from ..services.research import summary
+    return summary()
+
+
+@router.get('/severity/status')
+def severity_status():
+    from ..services.research import summary
+    report = summary()
+    return {'research_version': report['research_version'], **report['severity']}
+
+
+@router.post('/severity/predict')
+def severity_predict(request: Request):
+    _limit(request, 'severity', 20)
+    raise HTTPException(503, 'Severity prediction is disabled: weak minority-class performance and no validated Karnataka model. See /api/severity/status for the research evaluation.')

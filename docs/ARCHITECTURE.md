@@ -97,3 +97,9 @@ Two run modes, same frontend files:
 - The static site stayed working at every step; offline demo mode is unchanged.
 - Backend mode is additive: the same files, one extra mode flag.
 - No paid service, no public deploy, no framework migration.
+
+## Phase 5: separate research boundary
+
+`ml/severity/` validates and evaluates GB STATS19 scene-context severity classifiers. Its artifact/report folder is separate from the count registry. `ml/research/` contains the lag-feature count experiment and non-causal GB context association report. Optional training dependencies are isolated in `requirements-research.lock.txt`; backend runtime serves only the frozen JSON evidence and does not load the GB joblib model or fit models.
+
+`backend/services/research.py` derives a shared research version from all evidence artifacts. `raw/build_research_data.py` publishes the same payload for offline use. Severity Research, the ML Lab, Assistant and reports use that evidence; a version mismatch fails explicitly. No collision-level British data is joined to Karnataka aggregates, and no weather/population variables are injected into existing forecast features.

@@ -3,7 +3,6 @@
 -r requirements.lock.txt
 catboost==1.2.10
 xgboost==3.5.0
-pypdf==7.4.2
 openpyxl==3.1.5
 et-xmlfile==2.0.0
 graphviz==0.21

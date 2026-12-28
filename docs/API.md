@@ -126,3 +126,13 @@ The current scheduled forecast outputs support `naive-last-year`. Selecting a re
 | GET | `/api/admin/health` | System health: users, sessions, artifacts, active models, LLM configured, disk. |
 
 Promotion/rollback update `ml/artifacts/registry.json` and the API immediately. The static `data.js` is rebuilt by the pipeline (`python3 raw/build_site_data.py`), so the site pages reflect a promotion only after that rebuild.
+
+## Phase 5 research evidence (develop)
+
+- `GET /api/research`: severity evaluation, validation permutation explanations, count lag experiment and conditional GB context associations. Includes a content-derived `research_version` independent from the deployed count-model release.
+- `GET /api/severity/status`: GB evaluation and `prediction_enabled: false`.
+- `POST /api/severity/predict`: HTTP 503, always disabled; no Karnataka-validated operational classifier exists.
+- `POST /api/reports/generate` accepts `kind: severity` in JSON/HTML/PDF formats. It attributes GB STATS19 and labels the model as research with prediction disabled.
+- Assistant questions about severity, macro-F1, XGBoost or CatBoost return grounded evidence and limits, rather than count-forecast numbers.
+
+The browser checks backend research version against `research-data.js` and displays a mismatch error rather than mixing versions. Use `python raw/build_research_data.py` after intentional changes to research artifacts. No severity model is auto-promoted into the count registry.

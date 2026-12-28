@@ -58,11 +58,12 @@ Damped growth won validation MAE (89.79 versus 109.42), but lost on the held-out
 
 ## Reproduction
 
-Runtime and evidence display continue to use `requirements.lock.txt`. Optional model-training/dictionary/PDF tooling uses `requirements-research.lock.txt`, installed and checked on Windows Python 3.12; other platforms were not independently installed in this phase.
+Runtime and evidence display continue to use `requirements.lock.txt`. Optional model-training/dictionary tooling uses `requirements-research.lock.txt`, installed and checked on Windows Python 3.12; other platforms were not independently installed in this phase.
 
 ```bash
 python -m pip install -r requirements-research.lock.txt
 python -m data_pipeline.acquire_external --source stats19
+python -m ml.severity.dictionary
 # Intentional experiments only; do not retrain unchanged inputs routinely:
 python -m ml.severity.train
 python -m ml.severity.explain
@@ -76,3 +77,17 @@ The GB research artifact and its dependency versions are separate from `naive-la
 ## Verification
 
 The first full Python run passed 49/49, including tests for feature leakage, temporal lags, invalid datasets, denominator compatibility, evidence synchronization, disabled serving, Assistant grounding and report/PDF correctness. `pip check` found no broken dependencies. The data-only pipeline retained 8 tables, zero errors and two existing warnings. Final browser and packaging results are appended after execution.
+
+### Final executed QA
+
+- Full regression suite after the source-checksum guard: **50/50 passed**. This adds a test rejecting a semantically unchanged CSV whose bytes no longer match the reviewed source manifest.
+- Before that final import guard, the full clean exported source passed **49/49** without the raw GB corpus or local databases. Routine tests do not retrain the severity model or contact data sources.
+- Backend browser suite: **86/86 passed**. Offline browser suite: **76/76 passed**. The expanded matrix covered **90 states per mode** (180 total), with no document-level horizontal overflow and no axe WCAG A/AA violations after fixes.
+- Two additional mobile theme scans verified keyboard accessibility of a long offline Assistant conversation. The longer backend conversation exposed a missing focus target; adding a focusable labelled conversation region resolved it.
+- Existing weather browser checks: **10/10 passed**, using the actual free provider and its failure-handling route.
+- The new offline severity report initially referenced the wrong rendering helper; that runtime bug was fixed and both browser modes then verified its contents. Browser selectors were also updated to handle multiple Assistant messages and repeat uploads to the isolated QA database.
+- Data pipeline: **8 tables, 0 errors, 2 existing warnings**. Frontend/browser JavaScript syntax, Python compilation and `pip check` passed.
+- Offline site archive: **24 entries**, including the research snapshot, passed ZIP integrity checks. Clean export includes the real-data fixture, optional research lockfile and CI configuration, and excludes raw external corpus/databases.
+- Stable count CSVs, original model artifacts and registry were compared against main and are unchanged. Main remains at e3442f41d7c2251015cadc0afa8aa40741b3c772.
+
+No development changes were pushed, no merge into main was performed and no deployment or paid provider calls were made. Docker and cross-platform optional dependency installation were not repeated in this phase. CI configuration is updated locally but was not run on GitHub because develop was not pushed.

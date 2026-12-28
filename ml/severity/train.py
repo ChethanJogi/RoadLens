@@ -70,15 +70,15 @@ def run():
     testing = {}
     for name, model in candidates.items():
         testing[name] = score(ytest, model.predict(xtest).ravel().astype(int), model.predict_proba(xtest))
-    # Research readiness only: held-out macro-F1 must improve on the dummy,
-    # with nonzero recall for every class. No claim of India transfer validity.
-    ready = (testing[winner]['macro_f1'] > testing['most-frequent']['macro_f1'] and
+    # Basic comparison only: exceeding a dummy with nonzero class recall is
+    # not operational approval and never enables prediction serving.
+    surpassed_dummy = (testing[winner]['macro_f1'] > testing['most-frequent']['macro_f1'] and
              all(testing[winner]['per_class'][label]['recall'] > 0 for label in LABELS))
     bundle = Pipeline([('preprocess', preprocess), ('model', candidates[winner])])
     joblib.dump(bundle, ARTIFACTS / 'research-model.joblib', compress=3)
     payload = {'task': 'collision severity conditional on a reported injury collision', 'geography': 'Great Britain only',
         'version': 'stats19-gb-2023-2025-v1', 'selected_model': winner, 'evaluation_completed': True,
-        'surpassed_dummy': ready, 'prediction_enabled': False,
+        'surpassed_dummy': surpassed_dummy, 'prediction_enabled': False,
         'deployment_review': 'Evaluation only. Weak minority-class performance and no Karnataka validation; no operational predictions enabled.',
         'validated_for_karnataka': False, 'created_at': datetime.now(timezone.utc).isoformat(),
         'source': 'UK Department for Transport STATS19 final collision files',
@@ -118,7 +118,7 @@ def run():
     lines += ['', 'Selected by validation: **' + winner + '**. Prediction serving: **disabled**. Comparison to dummy is not operational approval.', '',
               '![Held-out confusion matrices](confusion-matrices.png)', '', '## Limitations', ''] + ['- ' + item for item in payload['limitations']]
     (REPORTS / 'EVALUATION.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
-    print(json.dumps({'selected': winner, 'surpassed_dummy': ready, 'prediction_enabled': False, 'test': testing[winner]}, indent=2), flush=True)
+    print(json.dumps({'selected': winner, 'surpassed_dummy': surpassed_dummy, 'prediction_enabled': False, 'test': testing[winner]}, indent=2), flush=True)
 
 if __name__ == '__main__':
     run()

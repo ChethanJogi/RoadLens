@@ -5,6 +5,7 @@ fields are ever admitted to the feature frame. GB data is never joined to KSP.
 """
 from pathlib import Path
 import hashlib
+import json
 import numpy as np
 import pandas as pd
 
@@ -38,6 +39,12 @@ def context_frame(frame):
 
 def load_year(year, folder=None):
     path = Path(folder or ROOT / 'data/external/stats19') / f'collisions-{year}.csv'
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if folder is None:
+        records = json.loads((ROOT / 'data/metadata/phase5/acquisition.json').read_text(encoding='utf-8'))
+        source = next((item for item in records if item['file'] == f'data/external/stats19/collisions-{year}.csv'), None)
+        if not source or source.get('status') != 'acquired' or source.get('sha256') != digest:
+            raise ValueError('Official source checksum mismatch; review the dataset before training')
     frame = pd.read_csv(path, low_memory=False)
     required = set(CATEGORICAL + ['collision_index', 'collision_year', 'collision_severity', 'date', 'time', 'speed_limit'])
     if not required.issubset(frame.columns):
@@ -50,7 +57,7 @@ def load_year(year, folder=None):
     if not dates.dt.year.eq(year).all():
         raise ValueError('Dates disagree with declared year')
     x = context_frame(frame)
-    report = {'year': year, 'rows': len(frame), 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+    report = {'year': year, 'rows': len(frame), 'sha256': digest,
               'class_counts': {LABELS[i-1]: int((frame['collision_severity'] == i).sum()) for i in [1, 2, 3]},
               'numeric_missing': {key: int(x[key].isna().sum()) for key in NUMERIC},
               'categorical_missing_or_unreported': {key: int((x[key] == '-1').sum()) for key in CATEGORICAL}}

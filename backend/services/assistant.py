@@ -25,6 +25,18 @@ def _fmt(v) -> str:
 
 def deterministic(question: str, context_unit: str | None = None) -> dict:
     q = question.lower().strip()
+    if re.search(r'\b(severity|catboost|xgboost|macro.f1)\b', q):
+        from .research import summary
+        evidence = summary()
+        sev = evidence['severity']
+        metrics = sev['test'][sev['selected_model']]
+        return {'intent': 'severity_research',
+                'answer': f"Separate Great Britain severity research: {sev['selected_model']} was selected using 2024 validation. "
+                          f"On the untouched 2025 test, macro-F1 is {metrics['macro_f1']:.4f}, fatal precision is {metrics['per_class']['Fatal']['precision']:.2%}, "
+                          f"and serious recall is {metrics['per_class']['Serious']['recall']:.2%}. Severity predictions are disabled. "
+                          "This model is not validated for Karnataka, is not accident-count forecasting, and does not estimate the chance of an accident.",
+                'source': sev['source'], 'period': 'GB 2023 train / 2024 validation / 2025 test',
+                'tool_data': {'research_version': evidence['research_version'], 'severity': metrics}}
     units = D.units()
     if re.search(r'\bstations?\b', q) and re.search(r'\b(top|most|highest|rank)\b', q):
         fatal = bool(re.search(r'\bfatal\b', q))

@@ -71,13 +71,14 @@ if (API_MODE) {
   check('admin page lists server accounts', /account/.test(await page.locator('#accountCount').innerText()));
   await page.locator('#reviewDatasets li').first().waitFor();
   check('admin shows dataset validation and training jobs', await page.locator('#serverMaintenance').isVisible() && await page.locator('#reviewJobs li').count() > 0);
+  const uploadsBefore = await page.locator('#reviewDatasets li').filter({ hasText: 'karnataka_bengaluru_accidents_long.csv' }).count();
   await page.locator('#reviewFile').setInputFiles('files/karnataka_bengaluru_accidents_long.csv');
   await page.click('#reviewSubmit');
   await page.waitForFunction(() => {
     const status = document.getElementById('reviewStatus').textContent.trim();
     return status && status !== 'Validating CSV…';
   });
-  await page.locator('#reviewDatasets li').filter({ hasText: 'karnataka_bengaluru_accidents_long.csv' }).waitFor();
+  await page.waitForFunction(previous => [...document.querySelectorAll('#reviewDatasets li')].filter(node => node.textContent.includes('karnataka_bengaluru_accidents_long.csv')).length > previous, uploadsBefore);
   const uploadStatus = await page.locator('#reviewStatus').innerText();
   check('admin uploads a CSV for server validation', /validated/.test(uploadStatus), uploadStatus);
   if (process.env.ROADLENS_TEST_TRAINING === '1') {
@@ -107,7 +108,7 @@ if (API_MODE) {
   await page.waitForTimeout(300);
 }
 
-const views = ['overview', 'map', 'analytics', 'compare', 'risk', 'predict', 'xai', 'whatif', 'lab', 'assistant', 'explorer', 'reports', 'research', 'settings'];
+const views = ['overview', 'map', 'analytics', 'compare', 'risk', 'predict', 'xai', 'whatif', 'lab', 'assistant', 'explorer', 'reports', 'research', 'settings', 'severity'];
 // Sidebar scrolling stays independent from the page in both menu states.
 const navScrollStyle = await page.evaluate(() => {
   const nav = document.querySelector('.nav');
@@ -140,6 +141,23 @@ for (const v of views) {
   await page.waitForTimeout(120);
   check(`view ${v} opens`, await page.evaluate(n => document.getElementById('view-' + n).classList.contains('active'), v));
 }
+
+// Phase 5 is evaluation-only and remains separate from local count forecasts.
+await page.click('.nav-item[data-view="severity"]');
+await page.locator('#severityResearch').filter({ hasText: 'random-forest' }).waitFor();
+check('severity research shows all six model evaluations', await page.locator('#severityResearch table').first().locator('tbody tr').count() === 6);
+check('severity research discloses geography and disabled predictions', /Great Britain/.test(await page.locator('#view-severity').innerText()) && /Prediction is disabled/.test(await page.locator('#view-severity').innerText()));
+check('severity research contains held-out confusion matrix and honest precision', /0.0342/.test(await page.locator('#severityResearch').innerText()) && /Confusion matrix/.test(await page.locator('#severityResearch').innerText()));
+await page.click('.nav-item[data-view="reports"]');
+await page.selectOption('#reportKind', 'severity');
+await page.click('#reportBtn');
+await page.locator('#reportOut').filter({ hasText: 'prediction disabled' }).waitFor();
+check('severity report remains GB research and renders model evidence', /random-forest/.test(await page.locator('#reportOut').innerText()) && /0.3308/.test(await page.locator('#reportOut').innerText()));
+await page.click('.nav-item[data-view="assistant"]');
+await page.fill('#asstInput', 'Explain the severity model macro-F1');
+await page.click('#asstBtn');
+await page.locator('.asst-a').last().filter({ hasText: '0.3308' }).waitFor();
+check('assistant grounds severity answers and disables predictions in both modes', /disabled/.test(await page.locator('.asst-a').last().innerText()) && /Karnataka/.test(await page.locator('.asst-a').last().innerText()));
 
 // Keep details and map overlay scroll regions independent from document scrolling.
 await page.click('.nav-item[data-view="map"]');
@@ -278,8 +296,8 @@ await page.fill('#asstInput', 'Compare Udupi and Dakshina Kannada');
 const assistantResponse = API_MODE ? page.waitForResponse(r => r.url().endsWith('/api/assistant/query')) : null;
 await page.click('#asstBtn');
 if (assistantResponse) check('assistant uses FastAPI', (await assistantResponse).ok());
-await page.locator('.asst-src:not([hidden])').waitFor();
-const asst = await page.evaluate(() => document.querySelector('.asst-a')?.innerText || '');
+await page.locator('.asst-src:not([hidden])').last().waitFor();
+const asst = await page.evaluate(() => [...document.querySelectorAll('.asst-a')].at(-1)?.innerText || '');
 check('assistant answer cites data', /2024/.test(asst) && /2025/.test(asst) && !/NaN/.test(asst));
 if (API_MODE) {
   await page.fill('#asstInput', 'What about 2023?');
@@ -344,6 +362,7 @@ check('Explorer disables and labels export when filters match no rows', await pa
 
 // Shared responsive and accessibility matrix: every dashboard view, two themes, three widths.
 const viewports = [{ width: 1440, height: 900 }, { width: 820, height: 1180 }, { width: 390, height: 844 }];
+const expectedStates = views.length * viewports.length * 2;
 let responsiveStates = 0, overflowingStates = 0, axeChecks = 0, axeViolations = [];
 for (const theme of ['dark', 'light']) {
   for (const viewport of viewports) {
@@ -361,11 +380,11 @@ for (const theme of ['dark', 'light']) {
     }
   }
 }
-check('responsive matrix has no page-level horizontal overflow', responsiveStates === 84 && overflowingStates === 0, `${responsiveStates} states, ${overflowingStates} overflow`);
+check('responsive matrix has no page-level horizontal overflow', responsiveStates === expectedStates && overflowingStates === 0, `${responsiveStates} states, ${overflowingStates} overflow`);
 const reportBrandViolations = axeViolations.filter(v => v.id === 'color-contrast' && v.view === 'reports');
 check('axe accessibility matrix finds no report-page contrast violations', reportBrandViolations.length === 0, `${axeChecks} scans; ${reportBrandViolations.length} report-page findings`);
 check('axe finds no WCAG A/AA violations in the tested matrix', axeViolations.length === 0, axeViolations.length ? JSON.stringify(axeViolations) : `${axeChecks} scans; none found`);
-check('axe accessibility matrix completed all page, theme and viewport states', axeChecks === 84, `${axeChecks} scans`);
+check('axe accessibility matrix completed all page, theme and viewport states', axeChecks === expectedStates, `${axeChecks} scans`);
 
 for (const endpoint of ['/api/predict', '/api/explain', '/api/simulate', '/api/reports/generate', '/api/datasets/explorer/stations']) {
   check(`${endpoint} ${API_MODE ? 'used' : 'unused offline'}`, responses.some(r => r.url().endsWith(endpoint) && r.ok()) === API_MODE);
