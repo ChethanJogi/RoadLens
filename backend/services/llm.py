@@ -1,55 +1,43 @@
-"""Optional LLM rephrasing adapter. No key means no LLM: the deterministic assistant
-stays active. The LLM never receives database access, tools or raw user SQL; it only
-sees the verified tool output already computed by the deterministic assistant."""
-from __future__ import annotations
-
+"""Opt-in provider adapter. Providers select presentation only, never facts/tools."""
 import json
+import os
+import re
 import urllib.request
-
 from ..config import settings
 
-SAFE_SYSTEM = (
-    'You are the RoadLens assistant. Rephrase the verified answer in simple English, '
-    'keeping every number exactly as given. Do not add numbers, causes, forecasts or claims '
-    'that are not in the data. '
-    'Keep the answer under 90 words.'
-)
+SAFE_SYSTEM = 'Return exactly one JSON object: {"style":"concise"} or {"style":"detailed"}. You select presentation only. Do not output facts, tools, code or extra keys.'
 
 
-def configured() -> bool:
-    return bool(settings.gemini_api_key or settings.openai_api_key)
+def configured():
+    provider = os.environ.get('ROADLENS_LLM_PROVIDER', '').strip()
+    return (os.environ.get('ROADLENS_LLM_ENABLED', '0') == '1' and bool(settings.llm_model)
+            and provider in ('openai','gemini') and bool(settings.openai_api_key if provider == 'openai' else settings.gemini_api_key))
 
 
-def rephrase(base: dict) -> str | None:
-    payload = {
-        'verified_answer': base['answer'],
-        'source': base['source'],
-        'period': base['period'],
-    }
-    user_msg = 'Verified data (JSON):\n' + json.dumps(payload, ensure_ascii=False)
-    if settings.gemini_api_key:
-        model = settings.llm_model or 'gemini-2.0-flash'
-        url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={settings.gemini_api_key}'
-        body = {
-            'system_instruction': {'parts': [{'text': SAFE_SYSTEM}]},
-            'contents': [{'role': 'user', 'parts': [{'text': user_msg}]}],
-            'generationConfig': {'temperature': 0.1, 'maxOutputTokens': 220},
-        }
-        req = urllib.request.Request(url, data=json.dumps(body).encode('utf-8'), headers={'Content-Type': 'application/json'})
-        with urllib.request.urlopen(req, timeout=settings.llm_timeout) as r:
-            data = json.loads(r.read().decode('utf-8'))
-        return data['candidates'][0]['content']['parts'][0]['text'].strip()
-    if settings.openai_api_key:
-        model = settings.llm_model or 'gpt-4o-mini'
-        body = {
-            'model': model,
-            'temperature': 0.1,
-            'max_tokens': 240,
-            'messages': [{'role': 'system', 'content': SAFE_SYSTEM}, {'role': 'user', 'content': user_msg}],
-        }
-        req = urllib.request.Request('https://api.openai.com/v1/chat/completions', data=json.dumps(body).encode('utf-8'),
-                                     headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + settings.openai_api_key})
-        with urllib.request.urlopen(req, timeout=settings.llm_timeout) as r:
-            data = json.loads(r.read().decode('utf-8'))
-        return data['choices'][0]['message']['content'].strip()
-    return None
+def select_style(base):
+    if not configured(): return None
+    model = settings.llm_model
+    if not re.fullmatch(r'[A-Za-z0-9._-]{1,100}', model): return None
+    message = json.dumps({'verified_answer': base['answer'], 'source':base['source'], 'period':base['period']})
+    provider = os.environ.get('ROADLENS_LLM_PROVIDER')
+    if provider == 'gemini':
+        url = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent'
+        headers = {'Content-Type':'application/json','x-goog-api-key':settings.gemini_api_key}
+        body = {'systemInstruction':{'parts':[{'text':SAFE_SYSTEM}]}, 'contents':[{'role':'user','parts':[{'text':message}]}], 'generationConfig':{'maxOutputTokens':80,'responseMimeType':'application/json'}}
+    else:
+        url = 'https://api.openai.com/v1/chat/completions'
+        headers = {'Content-Type':'application/json','Authorization':'Bearer '+settings.openai_api_key}
+        body = {'model':model,'messages':[{'role':'system','content':SAFE_SYSTEM},{'role':'user','content':message}], 'max_completion_tokens':100}
+    class SameHostRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *args, **kwargs):
+            raise ValueError('Provider redirects are not allowed')
+    opener = urllib.request.build_opener(SameHostRedirect)
+    request = urllib.request.Request(url,data=json.dumps(body).encode(),headers=headers)
+    with opener.open(request,timeout=max(1,min(settings.llm_timeout,20))) as response:
+        raw=response.read(65537)
+    if len(raw)>65536: return None
+    data=json.loads(raw)
+    text=data['candidates'][0]['content']['parts'][0]['text'] if provider=='gemini' else data['choices'][0]['message']['content']
+    result=json.loads(text)
+    if not isinstance(result,dict) or set(result)!={'style'} or result['style'] not in ('concise','detailed'): return None
+    return result['style']

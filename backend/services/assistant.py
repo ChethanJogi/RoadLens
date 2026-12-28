@@ -137,20 +137,35 @@ def deterministic(question: str, context_unit: str | None = None) -> dict:
             'source': 'RoadLens deterministic assistant', 'period': 'n/a', 'tool_data': {}}
 
 
-def answer(question: str, context_unit: str | None = None) -> dict:
-    """Deterministic answer first. If an LLM key is configured, the model may only
-    rephrase the verified tool data; on any failure the deterministic text is returned."""
-    base = deterministic(question, context_unit)
+def answer(question: str, context_unit: str | None = None, context: dict | None = None, use_provider: bool = True) -> dict:
+    from .assistant_tools import run, named_units
+    base = run(question, context, context_unit) or deterministic(question, context_unit)
     out = dict(base)
+    units = named_units(question)
+    out.setdefault('context', {'units': units or ([context_unit] if context_unit in D.units() else []),
+                              'topic': 'severity' if base['intent'] == 'severity_research' else 'model' if base['intent'] == 'model' else 'compare' if base['intent']=='compare' else 'general', 'year': 2024})
     unit = base['tool_data'].get('unit')
-    out['context_unit'] = unit.get('unit') if isinstance(unit, dict) else unit
+    out.setdefault('context_unit', unit.get('unit') if isinstance(unit, dict) else unit)
+    if base['intent'] == 'compare':
+        rows=base['tool_data']['units']
+        out['chart']={'title':'Recorded crashes, 2024','labels':[row['unit'] for row in rows], 'series':[{'name':'Recorded crashes','values':[row['crashes2024'] for row in rows]}],'unit':'count'}
+    out['versions'] = D.release()
+    out['uncertainty'] = ('GB severity research is not validated for Karnataka; scores are uncalibrated and predictions remain disabled.'
+                          if base['intent'] == 'severity_research' else 'Forecasts are untested estimates. Error bands are descriptive plus/minus RMSE, not confidence intervals. Recorded totals are counts, not individual accident probabilities.')
+    source_url = ('https://www.gov.uk/government/statistical-data-sets/road-safety-open-data' if base['intent'] == 'severity_research'
+                  else 'https://open-meteo.com/' if base['intent'] == 'weather' else 'https://data.opencity.in/dataset/road-accidents-in-karnataka')
+    if base['intent']=='top_stations': source_url='https://data.opencity.in/dataset/bengaluru-road-crashes-data'
+    if base['intent']=='model': source_url='https://github.com/ChethanJogi/RoadLens/blob/main/ml/reports/MODEL_EVALUATION.md'
+    out['citations'] = [] if base['intent'] in ('unsupported','fallback','clarify') else [{'title':base['source'], 'url':source_url, 'coverage':base['period']}]
+    out['followups'] = ['Show historical trend for ' + (units[0] if units else context_unit or 'Udupi'), 'Which model performs best?', 'Explain Severity Research']
     out['llm_used'] = False
-    if llm.configured() and base['intent'] != 'fallback':
+    out['provider_status'] = 'disabled'
+    if use_provider and llm.configured() and base['intent'] not in ('fallback','unsupported','clarify'):
         try:
-            text = llm.rephrase(base)
-            if text:
-                out['rephrased_answer'] = text
-                out['llm_used'] = True
+            style = llm.select_style(base)
+            out['provider_status'] = 'validated-style' if style else 'invalid-output-fallback'
+            out['llm_used'] = bool(style)
+            out['presentation'] = style or 'detailed'
         except Exception:
-            out['llm_used'] = False
+            out['provider_status'] = 'unavailable-fallback'
     return out

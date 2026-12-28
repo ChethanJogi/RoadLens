@@ -67,3 +67,11 @@ def weather(district):
                 return {**old[1], 'cached': True, 'stale': True, 'warning': 'Provider unavailable; showing previously retrieved weather.'}
             _cache[district] = (now, None)
             raise HTTPException(503, 'Weather provider unavailable; retry after one minute')
+
+
+def cached_snapshot(district):
+    """Assistant-only cache read: never contacts the provider."""
+    with _lock:
+        item = _cache.get(district)
+        if not item or not item[1]: return None
+        return {**item[1], 'cached': True, 'stale': time.monotonic() - item[0] >= 900}
