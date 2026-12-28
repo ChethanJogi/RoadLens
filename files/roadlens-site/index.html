@@ -7,7 +7,7 @@
 <meta name="description" content="RoadLens: geospatial road safety intelligence for Karnataka and Bengaluru. Predict. Visualize. Prevent.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 6 44 40 H4 Z' fill='none' stroke='%232fe0c4' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/vendor/leaflet.css">
-<link rel="stylesheet" href="style.css?v=rl10">
+<link rel="stylesheet" href="style.css?v=rl11">
 </head>
 <body class="logged-out">
 <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -691,10 +691,11 @@
       <div class="page-head">
         <span class="eyebrow">AI &amp; Machine Learning</span>
         <h2>RoadLens Assistant</h2>
-        <p>A deterministic question-and-answer tool. It reads the datasets loaded on this site and answers fixed query types with real numbers. No language model is connected, so it cannot invent answers. If it does not understand a question, it says so.</p>
+        <p>Explore verified datasets with contextual follow-ups, interactive analytical charts and cited reports. Statistics come from validated tools; optional providers select presentation only.</p>
       </div>
       <div class="card">
         <div class="asst-chips" id="asstChips"></div>
+        <div class="asst-chips"><button class="btn small" type="button" id="asstClear">Clear conversation</button><button class="btn small" type="button" id="asstExport" disabled>Download conversation</button></div>
         <form class="asst-form" id="asstForm" autocomplete="off">
           <input class="input" id="asstInput" maxlength="500" placeholder="Ask: Which districts recorded the most accidents? Compare Udupi and Dakshina Kannada" aria-label="Ask the assistant">
           <button class="btn primary" type="submit" id="asstBtn">Ask</button>
@@ -910,9 +911,10 @@
 <script src="geo.js"></script>
 <script src="data.js?v=rl2"></script>
 <script src="site-config.js"></script>
-<script src="api.js?v=rl3"></script>
+<script src="api.js?v=rl4"></script>
 <script src="research-data.js?v=p5-1"></script>
-<script src="pages.js?v=rl12"></script>
+<script src="assistant-tools.js?v=p6-1"></script>
+<script src="pages.js?v=rl13"></script>
 <script src="app.js?v=rl16"></script>
 </body>
 </html>

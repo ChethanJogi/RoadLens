@@ -948,3 +948,14 @@ body.light .rep-brand{color:#0b7669}
 .wi-dim { opacity: .62; }
 .wi-dim:focus { opacity: 1; }
 .input.wi-invalid { border-color: #ff8a83 !important; box-shadow: 0 0 0 2px rgba(255, 138, 131, .25); }
+
+/* Assistant analytical chart: native keyboard buttons and visible exact-value feedback. */
+.asst-chart{margin:12px 0;padding:10px;border:1px solid var(--line);border-radius:8px;max-width:100%;overflow-wrap:anywhere}
+.asst-chart-points{display:flex;gap:6px;align-items:flex-end;margin:8px 0;min-width:0}
+.asst-chart-point{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:5px;padding:5px;font-size:11px}
+.asst-chart-bar{display:block;margin:0 auto 5px;width:70%;background:var(--teal)}
+.asst-chart-point[aria-pressed=true],.asst-chart-point:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+
+.asst-src a{color:var(--teal);text-decoration:underline}
+body.light .asst-src a{color:#087f72}
+.asst-src a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}

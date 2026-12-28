@@ -582,58 +582,72 @@
     function initAssistant() {
       if (asstReady) return;
       asstReady = true;
-      const chips = document.getElementById('asstChips');
-      chips.innerHTML = SUGGESTED.map(s => `<button type="button" class="asst-chip" data-q="${esc(s)}">${esc(s)}</button>`).join('');
-      const form = document.getElementById('asstForm'), input = document.getElementById('asstInput'), out = document.getElementById('asstOut');
-      let contextUnit, latest = 0;
-      async function ask(text) {
-        const q = String(text || '').trim();
-        if (!q) return;
-        out.querySelector('.asst-empty')?.remove();
-        const turn = document.createElement('div');
-        turn.className = 'asst-turn';
-        turn.innerHTML = `<div class="asst-q">${esc(q)}</div><div class="asst-a" role="status"></div><div class="asst-src" hidden></div>`;
-        out.appendChild(turn);
-        out.scrollTop = out.scrollHeight;
-        const answer = turn.querySelector('.asst-a');
-        const source = turn.querySelector('.asst-src');
-        if (api.server) {
-          const context = contextUnit || api.selectedUnit(), id = ++latest;
-          async function send() {
-            answer.textContent = 'Looking up RoadLens data…';
-            try {
-              const result = await api.server.post('/api/assistant/query', { question: q, context_unit: context });
-              if (id === latest && result.context_unit) contextUnit = result.context_unit;
-              answer.textContent = result.answer || 'No answer was returned.';
-              source.textContent = [result.source, result.period].filter(Boolean).join(' · ');
-              source.hidden = !source.textContent;
-            } catch (error) {
-              answer.textContent = error.retryAfter ? `Try again in ${error.retryAfter} seconds.` : `The RoadLens Assistant is unavailable. ${error.message}`;
-              const retry = document.createElement('button');
-              retry.className = 'btn small';
-              retry.type = 'button';
-              retry.textContent = 'Retry question';
-              retry.addEventListener('click', send);
-              answer.append(' ', retry);
-            }
-          }
-          await send();
-        } else {
-          const result = asstAnswer(q);
-          answer.innerHTML = result.html;
-          source.textContent = result.src;
-        }
-        source.hidden = !source.textContent;
-        if (out.lastElementChild === turn) out.scrollTop = out.scrollHeight;
-      }
-      chips.addEventListener('click', e => {
-        const b = e.target.closest('.asst-chip');
-        if (!b) return;
-        input.value = b.dataset.q;
-        ask(b.dataset.q);
+      const chips=document.getElementById('asstChips'),form=document.getElementById('asstForm'),input=document.getElementById('asstInput'),out=document.getElementById('asstOut');
+      chips.innerHTML=[...SUGGESTED,'Show historical trend for Udupi','Explain Severity Research','What weather information is available?'].map(q=>`<button type="button" class="asst-chip" data-q="${esc(q)}">${esc(q)}</button>`).join('');
+      let context={},contextUnit,epoch=0,busy=false;
+      const turns=[];
+      function reset(){epoch++;context={};contextUnit=undefined;turns.length=0;out.innerHTML='<p class="muted small">Conversation cleared. Ask a verified-data question.</p>';busy=false;document.getElementById('asstBtn').disabled=false;document.getElementById('asstExport').disabled=true;}
+      document.getElementById('asstClear').addEventListener('click',reset);
+      document.getElementById('logoutBtn').addEventListener('click',reset);
+      document.getElementById('asstExport').addEventListener('click',()=>{
+        const text=turns.map(t=>'Question: '+t.question+'\nAnswer: '+t.answer+'\nSources: '+t.source+'\nPeriod: '+t.period+'\n'+t.uncertainty).join('\n\n');
+        downloadBlob(new Blob(['RoadLens analytical conversation\n'+text],{type:'text/plain;charset=utf-8'}),'roadlens-analysis.txt');
       });
-      form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); input.value = ''; });
-      out.innerHTML = '<div class="asst-empty muted small">Ask a question above, or pick a suggestion. Answers come only from the data on this site.</div>';
+      function chart(host,data){
+        if(!data?.series?.length)return;
+        const region=document.createElement('div');region.className='asst-chart';
+        const heading=document.createElement('p');heading.textContent=data.title;region.append(heading);
+        const caption=document.createElement('p');caption.className='muted small';caption.setAttribute('aria-live','polite');caption.textContent='Select a point for its exact recorded value. Missing values are unavailable.';
+        const maximum=Math.max(1,...data.series.flatMap(series=>series.values).filter(v=>v!==null));
+        data.series.forEach(series=>{
+          const name=document.createElement('b');name.textContent=series.name;region.append(name);
+          const points=document.createElement('div');points.className='asst-chart-points';
+          data.labels.forEach((label,index)=>{const value=series.values[index],button=document.createElement('button');button.type='button';button.className='asst-chart-point';button.setAttribute('aria-pressed','false');button.setAttribute('aria-label',series.name+', '+label+': '+(value===null?'unavailable':fmt(value)));
+            button.innerHTML=`<span class="asst-chart-bar" style="height:${value===null?0:Math.max(2,value/maximum*90)}px"></span><span>${esc(label)}</span>`;
+            button.addEventListener('click',()=>{points.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));button.setAttribute('aria-pressed','true');caption.textContent=series.name+', '+label+': '+(value===null?'unavailable':fmt(value))+' '+data.unit;});points.append(button);});
+          region.append(points);
+        });
+        region.append(caption);host.append(region);
+      }
+      async function ask(text){
+        const q=String(text||'').trim();if(!q||busy)return;
+        busy=true;const generation=epoch,prior=JSON.parse(JSON.stringify(context));document.getElementById('asstBtn').disabled=true;
+        out.querySelector('.asst-empty')?.remove();
+        const turn=document.createElement('div');turn.className='asst-turn';turn.innerHTML=`<div class="asst-q">${esc(q)}</div><div class="asst-a" role="status">Looking up verified data...</div><div class="asst-src" hidden></div>`;out.append(turn);
+        const answer=turn.querySelector('.asst-a'),source=turn.querySelector('.asst-src');
+        try{
+          let result;
+          if(api.server){result=await api.server.post('/api/assistant/query',{question:q,context_unit:contextUnit||api.selectedUnit(),context:prior});}
+          else{
+            result=window.RoadLensAssistantTools.query(q,prior,D);
+            if(!result){const old=asstAnswer(q);const temp=document.createElement('div');temp.innerHTML=old.html;const names=findUnits(q);result={answer:temp.innerText,html:old.html,source:old.src,period:'Bundled verified snapshot',context:{units:names,topic:/compare|versus/.test(q)?'compare':/severity|macro.f1/.test(q)?'severity':'general',year:2024}};
+              if(names.length===2&&/compare|versus/.test(q))result.chart={title:'Recorded crashes, 2024',labels:names,series:[{name:'Recorded crashes',values:names.map(n=>unitMap[n].crashes2024)}],unit:'count'};
+            }
+            result.versions={data_version:META.dataVersion,model_version:MODEL_VER,preferred_forecast:'naive-last-year'};
+            result.uncertainty=/severity|macro.f1|catboost|xgboost/.test(q)?'Great Britain research only; severity prediction is disabled.':'Forecasts are untested. Error bands are descriptive, not confidence intervals; counts are not accident probabilities.';
+          }
+          if(generation!==epoch)return;
+          context=result.context||{};contextUnit=result.context_unit||context.units?.[0];
+          answer.textContent='';
+          if(result.html)answer.innerHTML=result.html;else if(result.presentation==='concise'){const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent='Verified analytical answer (expand)';const text=document.createElement('p');text.textContent=result.answer;details.append(summary,text);answer.append(details);}else answer.textContent=result.answer;
+          const metadata=document.createElement('p');metadata.className='small muted';metadata.textContent=[/severity|macro.f1|catboost|xgboost/.test(q)?'Great Britain severity research':'Karnataka analytical tools',result.period,result.versions?.research_version||result.versions?.data_version,/severity|macro.f1|catboost|xgboost/.test(q)?'Prediction disabled':result.versions?.preferred_forecast].filter(Boolean).join(' | ');answer.append(metadata);
+          const uncertainty=document.createElement('p');uncertainty.className='small';uncertainty.textContent=result.uncertainty||'';answer.append(uncertainty);
+          source.hidden=false;source.textContent=result.source||'Verified bundled data';
+          if(!api.server && result.source && !['unsupported','clarify'].includes(result.intent))result.citations=[{title:result.source,url:/severity|macro.f1|catboost|xgboost/.test(q)?'https://www.gov.uk/government/statistical-data-sets/road-safety-open-data':/weather|rain/.test(q)?'https://open-meteo.com/':'https://data.opencity.in/dataset/road-accidents-in-karnataka'}];
+          if(result.citations?.length)source.textContent='Sources: ';
+          (result.citations||[]).forEach(c=>{try{const url=new URL(c.url);if(url.protocol!=='https:'||!['data.opencity.in','www.gov.uk','open-meteo.com','github.com'].includes(url.hostname))return;const link=document.createElement('a');link.href=url.href;link.textContent=' '+c.title;link.target='_blank';link.rel='noopener';source.append(link);}catch(e){}});
+          chart(answer,result.chart);
+          const next=document.createElement('div');next.className='asst-chips';(result.followups||['Show historical trend for '+(contextUnit||'Udupi'),'Which model performs best?']).forEach(q2=>{const button=document.createElement('button');button.type='button';button.className='asst-chip';button.textContent=q2;button.addEventListener('click',()=>ask(q2));next.append(button);});turn.append(next);
+          if(api.server){const pdf=document.createElement('button');pdf.type='button';pdf.className='btn small';pdf.textContent='Download analysis PDF';pdf.addEventListener('click',async()=>{pdf.disabled=true;try{const file=await api.server.assistantPdf({question:q,context:prior,context_unit:contextUnit});downloadBlob(file,'roadlens-analysis.pdf');}catch(error){uncertainty.textContent='Report unavailable: '+error.message;}finally{pdf.disabled=false;}});turn.append(pdf);}
+          document.getElementById('asstExport').disabled=false;
+          turns.push({question:q,answer:result.answer,source:result.source,period:result.period,uncertainty:result.uncertainty});
+          if(turns.length>20){turns.shift();out.querySelector('.asst-turn')?.remove();}
+        }catch(error){if(generation===epoch){answer.textContent='The RoadLens Assistant is unavailable. '+error.message;const retry=document.createElement('button');retry.type='button';retry.className='btn small';retry.textContent='Retry question';retry.addEventListener('click',()=>{turn.remove();ask(q);});answer.append(' ',retry);}}
+        finally{if(generation===epoch){busy=false;document.getElementById('asstBtn').disabled=false;out.scrollTop=out.scrollHeight;}}
+      }
+      chips.addEventListener('click',e=>{const button=e.target.closest('.asst-chip');if(button)ask(button.dataset.q);});
+      form.addEventListener('submit',e=>{e.preventDefault();const q=input.value;input.value='';ask(q);});
+      out.innerHTML='<p class="asst-empty muted small">Ask about verified datasets. Conversation stays in this tab, with at most 20 answers; clearing or signing out removes it.</p>';
     }
 
     /* ---------------- Dataset Explorer ---------------- */
