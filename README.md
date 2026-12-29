@@ -14,6 +14,12 @@ Academic project: *Traffic Accident Prediction and Analysis Using Machine Learni
 |---|---|
 | ![RoadLens intelligence map in dark mode](docs/screenshots/map-dark.png) | ![RoadLens overview in light mode](docs/screenshots/overview-light.png) |
 
+| Assistant - dark | Assistant - light |
+|---|---|
+| ![Grounded RoadLens Assistant in dark mode](docs/screenshots/assistant-dark.png) | ![Grounded RoadLens Assistant in light mode](docs/screenshots/assistant-light.png) |
+
+![RoadLens Assistant on a mobile viewport](docs/screenshots/assistant-mobile.png)
+
 ![Weather and Traffic Intelligence](docs/screenshots/weather-dark.png)
 
 Screenshots are captured from the local application. Weather screenshot data: [Open-Meteo](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)); values are reformatted for display. Weather availability depends on the provider and network. No public deployment is linked.
@@ -24,7 +30,7 @@ Screenshots are captured from the local application. Weather screenshot data: [O
 - **Research and forecasting:** preferred previous-year baseline, Lasso explanations, validated What-If scenarios, model evaluation lab and explicit model versions.
 - **Data tools:** searchable and paginated Dataset Explorer, filtered CSV downloads with spreadsheet formula protection, reports and PDF downloads.
 - **Weather intelligence:** backend-cached Open-Meteo current conditions, forecasts and recent model history, district map layers, timestamps and attribution. Live traffic is explicitly unavailable.
-- **Grounded assistant:** deterministic answers from the available data; optional backend LLM integration is disabled without credentials and is not needed for the demo.
+- **Grounded Assistant:** contextual follow-ups, district comparisons, filtered historical trends, explicit recorded-versus-forecast periods, interactive charts, cited reports, model and separate GB severity explanations. Deterministic offline mode works without a key. Optional backend Gemini/OpenAI summaries only receive validated tool results, cannot select tools or query data, and are rejected if they add unsupported numeric values or citations. Provider use requires explicit opt-in and may incur provider charges.
 - **Administration:** server sessions, role checks, CSRF protection, dataset validation, training jobs, audit records and explicit model promotion/rollback.
 - **Usability:** dark/light/system themes, responsive pages, accessible map search, independent sidebar/details scrolling and offline demonstration mode.
 
@@ -69,7 +75,7 @@ R-squared is not accuracy. Displayed error bands are descriptive plus/minus RMSE
 
 ## Installation
 
-Use Python 3.12 and the committed dependency lockfile. No paid API is required.
+Use Python 3.12 and the committed dependency lockfile. No AI provider is required for installation or the offline demo.
 
 ### Windows PowerShell
 

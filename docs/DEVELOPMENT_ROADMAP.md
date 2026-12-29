@@ -2,6 +2,14 @@
 
 Status key: done / partial / not started. "Done" means implemented and checked (see `docs/TESTING.md`).
 
+## Phase 6 continuation — Assistant and publication reliability
+
+- Assistant analytical tools are allowlisted and deterministic. Unsupported locations never inherit the Karnataka aggregate; historical ranges are filtered to available years; recorded totals (2020–2024) and the one untested 2025 forecast target have separate responses.
+- Optional OpenAI/Gemini explanation summaries receive only the validated tool result and fixed evidence reference `R1`. They cannot choose tools, query a dataset or supply citations; output with ungrounded numeric values or altered references falls back to deterministic text. Providers remain disabled by default and may incur charges when explicitly enabled.
+- Offline mode retains its deterministic query tools and uses no provider. Mobile navigation is a drawer; Assistant suggestions start compactly and conversation content uses page scrolling on mobile.
+- Cross-platform pipeline hashes use canonical LF CSV bytes. Temporary paths outside the repository use stable `external/<filename>` labels. Windows validation passes locally; Linux behavior remains for GitHub Actions to verify.
+- Local Python, API/offline browser, Weather, Assistant, accessibility, responsive and data reproducibility checks passed. The remaining publication gates are the remote `develop` Actions result and, after it is green, a normal `develop` → `main` merge with a green `main` run. Do not interpret local tests as remote CI results.
+
 ## Phase 0 — Repository audit and baseline (done)
 
 - Full audit of files, pages, data, model results, auth, dependencies, licence, UI and console errors.
@@ -58,10 +66,10 @@ Status key: done / partial / not started. "Done" means implemented and checked (
 - Done: exact Lasso local and global explanations tied to the active explanation model, model metadata/version, backtest vs full-model labelling, actual vs predicted, residual table and bins, error summary, chronological table, limitations.
 - SHAP not used: the only selected explanation model is linear Lasso; SHAP would add no information.
 
-## Phase 9 — RoadLens Assistant (done; live LLM path untested)
+## Phase 9 — RoadLens Assistant (deterministic path and mocked provider contract tested)
 
 - Deterministic answers over verified values, source and period in every answer, safe fallback.
-- Optional server-side LLM rephrasing (`backend/services/llm.py`, Gemini or OpenAI via env key) with fixed intents, no tools or SQL given to the model. Live provider call was not tested (no key, no paid service).
+- Optional server-side evidence-grounded explanations (`backend/services/llm.py`, Gemini or OpenAI via env key). No raw question or conversation is sent; no tools or SQL are exposed. The provider response must cite the supplied result reference and may not introduce numbers or citations. Live provider calls are intentionally not tested (no key and no paid service).
 
 ## Phase 10 — Dataset Explorer and reports (done)
 

@@ -66,10 +66,9 @@ Screenshots were captured with the preview browser tool for the login, overview,
 
 ## 4. Known test gaps
 
-- No pytest coverage for `backend/services/llm.py` network calls.
-- No automated test for the admin dataset upload size limit boundary or the assistant's optional LLM path.
-- Browser checks are not yet wired into CI (Playwright not installed in this environment).
-- No load or performance test.
+- No real Gemini/OpenAI request was made; paid-provider behavior is covered with mocked responses only.
+- No physical-printer test or load/performance benchmark was run.
+- Docker Compose configuration was checked, but container runtime validation requires a running Docker daemon.
 
 ## Phase 3 verification (2026-12-28)
 
@@ -82,3 +81,15 @@ The first Linux CI run exposed an expired-cache test which incorrectly assumed s
 ## Phase 5 local develop verification
 
 50 Python regressions passed after adding the official-input checksum guard. The clean source export passed the preceding 49-case suite without the ignored raw corpus. Browser checks passed 86/86 in backend mode and 76/76 offline, including 90 theme/viewport states each with zero horizontal overflow and zero axe findings. Two additional mobile long-conversation scans and 10 existing weather checks passed. No GitHub CI run or paid LLM verification was performed. Full methodology, test failures corrected during development and limits: [Phase 5 research](PHASE5_RESEARCH.md).
+
+## Phase 6 final local verification (2026-12-29)
+
+- Full Python regression suite: **76 passed** using the existing Windows Python 3.12 virtual environment and a project-local pytest temp directory. Provider tests used mocked OpenAI/Gemini responses; no key or paid request was used.
+- `pip check`: no broken requirements. Nine Node syntax checks passed for changed and dependent frontend/browser scripts.
+- `python -m data_pipeline` ran twice against unchanged sources: eight tables, zero errors, two existing warnings. Generated dataset-version and quality-report hashes matched across both runs.
+- Browser API mode: acceptance **86/86**; covers admin upload/draft protection, map search and playback, synchronized filters, prediction, explanation, What-If, report/PDF and CSV export. The full **90** page/theme/viewport accessibility scans reported zero axe issues and zero horizontal overflow.
+- Browser offline mode: acceptance **76/76**; retains the deterministic Assistant and demo behavior. The same **90**-state accessibility and responsive matrix passed without API services.
+- Assistant-specific browser suite: API **31 checks**, offline **28 checks**, covering unsupported geography, historical ranges, forecast scope, context, injection attempts, mocked-provider output contract, mobile header/content, reports and citations. Weather browser suite: **10 checks** with an intercepted fixture response.
+- Docker Compose config succeeds; `docker version` cannot connect because the local Docker Engine pipe is absent.
+- New dark, light and mobile screenshots are in `docs/screenshots/assistant-*.png`. The local ignored `files/roadlens-site.zip` was rebuilt and checked for archive integrity and required files, including `assistant-tools.js`.
+- GitHub Actions status is recorded only after the authorized `develop` push; local results are not represented as remote CI results.

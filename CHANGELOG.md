@@ -1,5 +1,14 @@
 # Changelog
 
+## Phase 6 Assistant reliability and verified summaries
+
+- Rejected unsupported places before answering analytics; applied explicit historical date ranges and separated recorded counts from the sole untested 2025 forecast target.
+- Added regression coverage for unsupported geography, year filters, historical-versus-forecast wording, unsupported forecast horizons and offline behavior.
+- Replaced provider style selection with optional evidence-grounded explanation summaries. The backend sends only deterministic tool results, keeps provider credentials server-side, requires the response to cite the supplied evidence reference and rejects new numeric values/citations. Provider failures retain the deterministic answer. No real provider calls are part of QA.
+- Added a mobile navigation drawer, reduced initial Assistant suggestions, allowed the full conversation to flow with mobile page scrolling and updated accurate provider/possible-cost copy.
+- Added Assistant dark/light/mobile screenshots and updated the public README. The regenerated static download is a local ignored artifact and is not committed.
+- Made validation paths portable across Windows drives and made CSV source hashes canonical across CRLF/LF checkouts.
+
 ## Targeted maintenance
 
 - Isolated Swagger UI’s CSP to `/api/docs` and pinned the CDN scripts and styles with integrity checks.
