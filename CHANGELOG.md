@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Bound API request bodies before JSON and multipart parsing, with a separate allowance for CSV uploads.
+- Use a database and forecast artifact readiness probe for Docker health checks.
+
+- Bind Docker Compose to loopback and enable secure cookies by default.
+- Provide a separate local demo override and exclude development files from the runtime image.
+
 ## Phase 6 Assistant reliability and verified summaries
 
 - Rejected unsupported places before answering analytics; applied explicit historical date ranges and separated recorded counts from the sole untested 2025 forecast target.

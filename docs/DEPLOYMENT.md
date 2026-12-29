@@ -76,9 +76,36 @@ docker compose run --rm api python -m backend.create_admin admin@example.com "Ad
 docker compose up --build
 ```
 
-The image runs as a non-root user, serves on port 8000, stores SQLite and uploads in the `roadlens_data` volume, and has a health check. The compose file keeps demo mode off. For HTTPS, put a reverse proxy in front and set `ROADLENS_COOKIE_SECURE=1`.
+The image runs as a non-root user and stores SQLite and uploads in the project's `roadlens_data` volume. Compose publishes to loopback and defaults to secure cookies with demo accounts disabled. Use an HTTPS reverse proxy for authenticated production access. Set `ROADLENS_PORT` before starting to select an unused host port.
 
-> Docker was not available in the verification environment; the Dockerfile and compose file are written but the image build was **not executed** there. Check the build on your machine before relying on it.
+For a local HTTP demo, use a separate project so it has its own volume:
+
+```sh
+docker compose -p roadlens-demo -f docker-compose.yml -f docker-compose.demo.yml up --build
+```
+
+Back up SQLite and uploads together. Stop the RoadLens service to quiesce writes, then back up the named volume and keep a copy outside Docker. Restore into a fresh volume on an isolated Compose project first. Verify SQLite integrity and check that administrator login and uploaded datasets work before using the restored volume. Model changes written under `/app/ml` require a separate backup before replacing the container.
+
+For a stateful installation on a free plan, investigate an Oracle Always Free VM with block storage. Check capacity, architecture compatibility, transfer allowances, and idle reclamation before relying on it. Render's free Docker service is suitable for an ephemeral demo. It has 512 MB RAM, sleeps after inactivity, and does not offer a persistent disk on the free plan. See [Oracle Always Free resources](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm), [Render free services](https://render.com/docs/free), and [Render pricing](https://render.com/pricing).
+
+### Release plan
+
+The local Phase 7A image comparison used Docker Desktop with a Linux backend. Each HTTP sample used a fresh curl process against loopback. The table reports 15 sequential samples per route and one idle Docker stats sample per image.
+
+| Measurement | Baseline | Candidate |
+|---|---:|---:|
+| Build wall time | 235.31 s (cold) | 6.27 s (cached dependencies) |
+| Image size reported by Docker | 1,151,894,579 bytes | 1,040,142,352 bytes |
+| Time from Docker run to HTTP readiness | 11.45 s | 3.12 s |
+| Homepage HTTP median / p95 | 6.21 / 9.07 ms | 6.17 / 8.57 ms |
+| Overview API median / p95 | 5.19 / 14.62 ms | 8.37 / 33.12 ms |
+| Idle CPU and memory | 0.20%, 155.5 MiB | 0.18%, 154.5 MiB |
+
+Both images reached Docker healthy status after restart. Each retained an upload directory marker and passed SQLite integrity checking after restart. A separate drill replaced the container, opened the original volume, backed up the database with SQLite's backup API, and started another container against the restored database in a fresh volume. The persisted test row and integrity check passed after restore. The startup samples include host and Docker overhead. The HTTP measurements cover transfer time only and do not measure browser rendering.
+
+Docker probes `/api/ready`, which opens the existing database in read-only mode and checks the forecast artifacts. `/api/health` continues to report release metadata.
+
+Use `v2.1.0` as the proposed release version after Phase 7A acceptance. Verify the version is unused before tagging. Base the release on the stable merge commit after its CI passes. Include tested startup instructions, the changelog, image and benchmark results, data and model versions, screenshots, and known limitations. Verify any downloadable demo archive and publish its SHA-256 checksum with the release notes.
 
 ## E. Rebuilding data, model and site
 

@@ -62,3 +62,10 @@ Run with `ROADLENS_DEMO_MODE=0` and `ROADLENS_ENV=production` for real use. The 
 - [ ] Proxy rate limits configured
 - [ ] `.env` not committed; secrets only in environment variables
 - [ ] Run `python -m pytest` before deployment
+## Phase 7A dependency release gate
+
+The isolated `pip-audit` check of `requirements.lock.txt` found CVE-2026-137940 in Pillow 13.0.0. Matplotlib and ReportLab require Pillow through package metadata. Removing the lock entry would leave Pillow as a resolved dependency and compromise reproducibility. The [upstream advisory](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9) lists 13.1.0 as patched. The [PyPI version endpoint](https://pypi.org/pypi/Pillow/13.1.0/json) returned HTTP 404 during verification.
+
+RoadLens accepts CSV uploads and has no application call to Pillow ImageMath. The advisory concerns a specific ImageMath operation on integer image data. Keep user image processing out of these endpoints. Leave the advisory visible and hold the stable release until a supported fix is available and passes the lockfile audit and regressions.
+
+Production container request logs use JSON with a route template, method, status and duration. They omit URL queries, header values, request bodies and client identifiers. Review reverse proxy and server exception logs separately.
