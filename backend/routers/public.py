@@ -89,12 +89,15 @@ def datasets_quality():
 def overview():
     dep = D.deployed()
     reg = D.registry()
+    preferred = reg.get('active_forecast')
     return {
-        **D.release(),
+        'data_version': D.DATA_VERSION,
+        'model_version': dep['version'],
+        'preferred_forecast': preferred,
         'latest_data_year': 2024, 'forecast_target_year': 2025,
         'kpis': D.kpis(), 'trend': D.trend(),
         'model': {
-            'preferred_forecast': reg.get('active_forecast'),
+            'preferred_forecast': preferred,
             'explanation_model': {'id': 'lasso-2023-2024', 'version': dep.get('version')},
             'forecast_2025_preferred_total': dep.get('forecast_2025_preferred_total'),
             'forecast_2025_lasso_total': dep.get('forecast_2025_lasso_total'),

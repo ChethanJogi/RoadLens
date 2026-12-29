@@ -105,6 +105,17 @@ Both images reached Docker healthy status after restart. Each retained an upload
 
 Docker probes `/api/ready`, which opens the existing database in read-only mode and checks the forecast artifacts. `/api/health` continues to report release metadata.
 
+Phase 7A.1 verified that a CSV uploaded through the authenticated admin API and its database record survived full container replacement on the same volume.
+
+The Windows Overview handler profile showed 1,000 registry reads in 500 calls before optimization and 500 afterward. Three warm runs of 1,000 calls per workload measured the following ranges. These measurements omit HTTP, serialization and middleware. They do not establish the cause of the earlier Docker HTTP latency difference.
+
+| Workers | Version | Calls/s | Median (ms) | p95 (ms) |
+|---:|---|---:|---:|---:|
+| 1 | Before | 1,030–1,099 | 0.831–0.879 | 1.183–1.370 |
+| 1 | After | 2,005–2,211 | 0.400–0.448 | 0.568–0.650 |
+| 8 | Before | 1,185–1,562 | 4.946–5.553 | 6.730–7.908 |
+| 8 | After | 2,175–2,944 | 2.570–2.913 | 3.747–4.347 |
+
 Use `v2.1.0` as the proposed release version after Phase 7A acceptance. Verify the version is unused before tagging. Base the release on the stable merge commit after its CI passes. Include tested startup instructions, the changelog, image and benchmark results, data and model versions, screenshots, and known limitations. Verify any downloadable demo archive and publish its SHA-256 checksum with the release notes.
 
 ## E. Rebuilding data, model and site
