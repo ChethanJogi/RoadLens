@@ -34,6 +34,17 @@ def login(client, email, password):
 
 
 # ---------------- public endpoints ----------------
+def test_admin_write_quota_requires_authorized_csrf(api, monkeypatch):
+    from backend.security import limiter
+    token = login(api, 'admin@roadlens.in', 'admin123')
+    monkeypatch.setattr(limiter, 'allow', lambda key, *_: not key.startswith('admin-write:'))
+    assert api.put('/api/admin/notice', json={'text': 'Test'}).status_code == 403
+    result = api.put('/api/admin/notice', json={'text': 'Test'}, headers={'X-CSRF-Token': token})
+    assert result.status_code == 429
+    assert int(result.headers['Retry-After']) >= 1
+    assert api.get('/api/admin/notice').status_code == 200
+
+
 def test_upload_validation_rejects_nul_and_excess_rows():
     from backend.routers.admin import _validate_upload
     assert 'NUL' in _validate_upload(b'district\nUdu\x00pi\n')['errors'][0]

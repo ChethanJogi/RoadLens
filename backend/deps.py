@@ -7,7 +7,7 @@ from fastapi import Depends, HTTPException, Request, status
 
 from .config import settings
 from .db import db
-from .security import csrf_ok, token_hash
+from .security import csrf_ok, limiter, token_hash
 
 
 def client_ip(request: Request) -> str:
@@ -48,6 +48,11 @@ def admin_user(request: Request, sess: dict = Depends(current_user)) -> dict:
     if sess.get('role') != 'admin':
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail='Administrator access required')
     provided = request.headers.get('x-csrf-token')
-    if request.method not in ('GET', 'HEAD', 'OPTIONS') and not csrf_ok(sess.get('csrf_token'), provided):
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail='Missing or invalid CSRF token')
+    if request.method not in ('GET', 'HEAD', 'OPTIONS'):
+        if not csrf_ok(sess.get('csrf_token'), provided):
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail='Missing or invalid CSRF token')
+        key = f"admin-write:{sess['id']}"
+        if not limiter.allow(key, 30, 60):
+            raise HTTPException(status_code=429, detail='Too many administrative requests.',
+                                headers={'Retry-After': str(max(1, limiter.retry_after(key, 60)))})
     return sess
