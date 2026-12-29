@@ -921,9 +921,11 @@ body.light .user-meta span{color:#0b7669}
 body.light .hotspot-row,body.light .asst-turn,body.light .report-sheet{background:#fff;border-color:#dde2e4;color:#25302f}
 body.light .hotspot-row:hover,body.light .hotspot-row:focus-visible{background:#f3f7f7}
 body.light .asst-chip{background:#fff;border-color:#cfd5d8;color:#1b2426}
+body.light .asst-chip:hover,body.light .asst-chip:focus-visible{background:#eef1f2;color:#10191a}
 body.light .asst-q{color:#0f1a1c}
 body.light .asst-a{color:#2c3839}
 body.light .asst-src{color:#5a696b}
+body.light .asst-generated h4{color:#08695c}
 body.light .cmp-track{background:#e3e8e9}
 body.light .rep-table th{background:#f2f5f6;color:#42504f}
 body.light .rep-table th,body.light .rep-table td{border-bottom-color:#e6eaeb}
