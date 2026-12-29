@@ -161,12 +161,13 @@ def answer(question: str, context_unit: str | None = None, context: dict | None 
     out['followups'] = ['Show historical trend for ' + (units[0] if units else context_unit or 'Udupi'), 'Which model performs best?', 'Explain Severity Research']
     out['llm_used'] = False
     out['provider_status'] = 'disabled'
-    if use_provider and llm.configured() and base['intent'] not in ('fallback','unsupported','clarify'):
+    if use_provider and llm.configured() and base['intent'] not in ('fallback', 'unsupported', 'clarify'):
         try:
-            style = llm.select_style(base)
-            out['provider_status'] = 'validated-style' if style else 'invalid-output-fallback'
-            out['llm_used'] = bool(style)
-            out['presentation'] = style or 'detailed'
+            generated = llm.summarize(base)
+            out['provider_status'] = 'grounded-summary' if generated else 'invalid-output-fallback'
+            if generated:
+                out['provider_summary'] = generated
+                out['llm_used'] = True
         except Exception:
             out['provider_status'] = 'unavailable-fallback'
     return out

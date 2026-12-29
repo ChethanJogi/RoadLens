@@ -66,7 +66,7 @@ class SimulateRequest(BaseModel):
 class AssistantContext(BaseModel):
     model_config = {'extra': 'forbid'}
     units: list[str] = Field(default_factory=list, max_length=2)
-    topic: Literal['general', 'history', 'compare', 'weather', 'severity', 'model'] = 'general'
+    topic: Literal['general', 'history', 'compare', 'forecast', 'weather', 'severity', 'model'] = 'general'
     year: int = Field(default=2024, ge=2020, le=2025)
     metric: Literal['total_crashes', 'killed', 'fatal_crashes'] = 'total_crashes'
 
