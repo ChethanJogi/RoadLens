@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Limit authenticated administrative writes per account and compress server-delivered static assets.
+
 - Bound API request bodies before JSON and multipart parsing, with a separate allowance for CSV uploads.
 - Use a database and forecast artifact readiness probe for Docker health checks.
 

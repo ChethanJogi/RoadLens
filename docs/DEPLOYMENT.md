@@ -90,6 +90,21 @@ For a stateful installation on a free plan, investigate an Oracle Always Free VM
 
 ### Release plan
 
+For a future disposable public portfolio demo, use the production environment with demo accounts disabled, providers disabled, and no bootstrap administrator credentials. Use fresh demo-only storage and let visitors access the guest workflow. Put HTTPS in front of the API and use `/api/ready` for readiness. Render fits an ephemeral preview. For persistent users and uploads, use a VM with a durable volume and keep the application on loopback behind the HTTPS reverse proxy. The unresolved Pillow advisory blocks opening either configuration to public traffic.
+
+The equivalent loopback HTTP comparison used 3,000 warm Overview requests per image and worker count, with the same client and Docker host. CPU and memory are observed maxima from Docker stats samples.
+
+| Image | Workers | Requests/s | Median / p95 (ms) | CPU / memory |
+|---|---:|---:|---:|---:|
+| Phase 6 | 1 | 309.87 | 3.076 / 4.370 | 89.91% / 175.8 MiB |
+| Phase 7A | 1 | 248.19 | 3.828 / 5.755 | 57.85% / 153.9 MiB |
+| Phase 6 | 8 | 412.45 | 19.090 / 26.733 | 120.93% / 177.1 MiB |
+| Phase 7A | 8 | 357.53 | 20.499 / 37.788 | 112.40% / 154.9 MiB |
+
+The candidate used less memory but was slower. The 154.9 MiB Overview peak fits within Render's documented 512 MB free memory limit for this workload. Training, weather traffic and other mixed workloads were outside this measurement. Render free disk is ephemeral and does not preserve the database or uploads. OCI Always Free compute with block storage is a better match for persistence, subject to home-region availability, idle reclamation and architecture validation. See [Render limits](https://render.com/docs/free), [Render pricing](https://render.com/pricing), and [OCI quotas](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm).
+
+Chromium measured 15 requests through initial map display at both 1440px and 390px. Compression on the static mount reduced resource transfer from 3,672,926 to 938,928 bytes, including `geo.js` from 2,983,624 to 760,413 bytes. Individual navigation times varied, so the evidence supports a transfer-size improvement only. The HTTP workload above preceded the static compression change and calls an API route outside the static mount.
+
 The local Phase 7A image comparison used Docker Desktop with a Linux backend. Each HTTP sample used a fresh curl process against loopback. The table reports 15 sequential samples per route and one idle Docker stats sample per image.
 
 | Measurement | Baseline | Candidate |

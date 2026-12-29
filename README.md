@@ -10,6 +10,8 @@ Academic project: *Traffic Accident Prediction and Analysis Using Machine Learni
 
 ## Screenshots
 
+[Phase 7 screenshot gallery](docs/screenshots/phase7/) includes desktop light and dark themes and representative mobile views.
+
 | Intelligence map - dark | Overview - light |
 |---|---|
 | ![RoadLens intelligence map in dark mode](docs/screenshots/map-dark.png) | ![RoadLens overview in light mode](docs/screenshots/overview-light.png) |
@@ -72,6 +74,8 @@ Weather remains separate from accident model inputs. Backend mode uses API endpo
 The previous-year baseline also outperforms trained candidates in chronological evaluation and remains active as `naive-last-year`. The explanation model is `lasso-2023-2024`; only prior-year crash count has a nonzero coefficient. The preferred **2025 forecast is 43,062 crashes**; the Lasso research forecast is **42,699**. Neither is a validated actual outcome for 2025 in this release.
 
 R-squared is not accuracy. Displayed error bands are descriptive plus/minus RMSE, not confidence intervals. Same-year cause, junction and vehicle statistics are analysis-only and excluded from forecasting inputs. See [full evaluation](ml/reports/MODEL_EVALUATION.md) and [methodology](docs/ARCHITECTURE.md).
+
+See the [deployment guide](docs/DEPLOYMENT.md) for Docker benchmarks, browser transfer measurements, and free hosting constraints.
 
 ## Installation
 
