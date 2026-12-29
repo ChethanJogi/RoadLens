@@ -8,17 +8,17 @@
     {
       "file": "data/raw/karnataka_bengaluru_accidents_long.csv",
       "rows_source": "files/karnataka_bengaluru_accidents_long.csv",
-      "sha256": "728d5b9e5b12ddaebbe098ee87628885f757c8736e630535614ee7b7dbd22221"
+      "sha256": "34c4a789b62343eceed9ae24fb316928ef79599febb21173902edcd02607de9b"
     },
     {
       "file": "data/raw/karnataka_bengaluru_accidents_with_features.csv",
       "rows_source": "files/karnataka_bengaluru_accidents_with_features.csv",
-      "sha256": "cdccdfcab40088864ee5244e135425143fb24eecdaea69f91aa904fd157d4585"
+      "sha256": "ef60d56fe4c27fa47a80c166aecf8bfa1d7407d2a57e9ea2dece5b4226b05ed1"
     },
     {
       "file": "data/raw/karnataka_accident_features_long.csv",
       "rows_source": "files/karnataka_accident_features_long.csv",
-      "sha256": "c188ff82bdb4c075b25b89c08710ed34071584be5dbc80d0eb599eb8ef5c1374"
+      "sha256": "f104c88272d6be96746eeeb299786fb7849102a7a8519ee35ba2764ed6c2f035"
     },
     {
       "file": "data/raw/karnataka_district_2020_2023.csv",

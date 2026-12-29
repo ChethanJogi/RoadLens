@@ -16,9 +16,15 @@ FILES_DIR = os.path.join(ROOT, 'files')
 
 def sha256(path: str) -> str:
     h = hashlib.sha256()
-    with open(path, 'rb') as f:
-        for chunk in iter(lambda: f.read(65536), b''):
-            h.update(chunk)
+    # Git checks text CSVs out with LF on every platform. Hash the canonical bytes
+    # too, so a Windows source copy with CRLF produces the same published digest.
+    if Path(path).suffix.lower() == '.csv':
+        with open(path, 'rb') as f:
+            h.update(f.read().replace(b'\r\n', b'\n').replace(b'\r', b'\n'))
+    else:
+        with open(path, 'rb') as f:
+            for chunk in iter(lambda: f.read(65536), b''):
+                h.update(chunk)
     return h.hexdigest()
 
 
@@ -31,7 +37,13 @@ def table_path(name: str) -> str:
 
 
 def relative_path(path: str) -> str:
-    return Path(os.path.relpath(path, ROOT)).as_posix()
+    resolved = Path(path).resolve()
+    try:
+        return resolved.relative_to(Path(ROOT).resolve()).as_posix()
+    except ValueError:
+        # Test fixtures and external imports may be on another drive. Keep reports
+        # deterministic and avoid emitting a machine-specific absolute path.
+        return 'external/' + resolved.name
 
 
 def validate_table(path: str, spec: dict) -> dict:
