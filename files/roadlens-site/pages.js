@@ -47,6 +47,43 @@
       }).join('');
     }
 
+    let researchPromise;
+    function loadResearch() {
+      if (!researchPromise) researchPromise = (api.server ? api.server.get('/api/research') : Promise.resolve(window.ROADLENS_RESEARCH)).then(data => {
+        if (!data || !data.severity) throw new Error('Research snapshot unavailable.');
+        if (api.server && data.research_version !== window.ROADLENS_RESEARCH?.research_version) throw new Error('Research versions differ. Rebuild the research snapshot and reload.');
+        return data;
+      }).catch(error => { researchPromise = null; throw error; });
+      return researchPromise;
+    }
+    const f4 = value => Number(value).toFixed(4);
+    function severityEvidenceHtml(data) {
+      const sev = data.severity, selected = sev.test[sev.selected_model];
+      return `<p>Research version: ${esc(data.research_version)}. ${esc(sev.source)}. <a href="${esc(sev.source_url)}" target="_blank" rel="noopener">Official source and data guide</a>.</p>
+        <p>${esc(sev.license)} Training ${sev.split.training.year}: ${fmt(sev.split.training.rows)} collisions; validation ${sev.split.validation.year}: ${fmt(sev.split.validation.rows)}; test ${sev.split.test.year}: ${fmt(sev.split.test.rows)}.</p>
+        <p>${esc(sev.selection_rule)} ${esc(sev.class_weighting)} Scores are uncalibrated after class weighting. No individual predictions or severity What-If calculations are enabled.</p>
+        <h3>Model comparison (macro-F1, not accuracy)</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Severity model metrics"><table><thead><tr><th>Model</th><th>Validation macro-F1</th><th>Test macro-F1</th><th>Fatal recall</th><th>Serious recall</th><th>Slight recall</th></tr></thead><tbody>${Object.entries(sev.test).map(([name, row]) => `<tr><td>${esc(name)}${name === sev.selected_model ? ' (selected on validation)' : ''}</td><td>${f4(sev.validation[name].macro_f1)}</td><td>${f4(row.macro_f1)}</td>${sev.class_order.map(label => `<td>${f4(row.per_class[label].recall)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+        <h3>Selected model: ${esc(sev.selected_model)}</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Severity class precision and recall"><table><thead><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr></thead><tbody>${Object.entries(selected.per_class).map(([label, row]) => `<tr><td>${esc(label)}</td><td>${f4(row.precision)}</td><td>${f4(row.recall)}</td><td>${f4(row['f1-score'])}</td><td>${fmt(row.support)}</td></tr>`).join('')}</tbody></table></div>
+        <h3>Confusion matrix: observed rows, predicted columns</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Severity confusion matrix"><table><thead><tr><th>Observed / predicted</th>${sev.class_order.map(label => `<th>${esc(label)}</th>`).join('')}</tr></thead><tbody>${selected.confusion_matrix.map((row, i) => `<tr><th scope="row">${esc(sev.class_order[i])}</th>${row.map(value => `<td>${fmt(value)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+        <h3>Explainability: validation permutation importance</h3><p>${esc(data.severity_explanations.limitations)}</p><div class="table-wrap" tabindex="0" role="region" aria-label="Research feature importance"><table><thead><tr><th>Feature</th><th>Mean decrease in macro-F1</th><th>Repeat standard deviation</th></tr></thead><tbody>${data.severity_explanations.features.map(row => `<tr><td>${esc(row.feature)}</td><td>${f4(row.mean_decrease_macro_f1)}</td><td>${f4(row.repeat_std)}</td></tr>`).join('')}</tbody></table></div>
+        <h3>Count forecasting remains separate</h3><p>The new lag-engineering experiment selected ${esc(data.forecast.selected_by_validation)} on 2023 validation, but its 2024 test MAE is ${esc(data.forecast.test[data.forecast.selected_by_validation].MAE)}, versus ${esc(data.forecast.test['naive-last-year'].MAE)} for the baseline. The active count model remains naive-last-year.</p>
+        <h3>Data intelligence limitations</h3><p>${esc(data.intelligence.population_rates)} ${esc(data.intelligence.karnataka_weather_analysis)}</p><p>GB recorded weather/severity association (2023 reported injury collisions): Cramer's V ${f4(data.intelligence.cramers_v)}. ${esc(data.intelligence.interpretation)}</p>
+        <ul class="findings">${sev.limitations.map(note => `<li>${esc(note)}</li>`).join('')}</ul>`;
+    }
+    async function initSeverity() {
+      const host = document.getElementById('severityResearch');
+      host.innerHTML = '<p role="status">Loading verified evaluation...</p>';
+      try { host.innerHTML = severityEvidenceHtml(await loadResearch()); }
+      catch (error) { host.innerHTML = `<p role="alert">${esc(error.message)}</p>`; }
+    }
+    async function labResearch() {
+      const host = document.getElementById('labResearch');
+      try {
+        const data = await loadResearch(), sev = data.severity, metrics = sev.test[sev.selected_model];
+        host.innerHTML = `<div class="card-head"><h3>Separate severity research: Great Britain</h3></div><p>${esc(sev.selected_model)} test macro-F1 ${f4(metrics.macro_f1)}. Prediction serving is disabled: fatal precision ${(metrics.per_class.Fatal.precision * 100).toFixed(2)}%, serious recall ${(metrics.per_class.Serious.recall * 100).toFixed(2)}%, and no Karnataka validation. See Severity Research for all models and confusion matrices.</p>`;
+      } catch (error) { host.innerHTML = `<p role="alert">Research evidence unavailable: ${esc(error.message)}</p>`; }
+    }
+
     /* ---------------- District Comparison ---------------- */
     let cmpReady = false;
     function renderCompare() {
@@ -319,6 +356,7 @@
     /* ---------------- ML Intelligence Lab ---------------- */
     let labReady = false;
     function initLab() {
+      labResearch();
       if (labReady) return;
       labReady = true;
       const m = D.model, t = m.train || {}, b = m.baseline;
@@ -454,6 +492,12 @@
     }
     function asstAnswer(qRaw) {
       const q = qRaw.toLowerCase().trim();
+      if (/\b(severity|catboost|xgboost|macro.f1)\b/.test(q)) {
+        const sev = window.ROADLENS_RESEARCH?.severity;
+        if (!sev) return { html: '<p>Severity research evidence is unavailable.</p>', src: 'No verified snapshot' };
+        const metrics = sev.test[sev.selected_model];
+        return { html: `<p>Separate Great Britain severity research: ${esc(sev.selected_model)}, 2025 test macro-F1 ${f4(metrics.macro_f1)}. Fatal precision ${(metrics.per_class.Fatal.precision * 100).toFixed(2)}%; serious recall ${(metrics.per_class.Serious.recall * 100).toFixed(2)}%. Prediction is disabled, and this is not validated for Karnataka or a model of accident occurrence.</p>`, src: sev.source };
+      }
       const units = findUnits(q);
       if (!q) return { html: '<p>Type a question or pick a suggestion above.</p>', src: '' };
       if (/\b(best model|which model|model perform|model comparison|accuracy|r2|r²|which performs)/.test(q)) {
@@ -538,58 +582,76 @@
     function initAssistant() {
       if (asstReady) return;
       asstReady = true;
-      const chips = document.getElementById('asstChips');
-      chips.innerHTML = SUGGESTED.map(s => `<button type="button" class="asst-chip" data-q="${esc(s)}">${esc(s)}</button>`).join('');
-      const form = document.getElementById('asstForm'), input = document.getElementById('asstInput'), out = document.getElementById('asstOut');
-      let contextUnit, latest = 0;
-      async function ask(text) {
-        const q = String(text || '').trim();
-        if (!q) return;
-        out.querySelector('.asst-empty')?.remove();
-        const turn = document.createElement('div');
-        turn.className = 'asst-turn';
-        turn.innerHTML = `<div class="asst-q">${esc(q)}</div><div class="asst-a" role="status"></div><div class="asst-src" hidden></div>`;
-        out.appendChild(turn);
-        out.scrollTop = out.scrollHeight;
-        const answer = turn.querySelector('.asst-a');
-        const source = turn.querySelector('.asst-src');
-        if (api.server) {
-          const context = contextUnit || api.selectedUnit(), id = ++latest;
-          async function send() {
-            answer.textContent = 'Looking up RoadLens data…';
-            try {
-              const result = await api.server.post('/api/assistant/query', { question: q, context_unit: context });
-              if (id === latest && result.context_unit) contextUnit = result.context_unit;
-              answer.textContent = result.answer || 'No answer was returned.';
-              source.textContent = [result.source, result.period].filter(Boolean).join(' · ');
-              source.hidden = !source.textContent;
-            } catch (error) {
-              answer.textContent = error.retryAfter ? `Try again in ${error.retryAfter} seconds.` : `The RoadLens Assistant is unavailable. ${error.message}`;
-              const retry = document.createElement('button');
-              retry.className = 'btn small';
-              retry.type = 'button';
-              retry.textContent = 'Retry question';
-              retry.addEventListener('click', send);
-              answer.append(' ', retry);
-            }
-          }
-          await send();
-        } else {
-          const result = asstAnswer(q);
-          answer.innerHTML = result.html;
-          source.textContent = result.src;
-        }
-        source.hidden = !source.textContent;
-        if (out.lastElementChild === turn) out.scrollTop = out.scrollHeight;
-      }
-      chips.addEventListener('click', e => {
-        const b = e.target.closest('.asst-chip');
-        if (!b) return;
-        input.value = b.dataset.q;
-        ask(b.dataset.q);
+      const chips=document.getElementById('asstChips'),form=document.getElementById('asstForm'),input=document.getElementById('asstInput'),out=document.getElementById('asstOut');
+      const starter=[...SUGGESTED,'Show historical trend for Udupi','Explain Severity Research','What weather information is available?'];
+      let showAll=false;
+      function renderSuggestions(){chips.innerHTML=starter.slice(0,showAll?starter.length:4).map(q=>`<button type="button" class="asst-chip" data-q="${esc(q)}">${esc(q)}</button>`).join('')+`<button type="button" class="asst-chip asst-more" aria-expanded="${showAll}">${showAll?'Show fewer':'More questions'}</button>`;}
+      renderSuggestions();
+      let context={},contextUnit,epoch=0,busy=false;
+      const turns=[];
+      function reset(){epoch++;context={};contextUnit=undefined;turns.length=0;out.innerHTML='<p class="muted small">Conversation cleared. Ask a verified-data question.</p>';busy=false;document.getElementById('asstBtn').disabled=false;document.getElementById('asstExport').disabled=true;}
+      document.getElementById('asstClear').addEventListener('click',reset);
+      document.getElementById('logoutBtn').addEventListener('click',reset);
+      document.getElementById('asstExport').addEventListener('click',()=>{
+        const text=turns.map(t=>'Question: '+t.question+'\nAnswer: '+t.answer+'\nSources: '+t.source+'\nPeriod: '+t.period+'\n'+t.uncertainty).join('\n\n');
+        downloadBlob(new Blob(['RoadLens analytical conversation\n'+text],{type:'text/plain;charset=utf-8'}),'roadlens-analysis.txt');
       });
-      form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); input.value = ''; });
-      out.innerHTML = '<div class="asst-empty muted small">Ask a question above, or pick a suggestion. Answers come only from the data on this site.</div>';
+      function chart(host,data){
+        if(!data?.series?.length)return;
+        const region=document.createElement('div');region.className='asst-chart';
+        const heading=document.createElement('p');heading.textContent=data.title;region.append(heading);
+        const caption=document.createElement('p');caption.className='muted small';caption.setAttribute('aria-live','polite');caption.textContent='Select a point for its exact recorded value. Missing values are unavailable.';
+        const maximum=Math.max(1,...data.series.flatMap(series=>series.values).filter(v=>v!==null));
+        data.series.forEach(series=>{
+          const name=document.createElement('b');name.textContent=series.name;region.append(name);
+          const points=document.createElement('div');points.className='asst-chart-points';
+          data.labels.forEach((label,index)=>{const value=series.values[index],button=document.createElement('button');button.type='button';button.className='asst-chart-point';button.setAttribute('aria-pressed','false');button.setAttribute('aria-label',series.name+', '+label+': '+(value===null?'unavailable':fmt(value)));
+            button.innerHTML=`<span class="asst-chart-bar" style="height:${value===null?0:Math.max(2,value/maximum*90)}px"></span><span>${esc(label)}</span>`;
+            button.addEventListener('click',()=>{points.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));button.setAttribute('aria-pressed','true');caption.textContent=series.name+', '+label+': '+(value===null?'unavailable':fmt(value))+' '+data.unit;});points.append(button);});
+          region.append(points);
+        });
+        region.append(caption);host.append(region);
+      }
+      async function ask(text){
+        const q=String(text||'').trim();if(!q||busy)return;
+        busy=true;const generation=epoch,prior=JSON.parse(JSON.stringify(context));document.getElementById('asstBtn').disabled=true;
+        out.querySelector('.asst-empty')?.remove();
+        const turn=document.createElement('div');turn.className='asst-turn';turn.innerHTML=`<div class="asst-q">${esc(q)}</div><div class="asst-a" role="status">Looking up verified data...</div><div class="asst-src" hidden></div>`;out.append(turn);
+        const answer=turn.querySelector('.asst-a'),source=turn.querySelector('.asst-src');
+        try{
+          let result;
+          if(api.server){result=await api.server.post('/api/assistant/query',{question:q,context_unit:contextUnit||api.selectedUnit(),context:prior});}
+          else{
+            result=window.RoadLensAssistantTools.query(q,prior,D);
+            if(!result){const old=asstAnswer(q);const temp=document.createElement('div');temp.innerHTML=old.html;const names=findUnits(q);result={answer:temp.innerText,html:old.html,source:old.src,period:'Bundled verified snapshot',context:{units:names,topic:/compare|versus/.test(q)?'compare':/severity|macro.f1/.test(q)?'severity':'general',year:2024}};
+              if(names.length===2&&/compare|versus/.test(q))result.chart={title:'Recorded crashes, 2024',labels:names,series:[{name:'Recorded crashes',values:names.map(n=>unitMap[n].crashes2024)}],unit:'count'};
+            }
+            result.versions={data_version:META.dataVersion,model_version:MODEL_VER,preferred_forecast:'naive-last-year'};
+            result.uncertainty=/severity|macro.f1|catboost|xgboost/.test(q)?'Great Britain research only; severity prediction is disabled.':'Forecasts are untested. Error bands are descriptive, not confidence intervals; counts are not accident probabilities.';
+          }
+          if(generation!==epoch)return;
+          context=result.context||{};contextUnit=result.context_unit||context.units?.[0];
+          answer.textContent='';
+          if(result.html)answer.innerHTML=result.html;else answer.textContent=result.answer;
+          if(result.provider_summary){const generated=document.createElement('section');generated.className='asst-generated';const title=document.createElement('h4');title.textContent='AI-assisted explanation';generated.append(title);const summary=document.createElement('p');summary.textContent=result.provider_summary.summary;generated.append(summary);const explanation=document.createElement('p');explanation.textContent=result.provider_summary.explanation;generated.append(explanation);const note=document.createElement('p');note.className='small muted';note.textContent='Generated from the verified result above; its dataset citation remains the source.';generated.append(note);answer.append(generated);}
+          const metadata=document.createElement('p');metadata.className='small muted';metadata.textContent=[/severity|macro.f1|catboost|xgboost/.test(q)?'Great Britain severity research':'Karnataka analytical tools',result.period,result.versions?.research_version||result.versions?.data_version,/severity|macro.f1|catboost|xgboost/.test(q)?'Prediction disabled':result.versions?.preferred_forecast].filter(Boolean).join(' | ');answer.append(metadata);
+          const uncertainty=document.createElement('p');uncertainty.className='small';uncertainty.textContent=result.uncertainty||'';answer.append(uncertainty);
+          source.hidden=false;source.textContent=result.source||'Verified bundled data';
+          if(!api.server && result.source && !['unsupported','clarify'].includes(result.intent))result.citations=[{title:result.source,url:/severity|macro.f1|catboost|xgboost/.test(q)?'https://www.gov.uk/government/statistical-data-sets/road-safety-open-data':/weather|rain/.test(q)?'https://open-meteo.com/':'https://data.opencity.in/dataset/road-accidents-in-karnataka'}];
+          if(result.citations?.length)source.textContent='Sources: ';
+          (result.citations||[]).forEach(c=>{try{const url=new URL(c.url);if(url.protocol!=='https:'||!['data.opencity.in','www.gov.uk','open-meteo.com','github.com'].includes(url.hostname))return;const link=document.createElement('a');link.href=url.href;link.textContent=' '+c.title;link.target='_blank';link.rel='noopener';source.append(link);}catch(e){}});
+          chart(answer,result.chart);
+          const next=document.createElement('div');next.className='asst-chips';(result.followups||['Show historical trend for '+(contextUnit||'Udupi'),'Which model performs best?']).forEach(q2=>{const button=document.createElement('button');button.type='button';button.className='asst-chip';button.textContent=q2;button.addEventListener('click',()=>ask(q2));next.append(button);});turn.append(next);
+          if(api.server){const pdf=document.createElement('button');pdf.type='button';pdf.className='btn small';pdf.textContent='Download analysis PDF';pdf.addEventListener('click',async()=>{pdf.disabled=true;try{const file=await api.server.assistantPdf({question:q,context:prior,context_unit:contextUnit});downloadBlob(file,'roadlens-analysis.pdf');}catch(error){uncertainty.textContent='Report unavailable: '+error.message;}finally{pdf.disabled=false;}});turn.append(pdf);}
+          document.getElementById('asstExport').disabled=false;
+          turns.push({question:q,answer:result.answer+(result.provider_summary?'\nAI-assisted explanation: '+result.provider_summary.summary+' '+result.provider_summary.explanation:''),source:result.source,period:result.period,uncertainty:result.uncertainty});
+          if(turns.length>20){turns.shift();out.querySelector('.asst-turn')?.remove();}
+        }catch(error){if(generation===epoch){answer.textContent='The RoadLens Assistant is unavailable. '+error.message;const retry=document.createElement('button');retry.type='button';retry.className='btn small';retry.textContent='Retry question';retry.addEventListener('click',()=>{turn.remove();ask(q);});answer.append(' ',retry);}}
+        finally{if(generation===epoch){busy=false;document.getElementById('asstBtn').disabled=false;out.scrollTop=out.scrollHeight;}}
+      }
+      chips.addEventListener('click',e=>{const button=e.target.closest('.asst-chip');if(!button)return;if(button.classList.contains('asst-more')){showAll=!showAll;renderSuggestions();}else ask(button.dataset.q);});
+      form.addEventListener('submit',e=>{e.preventDefault();const q=input.value;input.value='';ask(q);});
+      out.innerHTML='<p class="asst-empty muted small">Ask about verified datasets. Conversation stays in this tab, with at most 20 answers; clearing or signing out removes it.</p>';
     }
 
     /* ---------------- Dataset Explorer ---------------- */
@@ -785,6 +847,11 @@
       return `<div class="rep-foot"><p><b>Method.</b> ${method}</p><p><b>Limitations.</b> ${limits}</p><p class="rep-small">RoadLens is a student research project. It gives no guarantee of accident prevention or safe navigation. Numbers are yearly aggregates, not single-crash records.</p></div>`;
     }
     function buildReport(kind) {
+      if (kind === 'severity') {
+        const data = window.ROADLENS_RESEARCH;
+        if (!data) return '<p>Research evidence unavailable.</p>';
+        return repHead('GB severity research - prediction disabled', '2023 training / 2024 validation / 2025 test', 'Department for Transport STATS19, OGL v3.0') + severityEvidenceHtml(data) + repFoot('Separate Great Britain severity research. Class weighting uses only 2023 training data.', 'Prediction disabled. Not validated for Karnataka; uncalibrated scores are not accident probabilities.');
+      }
       const k = D.kpis, m = D.model, b = m.baseline, list = byCrash();
       if (kind === 'bengaluru') {
         const B = unitMap['Bengaluru City'], R = unitMap['Bengaluru Dist'];
@@ -1013,7 +1080,7 @@
     return {
       renderers: {
         compare: initCompare, risk: renderRisk, xai: initXai, whatif: initWhatif, lab: initLab,
-        assistant: initAssistant, explorer: initExplorer, reports: initReports, settings: initSettings, weather: initWeather
+        assistant: initAssistant, explorer: initExplorer, reports: initReports, settings: initSettings, weather: initWeather, severity: initSeverity
       }
     };
   }

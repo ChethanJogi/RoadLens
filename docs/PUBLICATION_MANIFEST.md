@@ -1,22 +1,22 @@
-# Publication file manifest
+# Current develop source manifest
 
-This inventory records every staged file other than this manifest itself. Sizes and SHA-256 hashes describe normalized Git blob bytes, not local CRLF conversions. No local databases, secrets, environments, QA folders or generated ZIPs are included.
+Updated for local Phase 5 development; stable main retains its earlier publication manifest in Git history. This inventory records every tracked/staged file other than this manifest itself. Sizes and SHA-256 hashes describe normalized Git blob bytes. The large official raw research corpus, databases, QA artifacts, secrets and ZIPs are excluded. Source acquisition checksums are recorded separately in data/metadata/phase5/.
 
-Inventoried files: 143. Total bytes: 7,310,965.
+Inventoried files: 172. Total bytes: 14,095,125.
 
 | Path | Bytes | SHA-256 |
 |---|---:|---|
 | `.dockerignore` | 295 | `dcecd027661e3e8118d7167365dd2399560127227371cea156a66393494db90e` |
 | `.env.example` | 1733 | `bc1340da7d7b76f32b3b4065d3e18dd0b3f791b32482234067bea0577b85dffe` |
 | `.gitattributes` | 246 | `5f7331106af559a733ec2ae75c99f5826f85187c6c2d1739cec180dfde203874` |
-| `.github/workflows/ci.yml` | 2396 | `a38700a3ca17ee956b7915c77b8fa20d0254b11c88449bdd8d1e07582102baf0` |
-| `.gitignore` | 1048 | `32903cb73176d210d2cce35fadbdd530fde3c9391d4ac878d56732179b1c4c74` |
-| `AGENTS.md` | 5816 | `dfd11be98734a23ea6effc2377b44a6c518abafacf156939e73221d99561a432` |
-| `CHANGELOG.md` | 10651 | `dca4aa70bc0bbcf7fdd29cb765713d97523c72799112f7598508cb186c9fd9b2` |
+| `.github/workflows/ci.yml` | 2465 | `2acf3277f15747894fd5e69ac4852b1a6ea5201ff329f7546d93fe88860fc40c` |
+| `.gitignore` | 1163 | `6c1b65dd39a27f600181ac70c8786eb9dca8e3db64431954439b2ccb985dc713` |
+| `AGENTS.md` | 6504 | `49f5b5decefdff207167ea0035b2ca2ac3c7b2285956ceddb3091a02ba04c254` |
+| `CHANGELOG.md` | 11614 | `dfd28f86fdd3a2f573c04244fca6467fcf359fac8504972c15c4c5cdd546eb12` |
 | `Dockerfile` | 906 | `95b079dc62ad6d1779dd254573b415e4e1790ee490dd751c0a7e87f8e415516c` |
 | `LICENSE` | 1930 | `f7701ceb58e3c59bf4817ce4c8e34bef3abb5ed4d730c4cf8ad7771d2d921a0c` |
-| `README.md` | 10925 | `d500f51c79f6e1fb6f8731a2488363831eb42d162e49051d6c6e3f17bd9981b4` |
-| `THIRD_PARTY_NOTICES.md` | 3696 | `bc07827bd7b83a6ba65b0cb896f09a45b0281935ff3bf545636c5644020a2995` |
+| `README.md` | 12344 | `54cc3601df4b1c9cff4cc1f8fc3f407563fbd562c75e1bea8af446930d20658a` |
+| `THIRD_PARTY_NOTICES.md` | 4810 | `f83787660f0b3f196a41c1e702fa18e1bc2d0b2a4c562c7810b8b839ba556bc3` |
 | `backend/__init__.py` | 120 | `6e3bda6177d096c9db49de93c423aede56382d8d6587a81bf9c5ce95ed54a7c4` |
 | `backend/config.py` | 3007 | `33b9c3fe2261d3c6262a2e3f20bcd1f11a45e60bb7242a0587be8251e7643520` |
 | `backend/create_admin.py` | 2015 | `2e05d9a55f3499ff4a6514c12a748676154fd55de6d51b2338175949e7658127` |
@@ -26,19 +26,23 @@ Inventoried files: 143. Total bytes: 7,310,965.
 | `backend/routers/__init__.py` | 19 | `1f54ad6d81835514ba83e264dd451fd7b89b033d4af0851adbb35f3cc91a36b0` |
 | `backend/routers/admin.py` | 20278 | `5166db271acd568478e4c2095a18fbe038e40937417c76f3c7f5a03ef5d54186` |
 | `backend/routers/auth.py` | 4143 | `2cc7009951a68ef0e121d380aacee07e48899feccf8922d902bd738b106ffd5d` |
-| `backend/routers/public.py` | 9003 | `b38c2d30387c68aa93b4033411882e605c4e8adca45e5f7b6e22a7e0114cd43d` |
-| `backend/schemas.py` | 2378 | `d176ced887b858b0966ee0b524207573a9c8c8bbc12b8b62df23bb02d6dedf6f` |
+| `backend/routers/public.py` | 9622 | `24dab91d6dd95f017030eb92652a104766e41f289028da594dc3b0b67e6e1cb4` |
+| `backend/schemas.py` | 2390 | `e6b14884dcd243528f4ce8aebf6eb583fb2969ef3267f8c5d0c3c5ca52488c66` |
 | `backend/security.py` | 2762 | `f4a1b735f01f32d51c1b6d43e532d94dad730517b32f931aa89f9a219683171f` |
 | `backend/services/__init__.py` | 29 | `eb4ea2580c37c67c752a150ed0322d645b30847b3917162a797a1e6fc1f8aae6` |
-| `backend/services/assistant.py` | 10688 | `c21ebdbd9bae3ce4bcc31af49a05f852b75052fea43831f82617d82f9986b8dc` |
+| `backend/services/assistant.py` | 11746 | `1a8b59189ca22ee50fe19ec7672f2ba67512b51cb495eccf2c3bd2ee05007b39` |
 | `backend/services/data.py` | 10922 | `42d183c9a73503c69162a75dc227ce99e22018df588be606571fb42ec68e1bed` |
 | `backend/services/llm.py` | 2563 | `ea23ee9e0ff3bc72ff96f678a878d57e5cb97cf66968f74988e86712975ba8d9` |
 | `backend/services/model_service.py` | 6669 | `138ee2629be892fae5f77abe32995435b34b6d3843a4ec616012221be314d11d` |
-| `backend/services/reports.py` | 13619 | `9c563c21a35b458b95d3d7e6a84e42765e0a569969497347f30fbbf5a8d1339f` |
+| `backend/services/reports.py` | 15394 | `14499f7e30eefe657f88754a8f5e7ac9add1678e437ff085eb908c5b16f88a72` |
+| `backend/services/research.py` | 965 | `f7a0bac4335d9f5dba364a4528c12bead8edfe03d5ae6bf13cc213c3167c7b32` |
 | `backend/services/weather.py` | 3664 | `b100ce3896b2d9e8dac7cb33178b8bb58542a3cf349083f417f2331ba095cfed` |
 | `data/metadata/dataset_versions.json` | 1862 | `e03841948f7fe9d09da519e9cbe14c706c1dd030e7f7e995b7a58d6222f12677` |
+| `data/metadata/phase5/acquisition.json` | 2961 | `050429d6678c82b35f801b26cacbb0872bc568bf6ba21cd4dec1c7074235a8f2` |
+| `data/metadata/phase5/opencity-access.json` | 543 | `f301e3a51e541b1e3b35e0f68dd6e5bef330ef60ba9d2664017fa4341409252c` |
+| `data/metadata/phase5/severity-profile.json` | 3511 | `a2ccceacf2236a4727de56ff62f584106d948df86fc2534c89659552fcc590c7` |
 | `data/metadata/quality_report.json` | 11161 | `888ec4c8e6668d4e4739a3d99059577bf3619f63cd31040da716be5074c57142` |
-| `data/metadata/sources.json` | 5935 | `282b22935ea198e1521eff5c2cb719169d6c39455560bf4edd6541cf98ced7a7` |
+| `data/metadata/sources.json` | 5983 | `b25681a3269aac725c228040a01206b2c4612f3e2c65e51024395055ee0d83e5` |
 | `data/processed/district_features_processed.csv` | 24509 | `918d24e2c3b6af9ccbcf09f1888428d12b16a8d5e401fa63c77b3333fc44261e` |
 | `data/raw/btp_station_2018_2020.csv` | 3142 | `22961bfd1a8317c6ec51326e3d30a6a60c25d474823c936a31e25e986dd9334f` |
 | `data/raw/btp_station_2021_2022.csv` | 2335 | `42de55dd432e7d45a7202355efab0c1a6dfcf4184745821dc2245012e8d8a4c4` |
@@ -48,15 +52,17 @@ Inventoried files: 143. Total bytes: 7,310,965.
 | `data/raw/karnataka_district_2020_2023.csv` | 2065 | `019ae7a95cbb7a927a623e12229caf59ff0a937d227c07cfb15172da1f46a2e0` |
 | `data_pipeline/__init__.py` | 454 | `50cd1c5e2072a9b9272bc9308d04e1575213ad5cf31f130af1a8282cbce4b974` |
 | `data_pipeline/__main__.py` | 1312 | `3e7d177688bd2c9f47e235bc8b510b4e33b2114f0e9dfcf94d75a8e25ad6314f` |
+| `data_pipeline/acquire_external.py` | 2649 | `9e34d976c28bf5d6ca73d6f00b7f3c10f0e9f5ce882a4fd548505c21ee0a5e2a` |
 | `data_pipeline/features.py` | 1900 | `84e0bd85973ea707d2badf3dd5c4d51bef2d336278c0bd2c31d3506c8dd3326f` |
-| `data_pipeline/metadata.py` | 8654 | `91791d22adb6d544fb502a30c9ce8c8a2b13d18c80c72f2bd1446798f00d2c81` |
+| `data_pipeline/intelligence.py` | 863 | `a543f8951a5d2e41542fc7415be0b9d6c9b6199771835aaa914ad22577082131` |
+| `data_pipeline/metadata.py` | 8702 | `cab666b0dfa5fe48025bd00af9e3bebbf8329e98d1bc35050232e45e5180749e` |
 | `data_pipeline/quality.py` | 3494 | `7314fd1cfc80ba39f69b8dac65e75c4665ab232e8eccd78b1517a71f9b6f14f8` |
 | `data_pipeline/schema.py` | 3815 | `e4c60ca78a9cb69dd15f7f188d639c30b63c39bba36d03bdff09ffe6a544a51a` |
 | `data_pipeline/station_import.py` | 4841 | `15b410a9efc750f442e94880c411fc1975f3a3a35cc7962d14a5ec1e452e44b2` |
 | `data_pipeline/validate.py` | 7348 | `1bae96f363858102fa76891e2a34ff261269e7ce9efa06acd7f148217769bb6b` |
 | `docker-compose.yml` | 776 | `9bdaddf9f08b7ae219adf04604d000b9e771f99ea265643b222e44a897a8d747` |
-| `docs/API.md` | 9028 | `d36e6fb80f7ec282471dc43d33f56fa3694090124f6bb2bce3a00e4346d9d66c` |
-| `docs/ARCHITECTURE.md` | 6966 | `8697db604792f270e2e0230ab19f5f586eeba97ae213527bda43125372b727ed` |
+| `docs/API.md` | 10086 | `1b858c0828e0649893998939a26a312c97be206867cc3c2b8d28bc888d4aef94` |
+| `docs/ARCHITECTURE.md` | 7873 | `027ba9fb1de00639175a3b6f0eca2356e8c06a2d19d673671058c70b9f906c5e` |
 | `docs/DATA_DICTIONARY.md` | 8902 | `c6ebaf1eb0e8a55e6b1b67bb019419667dd5c9731198e00a383f28951a997510` |
 | `docs/DATA_QUALITY_REPORT.md` | 5757 | `d494df27ffc7f1db90210ccd747ef46d122e8a7e968271e7f56eb91561c05165` |
 | `docs/DEPLOYMENT.md` | 5157 | `95c953cd4c3412fa62c01effaad037cbea8b9dd574ac6635d1ad2704db116726` |
@@ -65,18 +71,20 @@ Inventoried files: 143. Total bytes: 7,310,965.
 | `docs/EXTERNAL_INTEGRATIONS.md` | 3076 | `5b2dfd634a7f8083a73c6902e60ea32d12c29538f097552c816d362b28eb515c` |
 | `docs/FINAL_QA.md` | 5227 | `833187a984356ccffa49cb583be04743ca33d3afd7f64806b3c54f5d029040be` |
 | `docs/FINAL_UPGRADE_AUDIT.md` | 5207 | `88b68a682dc2d03d0d46f53bfa9751abbd124092b60899e64b36536e1b2b4077` |
-| `docs/KNOWN_LIMITATIONS.md` | 7181 | `ec26e0afe7307efbf4acba483db35ce3b64d15b689cb346e6ad13b895ca93043` |
+| `docs/KNOWN_LIMITATIONS.md` | 7754 | `d23c9b4ab9a451fa6634fa210ba274da27c9c79567c1b3e7c39bf78db6f4928e` |
+| `docs/PHASE5_RESEARCH.md` | 11392 | `bc9ec33b776acf2cb745487a986010900a177125b2d5f40f4bb30863fe4606af` |
 | `docs/PROJECT_AUDIT.md` | 8197 | `c5f45e61351c31b4027e3017df250ec558e88b8940a4ec850bf66bd9e34d2a72` |
 | `docs/PUBLICATION_AUDIT.md` | 6286 | `9cbadba1c76d733e63b32f0cf8e661a10963b07a0ef5cdae611cc920f6d392f0` |
 | `docs/SECURITY.md` | 7217 | `a72e83fad96f5fe90730150de545f53b20c219bd6af7ddf8b632d6c515322612` |
-| `docs/SEVERITY_CLASSIFICATION.md` | 2471 | `d1c707a51325f0035c951d86cedf96da722f6861c468d767051086be84274779` |
-| `docs/TESTING.md` | 8541 | `4350cbfff40f7cdb5aa11cb620a851b5bfde695b1fad78d3fbb0354b0504fb17` |
+| `docs/SEVERITY_CLASSIFICATION.md` | 1604 | `f23f04bdef00eb9689f19d14fbd9da6bb04d09b06d244055e083e671051cc1d2` |
+| `docs/TESTING.md` | 9160 | `274dae3fb198a27675a525eca3cb974e9a7f6723d72c472a0e64399ae8b51846` |
 | `docs/UI_UX_REVIEW.md` | 25442 | `d2d8d1b4011bdfd1b5ab22dbcf811ab4457c3c9a176007676fa58926970c0f5b` |
 | `docs/WEATHER_TRAFFIC.md` | 3817 | `aaf341f5d5e5e7135851636b672637a66cde7e2af1972d240aae4835f4630ff0` |
 | `docs/licenses/INDIAN-SHAPEFILES-LICENSE.md` | 1055 | `76cc745652593f90c8eb8ada9cfa13750b8398dbeb00123d40d9be3dcb4c98ce` |
 | `docs/licenses/Leaflet-LICENSE.md` | 1369 | `bbc959aaef7488b38942e7f05cfd1244351f8bce54261951ea17dd7cf60f894b` |
 | `docs/screenshots/map-dark.png` | 439443 | `79947265c00b78e6d020adb38b55e710cc235c3686f94404fd5843c710155d84` |
 | `docs/screenshots/overview-light.png` | 320131 | `c9117c0be98ffc001ab681ed919981bc0c9a5815f6b6a59833a5abccaebe2d16` |
+| `docs/screenshots/severity-research.png` | 196441 | `40910552ddf35941ba425d6cbe006755be8a5a393e915676c3438b72083392fb` |
 | `docs/screenshots/weather-dark.png` | 436627 | `c83b9ff7a8f483a43ff756df15934cdd78193686c473594c0dc7da8000acaa55` |
 | `files/accident_charts.pdf` | 56990 | `e9612a6e23c11c95c06d1ce25c6c08e89e82fa7bc188e8f37d3984b34ad4bd10` |
 | `files/btp_station_2018_2020.csv` | 3142 | `22961bfd1a8317c6ec51326e3d30a6a60c25d474823c936a31e25e986dd9334f` |
@@ -106,8 +114,9 @@ Inventoried files: 143. Total bytes: 7,310,965.
 | `files/roadlens-site/downloads/model_comparison_results.csv` | 1475 | `ed0ca1f92f6c63e5ad233d89f2b8c09a01b3e7ce6a0ccb9a7fa5401d5d4e29dc` |
 | `files/roadlens-site/downloads/model_predictions_2024.csv` | 1972 | `9cc9009f5f75d2f20f9206726cd8cd24e28c59b76d9432c06e8171b97b5121fe` |
 | `files/roadlens-site/geo.js` | 2983324 | `b47b1b80c268b37dbd37b4fd7d7da7272b561ac2df0c9f3b76099c871bd1bcd0` |
-| `files/roadlens-site/index.html` | 63466 | `86070d4efef0a4a3d3bdea3b0f5e2c19e25341ea3ab289f9bb6a5342a05add30` |
-| `files/roadlens-site/pages.js` | 86111 | `2680e997b705c386d64e7da118c79ca510917ab821f5ec9c96a0a6393aab85eb` |
+| `files/roadlens-site/index.html` | 64530 | `334d3d25b019fc165f9248f6e74bb43297f77b70dbd61b4db41476329c65ddb5` |
+| `files/roadlens-site/pages.js` | 92927 | `74de826b85a173eb65a4943c66155359c8550a1cb2c7d6dff5dc42ae83fb747b` |
+| `files/roadlens-site/research-data.js` | 14372 | `43e0c8e1c7ba0783679ae3223d0dc9d68639dbba84f456ba3f443fca1eac68e1` |
 | `files/roadlens-site/site-config.js` | 274 | `360a0cb7a46e712aecc19141012a59e678ce7f56c1f26dfc30d802cde414d326` |
 | `files/roadlens-site/style.css` | 60297 | `a76dd1087103a98df055a649b4fd631f24927385e0f0889c6ede9b86a3278e56` |
 | `ml/__init__.py` | 765 | `04d6bef7d8bdd747f426f8ba9f7e1ca2b270d362ed6b8654be574f910e8d9cc0` |
@@ -115,6 +124,9 @@ Inventoried files: 143. Total bytes: 7,310,965.
 | `ml/artifacts/lasso-2023-2024.joblib` | 6213 | `f2984ed60d8ac390655664f84d774b40594f50af9ed3fed376fb3a356f701b8c` |
 | `ml/artifacts/metrics.json` | 19663 | `a2e01af154e6ff0e17bcbe418861e0e079ea5f8ed2b2dc38ce96bf7b56b802ce` |
 | `ml/artifacts/registry.json` | 12797 | `008b49aba9b0d3a0fa9e94ab946065d212cd16e5216a58aa34e7764451b8dcdb` |
+| `ml/artifacts/severity/evaluation.json` | 15112 | `98623153190e4e06f3c08de8c28cf18b346fbb25e8c8bae959b35fba9f976ee3` |
+| `ml/artifacts/severity/explanations.json` | 2067 | `ccd4cc0dcea275dac4c2137eedc9544419005b20b2054219c7df86bf7d9d5c7b` |
+| `ml/artifacts/severity/research-model.joblib` | 6316278 | `8509bd9cf857eac7891e956e358c3f85724867db57953699e11016fd923b3f98` |
 | `ml/config/config.json` | 2031 | `a0784fa043e4f9d8187bb43a4cea439fa6c52fa4dd054a3388cbc730544f5d5c` |
 | `ml/evaluate.py` | 10210 | `16d9e99c58464830fd94ddff177bf8927503d80509ed1247cd383232dba7f2c6` |
 | `ml/explain.py` | 2342 | `f4031765e0ce0443b5587a0e21937d4062cadb0df80b03425c55abf59cbd24eb` |
@@ -123,10 +135,24 @@ Inventoried files: 143. Total bytes: 7,310,965.
 | `ml/predict.py` | 5587 | `5fb167035c45643eb53453ed336e88de708645972444fc7beb8624255d53bbc2` |
 | `ml/preprocessing.py` | 3833 | `c1cccede7ba0e5579d2d223d0266d59211e3c8f085aecd67d9104f23d6dd55b9` |
 | `ml/reports/MODEL_EVALUATION.md` | 6158 | `6da8b571a5ddaa741f2991dddedbdedbf68277a431ed6a496b3a53bed4633fbe` |
+| `ml/reports/phase5/context-associations.json` | 2455 | `a4c5d765d57d68c133f6310a8594b0ba9cc83656b4f2ab3105f757673f47c0d7` |
+| `ml/reports/phase5/forecast-experiment.json` | 2316 | `37817339cb840ad93e9c6544231e1dfe64c7524e1e89f98ec6ae7ad184016c7b` |
+| `ml/reports/severity/EVALUATION.md` | 1763 | `dca944d01516effa9a8d07ad3832be4b5c7a4fe81cc8124e02b02c38c6ed03fb` |
+| `ml/reports/severity/confusion-matrices.png` | 161017 | `63fc8c8ef2005733a1a744e0e5af4625d85f6187769dd30bfeef6828071087a5` |
+| `ml/research/__init__.py` | 70 | `c4c446f8886b186667bfb29aca057fb99a9e477f2a02dc321d177faf9220ee25` |
+| `ml/research/forecast.py` | 3079 | `c3b9469da2dd1191f1f0fbf608e59928c7ede6190265260e1d83663863006751` |
+| `ml/research/intelligence.py` | 2154 | `e1de9304902c53f7d7d9e966ec940014b3ca4ae798499dfbde1f5710bd5b0d4d` |
+| `ml/severity/__init__.py` | 65 | `7737191bcfe7d7122114da1ea001043c5530f2ae6d4f425e5ad6be00806c3771` |
+| `ml/severity/data.py` | 3769 | `243f9b0f84e196985b5d88c6881c59164d8126a88b93234190cca19963c1007f` |
+| `ml/severity/dictionary.py` | 956 | `6d11d2638adfab1d17595b880f5595ad16622042144b57bd862573d3c2f69672` |
+| `ml/severity/explain.py` | 1575 | `d50d183a83710a218acb9d1780421b5519a1f0e7d3bdd634072800f2b21f70d2` |
+| `ml/severity/options.json` | 1399 | `6c3bd47017d485305c8e5cfa0bdbaab2ffe2db4672425e3434b6a5e7e240e4d3` |
+| `ml/severity/train.py` | 8794 | `572c334db78bd89a244d8a50174e00e61f066a1ac4ca000f29687ea24fe1341b` |
 | `ml/train.py` | 17942 | `f43a32ab5240317ca3fbc05c9b6c424e2bbf0f74afd04a3bbab32862ac372942` |
 | `pytest.ini` | 144 | `a7d152d0b2ea083c6e19003c41e69874462c9b506e6c9534b9900cbae96c1d81` |
 | `raw/btp_station_2018_2020.csv` | 3142 | `22961bfd1a8317c6ec51326e3d30a6a60c25d474823c936a31e25e986dd9334f` |
 | `raw/btp_station_2021_2022.csv` | 2335 | `42de55dd432e7d45a7202355efab0c1a6dfcf4184745821dc2245012e8d8a4c4` |
+| `raw/build_research_data.py` | 556 | `7deb09ae3d1e7e0e277cf7ef08c3f6b8ddea245863423bcd860f370159fe86c7` |
 | `raw/build_site_data.py` | 25323 | `3c84fcae1dbf0f8ae004e2435c7c5f5fba0f5b457a989f6b0be40242479cbf06` |
 | `raw/data_quality.py` | 835 | `77bce61bd8e9d45843b2abb3e91772ea6d9b59a317e7c05cbc701a3006d0ab9b` |
 | `raw/geo/geocode_stations.py` | 2548 | `5390e8c6508f8493e6d28ad102e020760a9996af6c3d9f23d8d5ba23cee410fc` |
@@ -136,16 +162,19 @@ Inventoried files: 143. Total bytes: 7,310,965.
 | `raw/merge.py` | 3196 | `6839b1fa9811254c4b08d2e9331d1d333296f5a884e6160a0936aae7d67c1863` |
 | `raw/model_compare.py` | 4433 | `88f6ecaee54580f3d83c83ffe9afe50000ac6d9947bdc2705dfffb6fe04a7d59` |
 | `raw/parse_features.py` | 10038 | `d2d28686879e5cb7171512bed6ac8060a38161c2dff07f5d183eeda39b4a39d9` |
+| `requirements-research.lock.txt` | 297 | `c1c35e44953f92c818389194258f8c67e324c67dfd39f4e2019a231b4f2c29f6` |
 | `requirements.lock.txt` | 990 | `99c4ea4834f773b1da81f73a0b5f2326c35798f1abbb80d0bd6107f1f72e315e` |
 | `requirements.txt` | 382 | `9f52e37a75460c9812707d1f6e030af9254323936abe7cef7ad04810489b0ee7` |
-| `scripts/export_project.py` | 3905 | `a3d09d01d53f7ae6249a5f637fd96bd952fa501643653df895c71d19189a6991` |
+| `scripts/export_project.py` | 3983 | `14da1b045c2d76ae06d25a9cb1d51e8ef92a5ff5fc1be27b7c0f1f0f063d5311` |
 | `scripts/run_pipeline.py` | 933 | `8e6fa29dde0a8bfed3a9f640e8251802a16858c100e34b8d96fea468b61702a7` |
 | `scripts/setup_windows.ps1` | 2027 | `18c67fb1a483345fa3a7e6ae6045176444dd5258b250b413958aeba09fe3750e` |
-| `tests/browser/acceptance.mjs` | 25837 | `ff9f597c241b1413532fe052655095f2aef565ca48d61b5ded03008d21c6c871` |
+| `tests/browser/acceptance.mjs` | 27898 | `fecd40d673de20823772d946289dba631a52d62cb8a04fd5b520e419a8c1108b` |
 | `tests/browser/weather.mjs` | 1832 | `b5ca9a991a42a822efc70341ab4a8b0054b041094d36016abbce99f5781b6d96` |
 | `tests/data/test_data_pipeline.py` | 4080 | `f7090eae51338ac98c93779ba7e57becbab0e4bb5bd8d3c3b438b22363fa1fd1` |
 | `tests/data/test_station_import.py` | 957 | `9c991b04b6e9a81f75d10e52d1cb1e4e8b8fc48dabc7fc917a2e9d9ab12952df` |
+| `tests/fixtures/stats19-2023-context.csv` | 815 | `f5a550c3dd83f6367600a332f6ac9da5a97ebeac1fe846a9ccc08775877af9de` |
 | `tests/test_api.py` | 22242 | `5bb7530dd0cdf1b189d3c8cccf476c35de46da362a2c99d612eec9f267adf853` |
 | `tests/test_export_project.py` | 1462 | `254453498420dc417dd578cbd7ebd07dafc74d9df8abce96cef94e013f2325b2` |
 | `tests/test_ml.py` | 6652 | `8b8743d9a88223041593736beaf87aee413bbe77189c02d898aae2df043ea7d0` |
+| `tests/test_phase5.py` | 5689 | `0bbdb2147839c8b07d3a0d611cb09fc4ff73d3141b74c4a74606a7d848539625` |
 | `tests/test_weather.py` | 1872 | `bfe6d9c4e411ee11f2775055a7f4557696d14630cb6a3e18ba95d098da46c614` |

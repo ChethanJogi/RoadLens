@@ -1,0 +1,17 @@
+[
+  {
+    "url": "https://data.opencity.in/api/3/action/package_show?id=road-accidents-in-karnataka",
+    "status": "blocked",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "url": "https://www.data.opencity.in/api/3/action/package_show?id=road-accidents-in-karnataka",
+    "status": "blocked",
+    "error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+  },
+  {
+    "url": "https://data.opencity.in/api/3/action/package_show?id=bengaluru-road-crashes-data",
+    "status": "blocked",
+    "error": "HTTP Error 403: Forbidden"
+  }
+]

@@ -76,7 +76,16 @@ Validation (same rules as the site): all five inputs required, finite whole numb
 
 ### POST `/api/assistant/query`
 
-`{"question": "Compare Udupi and Dakshina Kannada"}` (1–500 characters). Returns `intent`, `answer`, `source`, `period`, `tool_data`, `llm_used`. Deterministic fixed intents: compare units, top districts, 2025 forecast, model performance, unit summary, data limits, fallback. The optional LLM layer only rephrases the verified answer.
+The Assistant accepts a 1–500 character `question`, optional bounded `context`, and legacy `context_unit`. Context has `units`, `topic`, `year` and `metric`; extra context keys are rejected. Responses include deterministic `answer`, `source`, `period`, `tool_data`, optional `chart`, `context`, `citations`, `versions`, `uncertainty`, `followups`, `provider_status` and `llm_used`.
+
+Recorded Karnataka district/unit totals cover 2020–2024. Historical requests can select an inclusive range such as “from 2021 to 2023”; unsupported years and places are rejected rather than substituted. The only forecast target is 2025, explicitly labelled untested. Asking for a recorded 2026 value or a forecast for another year does not return the 2024 value.
+
+An optional `provider_summary` may contain generated `summary`, `explanation` and fixed `evidence_refs` when an explicitly enabled OpenAI or Gemini backend call succeeds. The provider receives only validated analytical tool output and source/period; it does not receive the raw question, conversation history, keys, tools or SQL. Output must cite the server-supplied `R1`, add no numeric values absent from evidence, and pass strict size/schema checks. Invalid output, provider errors and disabled configuration leave deterministic analysis intact. Provider use may incur charges and is disabled by default. No live provider call is part of QA. See [Assistant design](ASSISTANT.md).
+
+### POST `/api/assistant/report`
+
+Accepts `{"question":"Show historical trend for Udupi from 2021 to 2023", "context": { ... }, "format":"json|html|pdf"}`. It always recomputes deterministic tool output with provider generation disabled. The report contains verified answer/chart data, source, period, limitations, versions and citations.
+
 
 ### POST `/api/reports/generate`
 
@@ -126,3 +135,13 @@ The current scheduled forecast outputs support `naive-last-year`. Selecting a re
 | GET | `/api/admin/health` | System health: users, sessions, artifacts, active models, LLM configured, disk. |
 
 Promotion/rollback update `ml/artifacts/registry.json` and the API immediately. The static `data.js` is rebuilt by the pipeline (`python3 raw/build_site_data.py`), so the site pages reflect a promotion only after that rebuild.
+
+## Phase 5 research evidence (develop)
+
+- `GET /api/research`: severity evaluation, validation permutation explanations, count lag experiment and conditional GB context associations. Includes a content-derived `research_version` independent from the deployed count-model release.
+- `GET /api/severity/status`: GB evaluation and `prediction_enabled: false`.
+- `POST /api/severity/predict`: HTTP 503, always disabled; no Karnataka-validated operational classifier exists.
+- `POST /api/reports/generate` accepts `kind: severity` in JSON/HTML/PDF formats. It attributes GB STATS19 and labels the model as research with prediction disabled.
+- Assistant questions about severity, macro-F1, XGBoost or CatBoost return grounded evidence and limits, rather than count-forecast numbers.
+
+The browser checks backend research version against `research-data.js` and displays a mismatch error rather than mixing versions. Use `python raw/build_research_data.py` after intentional changes to research artifacts. No severity model is auto-promoted into the count registry.

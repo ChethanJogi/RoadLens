@@ -1,5 +1,14 @@
 # Changelog
 
+## Phase 6 Assistant reliability and verified summaries
+
+- Rejected unsupported places before answering analytics; applied explicit historical date ranges and separated recorded counts from the sole untested 2025 forecast target.
+- Added regression coverage for unsupported geography, year filters, historical-versus-forecast wording, unsupported forecast horizons and offline behavior.
+- Replaced provider style selection with optional evidence-grounded explanation summaries. The backend sends only deterministic tool results, keeps provider credentials server-side, requires the response to cite the supplied evidence reference and rejects new numeric values/citations. Provider failures retain the deterministic answer. No real provider calls are part of QA.
+- Added a mobile navigation drawer, reduced initial Assistant suggestions, allowed the full conversation to flow with mobile page scrolling and updated accurate provider/possible-cost copy.
+- Added Assistant dark/light/mobile screenshots and updated the public README. The regenerated static download is a local ignored artifact and is not committed.
+- Made validation paths portable across Windows drives and made CSV source hashes canonical across CRLF/LF checkouts.
+
 ## Targeted maintenance
 
 - Isolated Swagger UI’s CSP to `/api/docs` and pinned the CDN scripts and styles with integrity checks.
@@ -109,3 +118,11 @@
 - Updated the local origin URL, README clone/setup commands and documentation references.
 - Set the repository description and eight project topics.
 - No application functionality or public deployment changes.
+
+## Phase 5 - Local develop research
+
+- Acquired and profiled official GB STATS19 2023-2025 collision records; pinned sources and hashes, while recording blocked newer KSP/BTP acquisitions.
+- Evaluated Decision Tree, Random Forest, Extra Trees, XGBoost and CatBoost with chronological splits and class-imbalance handling. Kept prediction serving disabled because of weak minority-class performance and lack of Karnataka validation.
+- Added separate severity evidence, confusion matrices, validation permutation importance, read-only API, Severity Research page, ML Lab summary, grounded Assistant answers and reports/PDFs with synchronized offline evidence.
+- Evaluated new temporal lag features for count forecasting; retained the baseline after the new candidates lost on the held-out test.
+- Added population denominator compatibility gates, documented missing local historical weather/exposure data, and preserved all existing count datasets/model artifacts.

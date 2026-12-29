@@ -1,0 +1,70 @@
+{
+  "method": "Validation-set permutation importance: decrease in macro-F1",
+  "year": 2024,
+  "sample_rows": 5000,
+  "repeats": 3,
+  "seed": 42,
+  "features": [
+    {
+      "feature": "first_road_class",
+      "mean_decrease_macro_f1": -0.004165013189870208,
+      "repeat_std": 0.0036146041438194967
+    },
+    {
+      "feature": "road_type",
+      "mean_decrease_macro_f1": 0.011237526196016534,
+      "repeat_std": 0.0020487877885844706
+    },
+    {
+      "feature": "light_conditions",
+      "mean_decrease_macro_f1": 0.0013665528105040365,
+      "repeat_std": 0.0021345430792590134
+    },
+    {
+      "feature": "weather_conditions",
+      "mean_decrease_macro_f1": 0.002098386562638314,
+      "repeat_std": 0.001214687424114481
+    },
+    {
+      "feature": "road_surface_conditions",
+      "mean_decrease_macro_f1": -0.0018494401190163139,
+      "repeat_std": 0.0010866043923338916
+    },
+    {
+      "feature": "urban_or_rural_area",
+      "mean_decrease_macro_f1": -0.015593516653120513,
+      "repeat_std": 0.003493332111621664
+    },
+    {
+      "feature": "speed_limit",
+      "mean_decrease_macro_f1": -0.01754461539713133,
+      "repeat_std": 0.003500236889396996
+    },
+    {
+      "feature": "hour_sin",
+      "mean_decrease_macro_f1": 0.0003676826469980095,
+      "repeat_std": 0.003193240553966409
+    },
+    {
+      "feature": "hour_cos",
+      "mean_decrease_macro_f1": 0.00020594175555214514,
+      "repeat_std": 0.002270654818973195
+    },
+    {
+      "feature": "month_sin",
+      "mean_decrease_macro_f1": 0.0001977998526030237,
+      "repeat_std": 0.0005148229009109191
+    },
+    {
+      "feature": "month_cos",
+      "mean_decrease_macro_f1": -0.001550541541890808,
+      "repeat_std": 0.00013881894412223886
+    },
+    {
+      "feature": "weekend",
+      "mean_decrease_macro_f1": 0.004332475735346342,
+      "repeat_std": 0.001461709298706167
+    }
+  ],
+  "limitations": "Descriptive, not causal; shuffled combinations may be unrealistic. Repeat standard deviation is not a confidence interval. No individual predictions are enabled."
+}

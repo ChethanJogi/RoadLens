@@ -10,7 +10,7 @@ from fastapi.responses import HTMLResponse
 from ..config import settings
 from ..db import get_state, now_iso
 from ..deps import client_ip
-from ..schemas import AssistantQuery, ExplainRequest, PredictRequest, ReportRequest, SimulateRequest
+from ..schemas import AssistantReport, AssistantQuery, ExplainRequest, PredictRequest, ReportRequest, SimulateRequest
 from ..security import limiter
 from ..services import assistant as assistant_service
 from ..services import data as D
@@ -189,7 +189,7 @@ def simulate(req: SimulateRequest, request: Request):
 @router.post('/assistant/query')
 def assistant_query(req: AssistantQuery, request: Request):
     _limit(request, 'assistant', 30)
-    return assistant_service.answer(req.question, req.context_unit)
+    return assistant_service.answer(req.question, req.context_unit, req.context.model_dump() if req.context else None)
 
 
 @router.post('/reports/generate')
@@ -227,3 +227,43 @@ def district_weather(request: Request, district: str):
     from ..services.weather import weather
     _limit(request, 'weather', 30)
     return weather(district)
+
+
+@router.get('/research')
+def research_summary():
+    from ..services.research import summary
+    return summary()
+
+
+@router.get('/severity/status')
+def severity_status():
+    from ..services.research import summary
+    report = summary()
+    return {'research_version': report['research_version'], **report['severity']}
+
+
+@router.post('/severity/predict')
+def severity_predict(request: Request):
+    _limit(request, 'severity', 20)
+    raise HTTPException(503, 'Severity prediction is disabled: weak minority-class performance and no validated Karnataka model. See /api/severity/status for the research evaluation.')
+
+
+@router.post('/assistant/report')
+def assistant_report(req: AssistantReport, request: Request):
+    _limit(request, 'assistant-reports', 20)
+    result = assistant_service.answer(req.question, req.context_unit, req.context.model_dump() if req.context else None, use_provider=False)
+    report = {**result['versions'], 'title':'RoadLens verified analytical report', 'kind':'assistant',
+              'generated_at':now_iso(), 'period':result['period'], 'sources':result['source'],
+              'methodology':'Allowlisted deterministic analytical tools; no provider output supplies report facts.',
+              'limitations':result['uncertainty'], 'disclaimer':'Research support, not a guarantee of safety or a causal intervention estimate.',
+              'sections':[{'heading':'Question','paragraph':req.question}, {'heading':'Verified analysis','paragraph':result['answer']}]}
+    if result.get('chart'):
+        chart=result['chart']
+        report['sections'].append({'heading':chart['title'], 'table':{'headers':['Label',*[row['name'] for row in chart['series']]],
+            'rows':[[str(label),*[str(row['values'][i]) if row['values'][i] is not None else 'Unavailable' for row in chart['series']]] for i,label in enumerate(chart['labels'])]}})
+    report['sections'].append({'heading':'Versions and citations','paragraph':json.dumps(result['versions'],sort_keys=True)+'; '+ '; '.join(c['url'] for c in result['citations'])})
+    if req.format=='json':return report
+    if req.format=='html':return HTMLResponse(reports.render_html(report))
+    pdf=reports.render_pdf(report)
+    if pdf is None:raise HTTPException(501,'PDF engine unavailable')
+    return Response(pdf,media_type='application/pdf',headers={'Content-Disposition':'attachment; filename="roadlens-analysis.pdf"'})

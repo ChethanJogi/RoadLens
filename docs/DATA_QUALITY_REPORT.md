@@ -15,7 +15,7 @@ Summary: 8 tables, 0 errors, 2 warnings. Missing values are reported, never zero
 - Missing values: `zone` 190, `fatal_crashes` 114, `killed` 2, `non_fatal_crashes` 114, `injured` 114, `total_crashes` 2
 - Rows where fatal + non-fatal != total: 0
 - Rows without the full fatal/non-fatal breakdown: 112
-- SHA-256: `728d5b9e5b12ddaebbe098ee87628885f757c8736e630535614ee7b7dbd22221`
+- SHA-256: `34c4a789b62343eceed9ae24fb316928ef79599febb21173902edcd02607de9b`
 
 ## Feature table (cause, junction, vehicle)
 
@@ -26,7 +26,7 @@ Summary: 8 tables, 0 errors, 2 warnings. Missing values are reported, never zero
 - Duplicate keys: 0
 - Years: 2023-2024
 - Missing values: `total_injured` 684
-- SHA-256: `c188ff82bdb4c075b25b89c08710ed34071584be5dbc80d0eb599eb8ef5c1374`
+- SHA-256: `f104c88272d6be96746eeeb299786fb7849102a7a8519ee35ba2764ed6c2f035`
 
 ## Merged wide table with 2023/2024 features
 
@@ -37,7 +37,7 @@ Summary: 8 tables, 0 errors, 2 warnings. Missing values are reported, never zero
 - Duplicate keys: 0
 - Years: 2018-2024
 - Missing values: `zone` 190, `fatal_crashes` 114, `killed` 2, `non_fatal_crashes` 114, `injured` 114, `total_crashes` 2, `cause_overspeeding_accidents` 334, `cause_drunken_driving_accidents` 334, `cause_wrong_side_accidents` 334, `cause_jumping_red_light_accidents` 334, `cause_mobile_phone_accidents` 336, `junction_t_junction_accidents` 334, `junction_y_junction_accidents` 334, `junction_four_arm_junction_accidents` 334, `junction_staggered_junction_accidents` 334, `junction_roundabout_junction_accidents` 334, `vehicle_motorised_two_wheeler_accidents` 334, `vehicle_autorickshaw_accidents` 334, `vehicle_car_jeep_van_taxi_accidents` 334, `vehicle_bus_accidents` 334, `vehicle_truck_lorry_accidents` 334, `vehicle_e_rickshaw_accidents` 334, `vehicle_bicycle_accidents` 334, `vehicle_pedestrian_accidents` 334, `vehicle_others_accidents` 334, `cause_overspeeding_killed` 334, `cause_drunken_driving_killed` 334, `cause_wrong_side_killed` 334, `cause_jumping_red_light_killed` 334, `cause_mobile_phone_killed` 336, `junction_t_junction_killed` 334, `junction_y_junction_killed` 334, `junction_four_arm_junction_killed` 334, `junction_staggered_junction_killed` 334, `junction_roundabout_junction_killed` 334, `vehicle_motorised_two_wheeler_killed` 334, `vehicle_autorickshaw_killed` 334, `vehicle_car_jeep_van_taxi_killed` 334, `vehicle_bus_killed` 334, `vehicle_truck_lorry_killed` 334, `vehicle_e_rickshaw_killed` 334, `vehicle_bicycle_killed` 334, `vehicle_pedestrian_killed` 334, `vehicle_others_killed` 334
-- SHA-256: `cdccdfcab40088864ee5244e135425143fb24eecdaea69f91aa904fd157d4585`
+- SHA-256: `ef60d56fe4c27fa47a80c166aecf8bfa1d7407d2a57e9ea2dece5b4226b05ed1`
 
 ## Source extract: district crashes and deaths 2020-2023
 

@@ -97,7 +97,7 @@ SOURCES = {
         'Vehicle registration counts by district: not available.',
         'Official road-segment blackspot lists: not available; the site does not claim to show blackspots.',
         'Live traffic and road conditions are unavailable. Optional modelled weather is available separately; no weather enters accident models.',
-        'Accident severity classification dataset: not in this repository. No severity classifier is implemented.',
+        'No Karnataka accident-level severity dataset is available. Great Britain STATS19 research is evaluated separately; severity predictions remain disabled.',
         'District totals for 2025 or later are not included or validated in this release. No 2025+ actuals are invented.',
     ],
     'raw_notes': [

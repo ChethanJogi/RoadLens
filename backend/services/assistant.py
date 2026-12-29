@@ -25,6 +25,18 @@ def _fmt(v) -> str:
 
 def deterministic(question: str, context_unit: str | None = None) -> dict:
     q = question.lower().strip()
+    if re.search(r'\b(severity|catboost|xgboost|macro.f1)\b', q):
+        from .research import summary
+        evidence = summary()
+        sev = evidence['severity']
+        metrics = sev['test'][sev['selected_model']]
+        return {'intent': 'severity_research',
+                'answer': f"Separate Great Britain severity research: {sev['selected_model']} was selected using 2024 validation. "
+                          f"On the untouched 2025 test, macro-F1 is {metrics['macro_f1']:.4f}, fatal precision is {metrics['per_class']['Fatal']['precision']:.2%}, "
+                          f"and serious recall is {metrics['per_class']['Serious']['recall']:.2%}. Severity predictions are disabled. "
+                          "This model is not validated for Karnataka, is not accident-count forecasting, and does not estimate the chance of an accident.",
+                'source': sev['source'], 'period': 'GB 2023 train / 2024 validation / 2025 test',
+                'tool_data': {'research_version': evidence['research_version'], 'severity': metrics}}
     units = D.units()
     if re.search(r'\bstations?\b', q) and re.search(r'\b(top|most|highest|rank)\b', q):
         fatal = bool(re.search(r'\bfatal\b', q))
@@ -125,20 +137,37 @@ def deterministic(question: str, context_unit: str | None = None) -> dict:
             'source': 'RoadLens deterministic assistant', 'period': 'n/a', 'tool_data': {}}
 
 
-def answer(question: str, context_unit: str | None = None) -> dict:
-    """Deterministic answer first. If an LLM key is configured, the model may only
-    rephrase the verified tool data; on any failure the deterministic text is returned."""
-    base = deterministic(question, context_unit)
+def answer(question: str, context_unit: str | None = None, context: dict | None = None, use_provider: bool = True) -> dict:
+    from .assistant_tools import run, named_units
+    base = run(question, context, context_unit) or deterministic(question, context_unit)
     out = dict(base)
+    units = named_units(question)
+    out.setdefault('context', {'units': units or ([context_unit] if context_unit in D.units() else []),
+                              'topic': 'severity' if base['intent'] == 'severity_research' else 'model' if base['intent'] == 'model' else 'compare' if base['intent']=='compare' else 'general', 'year': 2024})
     unit = base['tool_data'].get('unit')
-    out['context_unit'] = unit.get('unit') if isinstance(unit, dict) else unit
+    out.setdefault('context_unit', unit.get('unit') if isinstance(unit, dict) else unit)
+    if base['intent'] == 'compare':
+        rows=base['tool_data']['units']
+        out['chart']={'title':'Recorded crashes, 2024','labels':[row['unit'] for row in rows], 'series':[{'name':'Recorded crashes','values':[row['crashes2024'] for row in rows]}],'unit':'count'}
+    out['versions'] = D.release()
+    if base['tool_data'].get('research_version'): out['versions']['research_version']=base['tool_data']['research_version']
+    out['uncertainty'] = ('GB severity research is not validated for Karnataka; scores are uncalibrated and predictions remain disabled.'
+                          if base['intent'] == 'severity_research' else 'Forecasts are untested estimates. Error bands are descriptive plus/minus RMSE, not confidence intervals. Recorded totals are counts, not individual accident probabilities.')
+    source_url = ('https://www.gov.uk/government/statistical-data-sets/road-safety-open-data' if base['intent'] == 'severity_research'
+                  else 'https://open-meteo.com/' if base['intent'] == 'weather' else 'https://data.opencity.in/dataset/road-accidents-in-karnataka')
+    if base['intent']=='top_stations': source_url='https://data.opencity.in/dataset/bengaluru-road-crashes-data'
+    if base['intent']=='model': source_url='https://github.com/ChethanJogi/RoadLens/blob/main/ml/reports/MODEL_EVALUATION.md'
+    out['citations'] = [] if base['intent'] in ('unsupported','fallback','clarify') else [{'title':base['source'], 'url':source_url, 'coverage':base['period']}]
+    out['followups'] = ['Show historical trend for ' + (units[0] if units else context_unit or 'Udupi'), 'Which model performs best?', 'Explain Severity Research']
     out['llm_used'] = False
-    if llm.configured() and base['intent'] != 'fallback':
+    out['provider_status'] = 'disabled'
+    if use_provider and llm.configured() and base['intent'] not in ('fallback', 'unsupported', 'clarify'):
         try:
-            text = llm.rephrase(base)
-            if text:
-                out['rephrased_answer'] = text
+            generated = llm.summarize(base)
+            out['provider_status'] = 'grounded-summary' if generated else 'invalid-output-fallback'
+            if generated:
+                out['provider_summary'] = generated
                 out['llm_used'] = True
         except Exception:
-            out['llm_used'] = False
+            out['provider_status'] = 'unavailable-fallback'
     return out

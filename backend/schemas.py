@@ -63,13 +63,26 @@ class SimulateRequest(BaseModel):
     unit: str | None = Field(default=None, max_length=120)
 
 
+class AssistantContext(BaseModel):
+    model_config = {'extra': 'forbid'}
+    units: list[str] = Field(default_factory=list, max_length=2)
+    topic: Literal['general', 'history', 'compare', 'forecast', 'weather', 'severity', 'model'] = 'general'
+    year: int = Field(default=2024, ge=2020, le=2025)
+    metric: Literal['total_crashes', 'killed', 'fatal_crashes'] = 'total_crashes'
+
+
 class AssistantQuery(BaseModel):
     question: str = Field(min_length=1, max_length=500)
     context_unit: str | None = Field(default=None, max_length=120)
+    context: AssistantContext | None = None
+
+
+class AssistantReport(AssistantQuery):
+    format: Literal['json', 'html', 'pdf'] = 'pdf'
 
 
 class ReportRequest(BaseModel):
-    kind: Literal['karnataka', 'bengaluru', 'compare', 'trend', 'model', 'explain', 'quality'] = 'karnataka'
+    kind: Literal['karnataka', 'bengaluru', 'compare', 'trend', 'model', 'explain', 'quality', 'severity'] = 'karnataka'
     format: Literal['json', 'html', 'pdf'] = 'json'
     unit: str | None = Field(default=None, max_length=120)
 

@@ -1902,7 +1902,23 @@
     document.addEventListener('change', e => {
       if (unitFields.has(e.target.id) && Object.hasOwn(unitMap, e.target.value)) state.unit = e.target.value;
     });
-    document.querySelectorAll('.nav-item').forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
+    const mobileToggle = document.getElementById('mobileNavToggle');
+    const mobileScrim = document.getElementById('mobileNavScrim');
+    const closeMobileNav = (restoreFocus = false) => {
+      document.body.classList.remove('mobile-nav-open');
+      mobileToggle?.setAttribute('aria-expanded', 'false');
+      mobileToggle?.setAttribute('aria-label', 'Open navigation menu');
+      if (restoreFocus) mobileToggle?.focus();
+    };
+    mobileToggle?.addEventListener('click', () => {
+      const open = !document.body.classList.contains('mobile-nav-open');
+      document.body.classList.toggle('mobile-nav-open', open);
+      mobileToggle.setAttribute('aria-expanded', String(open));
+      mobileToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      if (open) document.querySelector('.sidebar .nav-item')?.focus();
+    });
+    mobileScrim?.addEventListener('click', () => closeMobileNav(true));
+    document.querySelectorAll('.nav-item').forEach(b => b.addEventListener('click', () => { showView(b.dataset.view); closeMobileNav(); }));
     document.addEventListener('click', e => {
       const g = e.target.closest('[data-goto]');
       if (g) showView(g.dataset.goto);
@@ -1999,6 +2015,7 @@
     document.getElementById('fullMapBtn').addEventListener('click', () => toggleFullMap());
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
+        if (document.body.classList.contains('mobile-nav-open')) { closeMobileNav(true); return; }
         const card = document.querySelector('.map-card');
         if (card && card.classList.contains('fullscreen')) toggleFullMap(false);
       }

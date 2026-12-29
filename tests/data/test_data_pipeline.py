@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 
 from data_pipeline.features import build_district_features
-from data_pipeline.validate import validate_all, validate_table
+from data_pipeline.validate import relative_path, sha256, validate_all, validate_table
 from data_pipeline.schema import TABLES
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -51,6 +51,20 @@ def test_bad_rows_are_rejected(tmp_path):
     p.write_text('scope,region,year,total_crashes\nKarnataka district/unit,A,2023,-5\n', encoding='utf-8')
     res = validate_table(str(p), TABLES['karnataka_bengaluru_accidents_long.csv'])
     assert res['errors'], 'negative values and missing required columns must produce errors'
+
+
+def test_csv_hash_is_independent_of_checkout_line_endings(tmp_path):
+    lf = tmp_path / 'source.csv'
+    crlf = tmp_path / 'copy.csv'
+    lf.write_bytes(b'a,b\n1,2\n')
+    crlf.write_bytes(b'a,b\r\n1,2\r\n')
+    assert sha256(str(lf)) == sha256(str(crlf))
+
+
+def test_relative_path_does_not_require_shared_windows_drive(tmp_path, monkeypatch):
+    from data_pipeline import validate
+    monkeypatch.setattr(validate, 'ROOT', r'D:\RoadLens')
+    assert relative_path(str(tmp_path / 'bad.csv')) == 'external/bad.csv'
 
 
 def test_metadata_files_exist_with_hashes():

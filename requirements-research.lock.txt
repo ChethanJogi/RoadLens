@@ -1,0 +1,10 @@
+# Optional, actually installed Phase 5 research environment (Windows CPython 3.12).
+# Runtime and the evaluated artifacts do not require these training-only extras.
+-r requirements.lock.txt
+catboost==1.2.10
+xgboost==3.5.0
+openpyxl==3.1.5
+et-xmlfile==2.0.0
+graphviz==0.21
+plotly==7.3.0
+six==1.17.0

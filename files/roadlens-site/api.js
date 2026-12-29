@@ -63,6 +63,7 @@
     me: async () => { const d = await request('GET', '/api/auth/me'); csrf = d.csrf_token; return d; },
     get: path => request('GET', path),
     product,
+    assistantPdf: body => request('POST', '/api/assistant/report', {...body, format:'pdf'}, true),
     pdf: body => request('POST', '/api/reports/generate', { ...body, format: 'pdf' }, true),
     post: (path, body) => request('POST', path, body),
     put: (path, body) => request('PUT', path, body),

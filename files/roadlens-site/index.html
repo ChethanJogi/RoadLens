@@ -7,7 +7,7 @@
 <meta name="description" content="RoadLens: geospatial road safety intelligence for Karnataka and Bengaluru. Predict. Visualize. Prevent.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 6 44 40 H4 Z' fill='none' stroke='%232fe0c4' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/vendor/leaflet.css">
-<link rel="stylesheet" href="style.css?v=rl10">
+<link rel="stylesheet" href="style.css?v=rl13">
 </head>
 <body class="logged-out">
 <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -81,7 +81,7 @@
   </div>
 </div>
 
-<aside class="sidebar">
+<aside class="sidebar" id="mainSidebar">
   <button class="side-toggle" id="sideToggle" type="button" aria-label="Collapse or expand the menu" title="Collapse menu">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
   </button>
@@ -141,6 +141,7 @@
       <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
       <span>RoadLens Assistant</span>
     </button>
+    <button class="nav-item" data-view="severity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20zM11 8h2v6h-2zM11 16h2v2h-2z"/></svg><span>Severity Research</span></button>
     <div class="nav-group">Data &amp; Research</div>
     <button class="nav-item" data-view="explorer">
       <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M3 9h18M3 14h18M9 4v16" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
@@ -185,9 +186,11 @@
     </svg>
   </div>
 </aside>
+<button class="mobile-nav-scrim" id="mobileNavScrim" type="button" aria-label="Close navigation menu" tabindex="-1"></button>
 
 <div class="app">
   <header class="topbar">
+    <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-label="Open navigation menu" aria-controls="mainSidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <div class="title-block">
       <h1>Traffic Accident Prediction &amp; Analysis</h1>
       <p>Using Machine Learning and Data Visualization</p>
@@ -496,6 +499,7 @@
               <option value="model">Model evaluation report</option>
               <option value="explain">Prediction explanation report</option>
               <option value="quality">Dataset quality report</option>
+              <option value="severity">GB severity research (prediction disabled)</option>
             </select>
           </div>
           <button class="btn primary" id="reportBtn" type="button">Build report</button>
@@ -654,6 +658,7 @@
         <h2>ML Intelligence Lab</h2>
         <p>Evaluation details for the deployed models and the alternatives that were tested. Training runs in the Python package (<code>python3 -m ml.train</code>), not in the browser, and writes model artifacts, reports and a model registry. A new model is never promoted automatically. The preferred forecast is the previous-year baseline; the Lasso model is the best trained model and powers the explanations and the What-If Simulator.</p>
       </div>
+      <div id="labResearch" class="card" role="region" aria-label="Separate severity research"></div>
       <div id="labTop"></div>
       <div class="two-col">
         <div class="card">
@@ -688,16 +693,17 @@
       <div class="page-head">
         <span class="eyebrow">AI &amp; Machine Learning</span>
         <h2>RoadLens Assistant</h2>
-        <p>A deterministic question-and-answer tool. It reads the datasets loaded on this site and answers fixed query types with real numbers. No language model is connected, so it cannot invent answers. If it does not understand a question, it says so.</p>
+        <p>Explore verified datasets with contextual follow-ups, interactive charts and cited reports. Optional AI providers explain validated results; they do not supply statistics.</p>
       </div>
       <div class="card">
         <div class="asst-chips" id="asstChips"></div>
+        <div class="asst-chips"><button class="btn small" type="button" id="asstClear">Clear conversation</button><button class="btn small" type="button" id="asstExport" disabled>Download conversation</button></div>
         <form class="asst-form" id="asstForm" autocomplete="off">
           <input class="input" id="asstInput" maxlength="500" placeholder="Ask: Which districts recorded the most accidents? Compare Udupi and Dakshina Kannada" aria-label="Ask the assistant">
           <button class="btn primary" type="submit" id="asstBtn">Ask</button>
         </form>
-        <div id="asstOut" class="asst-out" aria-live="polite"></div>
-        <div class="dp-note">Answers cite the dataset and period they come from. Historical records, backtests and forecasts are always labelled separately. This assistant does not use a paid AI service and needs no API key.</div>
+        <div id="asstOut" class="asst-out" aria-live="polite" tabindex="0" role="region" aria-label="Assistant conversation"></div>
+        <div class="dp-note">Answers cite the dataset and period they come from. Historical records, backtests and forecasts are labelled separately. Offline mode needs no key. Optional OpenAI or Gemini explanations require a backend key and may incur provider charges.</div>
       </div>
     </section>
 
@@ -783,6 +789,11 @@
     </section>
 
     <!-- ================= SETTINGS ================= -->
+    <section id="view-severity" class="view">
+      <div class="card"><div class="card-head"><h3>Accident Severity Research</h3><span class="chip">Great Britain only</span></div>
+      <div class="callout warn">Prediction is disabled. This accident-level research has weak minority-class performance and is not validated for Karnataka. It is separate from district accident-count forecasting.</div>
+      <div id="severityResearch" role="region" aria-label="Severity research evaluation"><p role="status">Loading verified evaluation...</p></div></div>
+    </section>
     <section id="view-weather" class="view">
       <div class="card" style="padding:20px"><h2>Weather &amp; Traffic Intelligence</h2>
       <p>Modelled weather at approximate district representative points. Weather does not affect RoadLens accident predictions.</p>
@@ -902,8 +913,10 @@
 <script src="geo.js"></script>
 <script src="data.js?v=rl2"></script>
 <script src="site-config.js"></script>
-<script src="api.js?v=rl3"></script>
-<script src="pages.js?v=rl11"></script>
-<script src="app.js?v=rl16"></script>
+<script src="api.js?v=rl4"></script>
+<script src="research-data.js?v=p5-1"></script>
+<script src="assistant-tools.js?v=p6-3"></script>
+<script src="pages.js?v=rl14"></script>
+<script src="app.js?v=rl17"></script>
 </body>
 </html>

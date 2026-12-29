@@ -4,7 +4,7 @@ These limits are real and are shown on the site where relevant.
 
 ## Data limits
 
-1. **Yearly totals only.** The files are district and station aggregates. There are no single-crash records, so there is no crash-level prediction, no exact location, and no time-of-day analysis.
+1. **Karnataka yearly totals only.** Local files are district and station aggregates. Separate Great Britain STATS19 collision records support research only; no Karnataka crash-level prediction or exact accident map is enabled.
 2. **No population or vehicle counts.** Risk reflects district size, not crashes per person or per vehicle. Crashes per lakh people are not shown because the denominator does not exist in the data.
 3. **Two feature years.** Cause, junction and vehicle tables exist only for 2023 and 2024. Deep learning, multi-year feature trends or long rolling-origin tests are not possible.
 4. **Feature tables cover the same year as the target.** Using same-year causes or vehicles to predict the same year's total would be circular. They are shown for analysis, not used as model inputs.
@@ -22,7 +22,7 @@ These limits are real and are shown on the site where relevant.
 13. **Lasso uses one input.** `total_crashes` is the only feature with a non-zero coefficient. The model is close to a scaled copy of last year's total. Fatal crashes, killed, injured and non-fatal crashes have zero weight.
 14. **Small test set.** 38 units, one forecast step (2023 → 2024). Results have wide uncertainty.
 15. **Leave-one-out vs full model.** Backtest numbers use the leave-one-out model; explanations use the full-data model. They are labelled separately. Small differences are expected.
-16. **2025 forecast is untested.** There is no 2025 actual data yet. The preferred forecast is "same as 2024" (43,062 total); the Lasso research forecast (42,699 total; 4,619 for Bengaluru City) applies the full Lasso model to 2024 inputs. Recent 2025 accident reports, when added, will show which was closer.
+16. **2025 forecast is untested.** No compatible 2025 actual district table has been acquired and validated in this release. The preferred forecast is "same as 2024" (43,062 total); the Lasso research forecast (42,699 total; 4,619 for Bengaluru City) applies the full Lasso model to 2024 inputs. Recent 2025 accident reports, when added, will show which was closer.
 16a. **Chronological test uses 2 inputs.** Rows for 2020–2022 contain only total crashes and people killed, so the rolling-origin test cannot use injured, fatal-crash or non-fatal-crash inputs. The 5-input comparison is leave-one-out 2023→2024 only, which is cross-sectional and not proof of future performance.
 16b. **Negative binomial failed** in the leave-one-out track (recorded as failed in `ml/artifacts/metrics.json`); Poisson and NB are far worse than the baseline.
 17. **Error band is descriptive.** Prediction ± RMSE is the backtest RMSE. It is not a calibrated confidence interval.
@@ -52,3 +52,7 @@ These limits are real and are shown on the site where relevant.
 35. **Dependencies for stronger models were not installed.** XGBoost, CatBoost, LightGBM and ARIMA were not justified for 38 units and at most 4 transitions.
 36. **No crash-level severity model.** The original severity dataset is not in the repository; nothing was fabricated (`docs/SEVERITY_CLASSIFICATION.md`).
 37. **No guarantees.** RoadLens is a student research project. It does not guarantee accident prevention, safer routes, or exact forecasts.
+
+## Phase 5 research limits
+
+Official newer local tables could not be acquired (HTTP 403/source access errors), so no new local values are integrated. The GB classifier is not validated for Karnataka and its minority-class performance is too weak for enabled prediction serving. Population denominators must match year and police jurisdictions, and annual local counts cannot be joined to current weather as historical collision exposure. See [the Phase 5 review](PHASE5_RESEARCH.md).

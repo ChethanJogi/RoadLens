@@ -20,7 +20,7 @@ backend/  FastAPI (serves files/roadlens-site at /, API at /api/*, replaces /sit
    │
    ├── SQLite (users, sessions, audit_log, notices, dataset_uploads, jobs)
    ├── routers: public, auth, admin
-   └── services: data (CSV readers), model_service (ml inference), assistant (deterministic + optional LLM), llm, reports (JSON/HTML/PDF)
+   └── services: data (CSV readers), model_service (ml inference), assistant_tools (allowlisted analysis), assistant (context and citations), llm (optional evidence-grounded summaries), reports (JSON/HTML/PDF)
 ```
 
 Two run modes, same frontend files:
@@ -69,10 +69,14 @@ Two run modes, same frontend files:
 - `db.py` — stdlib `sqlite3`, schema creation and demo seeding (only when `ROADLENS_DEMO_MODE=1` and not production).
 - `deps.py` — cookie session lookup, CSRF check, admin guard.
 - `schemas.py` — Pydantic request/response validation (What-If rules, assistant question length, admin inputs).
-- `services/` — `data.py` (CSV readers, map aggregation), `model_service.py` (predict/explain/simulate via `ml`), `assistant.py` (fixed deterministic intents over verified values), `llm.py` (optional Gemini/OpenAI rephrasing, only if key is set), `reports.py` (JSON/HTML/PDF).
+- `services/` — `data.py` (CSV readers, map aggregation), `model_service.py` (predict/explain/simulate via `ml`), `assistant_tools.py` (allowlisted deterministic analytical operations), `assistant.py` (context, citations, versions and provider fallback), `llm.py` (optional Gemini/OpenAI evidence-grounded explanation summaries), `reports.py` (JSON/HTML/PDF).
 - `routers/` — `public.py`, `auth.py`, `admin.py`.
 - `create_admin.py` — CLI admin provisioning.
 - Endpoint contract: [API.md](API.md). No SQLAlchemy: the few tables use parameterised sqlite3 SQL. SQLite is the local store; PostgreSQL is a future step for multi-instance production.
+
+### Assistant and optional providers
+
+The Assistant computes its factual answer before any provider call. It passes a bounded object containing intent, verified answer, period, source, tool data and chart to the optional provider. The raw user question, conversation history, credentials and database access are not included. The provider can return short explanatory text plus the fixed evidence reference `R1`; the API rejects additional numeric values, unexpected response keys, extra references, oversized output and malformed JSON. The deterministic answer and source citation stay in the response regardless of provider output. Provider errors leave offline and backend answers usable. See [Assistant design and limitations](ASSISTANT.md).
 
 ### Tests (`tests/`)
 - pytest: data pipeline, ML, API + auth + admin. Optional Playwright script: `tests/browser/acceptance.mjs`.
@@ -97,3 +101,9 @@ Two run modes, same frontend files:
 - The static site stayed working at every step; offline demo mode is unchanged.
 - Backend mode is additive: the same files, one extra mode flag.
 - No paid service, no public deploy, no framework migration.
+
+## Phase 5: separate research boundary
+
+`ml/severity/` validates and evaluates GB STATS19 scene-context severity classifiers. Its artifact/report folder is separate from the count registry. `ml/research/` contains the lag-feature count experiment and non-causal GB context association report. Optional training dependencies are isolated in `requirements-research.lock.txt`; backend runtime serves only the frozen JSON evidence and does not load the GB joblib model or fit models.
+
+`backend/services/research.py` derives a shared research version from all evidence artifacts. `raw/build_research_data.py` publishes the same payload for offline use. Severity Research, the ML Lab, Assistant and reports use that evidence; a version mismatch fails explicitly. No collision-level British data is joined to Karnataka aggregates, and no weather/population variables are injected into existing forecast features.

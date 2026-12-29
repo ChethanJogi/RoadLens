@@ -20,6 +20,24 @@ def _table(headers, rows) -> dict:
 
 
 def build(kind: str, unit: str | None = None) -> dict:
+    if kind == 'severity':
+        from .research import summary
+        evidence = summary()
+        severity = evidence['severity']
+        selected = severity['test'][severity['selected_model']]
+        return {**D.release(), 'research_version': evidence['research_version'],
+                'title': 'Great Britain severity research - prediction disabled', 'kind': kind, 'generated_at': _now(),
+                'period': '2023 training / 2024 validation / 2025 untouched test', 'sources': severity['source'],
+                'sections': [
+                    {'heading': 'Model comparison', 'table': _table(['Model', 'Validation macro-F1', 'Test macro-F1'],
+                        [[name, f"{severity['validation'][name]['macro_f1']:.4f}", f"{row['macro_f1']:.4f}"] for name, row in severity['test'].items()])},
+                    {'heading': 'Selected model per-class performance', 'table': _table(['Class', 'Precision', 'Recall', 'F1', 'Support'],
+                        [[name, f"{row['precision']:.4f}", f"{row['recall']:.4f}", f"{row['f1-score']:.4f}", int(row['support'])] for name, row in selected['per_class'].items()])},
+                    {'heading': 'Confusion matrix: observed rows / predicted columns', 'table': _table(['Observed / predicted', *severity['class_order']],
+                        [[label, *row] for label, row in zip(severity['class_order'], selected['confusion_matrix'])])}],
+                'methodology': severity['selection_rule'] + ' ' + severity['class_weighting'],
+                'limitations': ' '.join(severity['limitations']) + ' ' + severity['deployment_review'],
+                'disclaimer': 'Separate Great Britain accident-level research, not Karnataka count forecasting. No operational severity predictions are enabled.'}
     unit = unit or 'Bengaluru City'
     dep = D.deployed()
     reg = D.registry()
