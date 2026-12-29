@@ -10,8 +10,8 @@ venv/
 node_modules/
 raw/*.png
 raw/*.pdf
-data/*.db
-data/*.db-*
+**/*.db
+**/*.db-*
 data/uploads/
 data/roadlens-demo.db*
 files/roadlens-site.zip
@@ -23,3 +23,5 @@ files/roadlens-site.zip
 *.sqlite*
 files/roadlens-site/assets/incident-*.jpg
 docs/ui-ux-review/
+tests/
+docs/screenshots/

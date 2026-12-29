@@ -1,0 +1,7 @@
+# Local HTTP demo. Use a separate Compose project to isolate its data volume.
+services:
+  api:
+    environment:
+      ROADLENS_ENV: development
+      ROADLENS_DEMO_MODE: "1"
+      ROADLENS_COOKIE_SECURE: "0"

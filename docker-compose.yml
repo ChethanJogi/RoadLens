@@ -7,11 +7,12 @@ services:
   api:
     build: .
     ports:
-      - "8000:8000"
+      - "127.0.0.1:${ROADLENS_PORT:-8000}:8000"
     environment:
       ROADLENS_ENV: production
       ROADLENS_DEMO_MODE: "0"
-      ROADLENS_COOKIE_SECURE: "0"   # set to 1 behind HTTPS
+      ROADLENS_COOKIE_SECURE: "${ROADLENS_COOKIE_SECURE:-1}"
+      ROADLENS_LLM_ENABLED: "0"
       ROADLENS_DB_PATH: /data/roadlens.db
       ROADLENS_UPLOADS_DIR: /data/uploads
       ROADLENS_CORS_ORIGINS: ""
