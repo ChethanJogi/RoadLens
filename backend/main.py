@@ -24,6 +24,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.openapi.docs import get_swagger_ui_html
 from fastapi.responses import HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.gzip import GZipMiddleware
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .config import settings
@@ -143,7 +144,8 @@ def create_app() -> FastAPI:
 
     # Serve the existing static site from the same origin (offline pages still work).
     if os.path.isdir(settings.static_dir):
-        app.mount('/', StaticFiles(directory=settings.static_dir, html=True), name='site')
+        site = StaticFiles(directory=settings.static_dir, html=True)
+        app.mount('/', GZipMiddleware(site, minimum_size=1024, compresslevel=4), name='site')
 
     return app
 
