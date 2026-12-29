@@ -11,6 +11,9 @@ Production notes:
 from __future__ import annotations
 
 import os
+import json
+import logging
+from time import perf_counter
 from secrets import token_urlsafe
 from contextlib import asynccontextmanager
 
@@ -25,7 +28,10 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .config import settings
 from .db import init_db
+from .request_limits import RequestBodyLimit
 from .routers import admin, auth, public
+
+request_log = logging.getLogger('uvicorn.error').getChild('roadlens')
 
 SWAGGER_ASSETS = 'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.31.0'
 SWAGGER_JS = SWAGGER_ASSETS + '/swagger-ui-bundle.js'
@@ -46,6 +52,7 @@ def create_app() -> FastAPI:
     app = FastAPI(title='RoadLens API', description='Road safety intelligence API for Karnataka and Bengaluru. Read-only analytics are public; administration needs a signed-in admin session.',
                   version='2.0.0', docs_url=None, redoc_url=None, openapi_url='/api/openapi.json', lifespan=lifespan)
 
+    app.add_middleware(RequestBodyLimit)
     origins = settings.cors_origins
     if origins:
         app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=True,
@@ -54,7 +61,21 @@ def create_app() -> FastAPI:
 
     @app.middleware('http')
     async def security_headers(request: Request, call_next):
-        response = await call_next(request)
+        started = perf_counter()
+        status = 500
+        try:
+            response = await call_next(request)
+            status = response.status_code
+        finally:
+            if settings.production:
+                route = request.scope.get('route')
+                request_log.info('%s', json.dumps({
+                    'event': 'http_request',
+                    'method': request.method,
+                    'route': getattr(route, 'path', None),
+                    'status': status,
+                    'duration_ms': round((perf_counter() - started) * 1000, 2),
+                }))
         response.headers['X-Content-Type-Options'] = 'nosniff'
         response.headers['X-Frame-Options'] = 'DENY'
         response.headers['Referrer-Policy'] = 'no-referrer'

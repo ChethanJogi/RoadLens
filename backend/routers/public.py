@@ -3,6 +3,9 @@ from __future__ import annotations
 
 import json
 import os
+import sqlite3
+from contextlib import closing
+from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Request, Response
 from fastapi.responses import HTMLResponse
@@ -40,6 +43,20 @@ def health():
         'explanation_model': reg.get('explanation_model'),
         'artifacts_present': os.path.exists(os.path.join(D.ARTIFACTS, 'registry.json')) and os.path.exists(os.path.join(D.ARTIFACTS, 'deployed.json')),
     }
+
+
+@router.get('/ready')
+def readiness():
+    """Check application dependencies without creating a replacement database."""
+    try:
+        uri = Path(settings.db_path).resolve().as_uri() + '?mode=ro'
+        with closing(sqlite3.connect(uri, uri=True, timeout=0.5)) as conn:
+            conn.execute('SELECT 1 FROM users LIMIT 1').fetchone()
+        if not D.registry().get('active_forecast') or not D.deployed():
+            raise ValueError('Forecast artifacts unavailable')
+    except (OSError, sqlite3.Error, ValueError):
+        raise HTTPException(status_code=503, detail='Service temporarily unavailable') from None
+    return {'status': 'ready'}
 
 
 @router.get('/datasets')

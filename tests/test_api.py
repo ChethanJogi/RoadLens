@@ -34,6 +34,39 @@ def login(client, email, password):
 
 
 # ---------------- public endpoints ----------------
+def test_production_request_log_excludes_query_and_credentials(api, monkeypatch, caplog):
+    monkeypatch.setenv('ROADLENS_ENV', 'production')
+    with caplog.at_level('INFO', logger='uvicorn.error.roadlens'):
+        response = api.get('/api/health?token=query-sentinel',
+                           headers={'Authorization': 'Bearer header-sentinel'})
+    assert response.status_code == 200
+    events = [json.loads(record.getMessage()) for record in caplog.records
+              if record.name == 'uvicorn.error.roadlens']
+    assert events[-1]['route'] == '/api/health'
+    assert events[-1]['status'] == 200
+    assert 'sentinel' not in caplog.text
+
+
+def test_api_body_limit_counts_streamed_bytes(api):
+    response = api.post('/api/assistant/query', content=iter([b'x' * 40000] * 2),
+                        headers={'Content-Type': 'application/json'})
+    assert response.status_code == 413
+    assert response.json()['error'] == 'Request body too large'
+    assert response.headers['X-Content-Type-Options'] == 'nosniff'
+
+
+def test_readiness_recovers_after_database_path_is_restored(api, tmp_path, monkeypatch):
+    assert api.get('/api/ready').status_code == 200
+    missing = tmp_path / 'missing.db'
+    with monkeypatch.context() as outage:
+        outage.setenv('ROADLENS_DB_PATH', str(missing))
+        response = api.get('/api/ready')
+        assert response.status_code == 503
+        assert str(missing) not in response.text
+        assert not missing.exists()
+    assert api.get('/api/ready').status_code == 200
+
+
 def test_health_and_metadata(api):
     r = api.get('/api/health')
     assert r.status_code == 200
