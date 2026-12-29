@@ -34,6 +34,12 @@ def login(client, email, password):
 
 
 # ---------------- public endpoints ----------------
+def test_upload_validation_rejects_nul_and_excess_rows():
+    from backend.routers.admin import _validate_upload
+    assert 'NUL' in _validate_upload(b'district\nUdu\x00pi\n')['errors'][0]
+    assert 'Too many rows' in _validate_upload(b'district\n' + b'Udupi\n' * 200001)['errors'][0]
+
+
 def test_production_request_log_excludes_query_and_credentials(api, monkeypatch, caplog):
     monkeypatch.setenv('ROADLENS_ENV', 'production')
     with caplog.at_level('INFO', logger='uvicorn.error.roadlens'):

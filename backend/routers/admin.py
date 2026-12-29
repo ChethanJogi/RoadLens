@@ -136,12 +136,18 @@ def _validate_upload(content: bytes) -> dict:
         text = content.decode('utf-8-sig')
     except UnicodeDecodeError:
         return {'ok': False, 'errors': ['File must be UTF-8 CSV text.']}
-    first = text.splitlines()[0] if text.splitlines() else ''
+    if '\x00' in text:
+        return {'ok': False, 'errors': ['CSV text must not contain NUL characters.']}
+    first = text.partition('\n')[0]
     if '<html' in first.lower() or '<!doctype' in first.lower():
         return {'ok': False, 'errors': ['File looks like HTML, not CSV.']}
     try:
         reader = csv.reader(io.StringIO(text), strict=True)
-        rows = list(reader)
+        rows = []
+        for row in reader:
+            if len(rows) == 200001:
+                return {'ok': False, 'errors': ['Too many rows (limit 200,000).']}
+            rows.append(row)
     except csv.Error as exc:
         return {'ok': False, 'errors': [f'CSV parse error: {exc}']}
     if len(rows) < 2:
@@ -155,8 +161,6 @@ def _validate_upload(content: bytes) -> dict:
     bad_rows = [i for i, r in enumerate(rows[1:], 2) if len(r) != width]
     if bad_rows:
         return {'ok': False, 'errors': [f'Rows with the wrong column count: {bad_rows[:10]}']}
-    if len(rows) - 1 > 200000:
-        return {'ok': False, 'errors': ['Too many rows (limit 200,000).']}
     key_candidates = [c for c in ('region', 'district', 'station', 'District', 'Station') if c in header]
     if key_candidates:
         key_candidates.extend(c for c in ('scope', 'year', 'feature_group', 'feature_label') if c in header)
