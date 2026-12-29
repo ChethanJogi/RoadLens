@@ -583,7 +583,10 @@
       if (asstReady) return;
       asstReady = true;
       const chips=document.getElementById('asstChips'),form=document.getElementById('asstForm'),input=document.getElementById('asstInput'),out=document.getElementById('asstOut');
-      chips.innerHTML=[...SUGGESTED,'Show historical trend for Udupi','Explain Severity Research','What weather information is available?'].map(q=>`<button type="button" class="asst-chip" data-q="${esc(q)}">${esc(q)}</button>`).join('');
+      const starter=[...SUGGESTED,'Show historical trend for Udupi','Explain Severity Research','What weather information is available?'];
+      let showAll=false;
+      function renderSuggestions(){chips.innerHTML=starter.slice(0,showAll?starter.length:4).map(q=>`<button type="button" class="asst-chip" data-q="${esc(q)}">${esc(q)}</button>`).join('')+`<button type="button" class="asst-chip asst-more" aria-expanded="${showAll}">${showAll?'Show fewer':'More questions'}</button>`;}
+      renderSuggestions();
       let context={},contextUnit,epoch=0,busy=false;
       const turns=[];
       function reset(){epoch++;context={};contextUnit=undefined;turns.length=0;out.innerHTML='<p class="muted small">Conversation cleared. Ask a verified-data question.</p>';busy=false;document.getElementById('asstBtn').disabled=false;document.getElementById('asstExport').disabled=true;}
@@ -629,7 +632,8 @@
           if(generation!==epoch)return;
           context=result.context||{};contextUnit=result.context_unit||context.units?.[0];
           answer.textContent='';
-          if(result.html)answer.innerHTML=result.html;else if(result.presentation==='concise'){const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent='Verified analytical answer (expand)';const text=document.createElement('p');text.textContent=result.answer;details.append(summary,text);answer.append(details);}else answer.textContent=result.answer;
+          if(result.html)answer.innerHTML=result.html;else answer.textContent=result.answer;
+          if(result.provider_summary){const generated=document.createElement('section');generated.className='asst-generated';const title=document.createElement('h4');title.textContent='AI-assisted explanation';generated.append(title);const summary=document.createElement('p');summary.textContent=result.provider_summary.summary;generated.append(summary);const explanation=document.createElement('p');explanation.textContent=result.provider_summary.explanation;generated.append(explanation);const note=document.createElement('p');note.className='small muted';note.textContent='Generated from the verified result above; its dataset citation remains the source.';generated.append(note);answer.append(generated);}
           const metadata=document.createElement('p');metadata.className='small muted';metadata.textContent=[/severity|macro.f1|catboost|xgboost/.test(q)?'Great Britain severity research':'Karnataka analytical tools',result.period,result.versions?.research_version||result.versions?.data_version,/severity|macro.f1|catboost|xgboost/.test(q)?'Prediction disabled':result.versions?.preferred_forecast].filter(Boolean).join(' | ');answer.append(metadata);
           const uncertainty=document.createElement('p');uncertainty.className='small';uncertainty.textContent=result.uncertainty||'';answer.append(uncertainty);
           source.hidden=false;source.textContent=result.source||'Verified bundled data';
@@ -640,12 +644,12 @@
           const next=document.createElement('div');next.className='asst-chips';(result.followups||['Show historical trend for '+(contextUnit||'Udupi'),'Which model performs best?']).forEach(q2=>{const button=document.createElement('button');button.type='button';button.className='asst-chip';button.textContent=q2;button.addEventListener('click',()=>ask(q2));next.append(button);});turn.append(next);
           if(api.server){const pdf=document.createElement('button');pdf.type='button';pdf.className='btn small';pdf.textContent='Download analysis PDF';pdf.addEventListener('click',async()=>{pdf.disabled=true;try{const file=await api.server.assistantPdf({question:q,context:prior,context_unit:contextUnit});downloadBlob(file,'roadlens-analysis.pdf');}catch(error){uncertainty.textContent='Report unavailable: '+error.message;}finally{pdf.disabled=false;}});turn.append(pdf);}
           document.getElementById('asstExport').disabled=false;
-          turns.push({question:q,answer:result.answer,source:result.source,period:result.period,uncertainty:result.uncertainty});
+          turns.push({question:q,answer:result.answer+(result.provider_summary?'\nAI-assisted explanation: '+result.provider_summary.summary+' '+result.provider_summary.explanation:''),source:result.source,period:result.period,uncertainty:result.uncertainty});
           if(turns.length>20){turns.shift();out.querySelector('.asst-turn')?.remove();}
         }catch(error){if(generation===epoch){answer.textContent='The RoadLens Assistant is unavailable. '+error.message;const retry=document.createElement('button');retry.type='button';retry.className='btn small';retry.textContent='Retry question';retry.addEventListener('click',()=>{turn.remove();ask(q);});answer.append(' ',retry);}}
         finally{if(generation===epoch){busy=false;document.getElementById('asstBtn').disabled=false;out.scrollTop=out.scrollHeight;}}
       }
-      chips.addEventListener('click',e=>{const button=e.target.closest('.asst-chip');if(button)ask(button.dataset.q);});
+      chips.addEventListener('click',e=>{const button=e.target.closest('.asst-chip');if(!button)return;if(button.classList.contains('asst-more')){showAll=!showAll;renderSuggestions();}else ask(button.dataset.q);});
       form.addEventListener('submit',e=>{e.preventDefault();const q=input.value;input.value='';ask(q);});
       out.innerHTML='<p class="asst-empty muted small">Ask about verified datasets. Conversation stays in this tab, with at most 20 answers; clearing or signing out removes it.</p>';
     }

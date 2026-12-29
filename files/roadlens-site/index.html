@@ -7,7 +7,7 @@
 <meta name="description" content="RoadLens: geospatial road safety intelligence for Karnataka and Bengaluru. Predict. Visualize. Prevent.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 6 44 40 H4 Z' fill='none' stroke='%232fe0c4' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/vendor/leaflet.css">
-<link rel="stylesheet" href="style.css?v=rl11">
+<link rel="stylesheet" href="style.css?v=rl13">
 </head>
 <body class="logged-out">
 <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -81,7 +81,7 @@
   </div>
 </div>
 
-<aside class="sidebar">
+<aside class="sidebar" id="mainSidebar">
   <button class="side-toggle" id="sideToggle" type="button" aria-label="Collapse or expand the menu" title="Collapse menu">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
   </button>
@@ -186,9 +186,11 @@
     </svg>
   </div>
 </aside>
+<button class="mobile-nav-scrim" id="mobileNavScrim" type="button" aria-label="Close navigation menu" tabindex="-1"></button>
 
 <div class="app">
   <header class="topbar">
+    <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-label="Open navigation menu" aria-controls="mainSidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <div class="title-block">
       <h1>Traffic Accident Prediction &amp; Analysis</h1>
       <p>Using Machine Learning and Data Visualization</p>
@@ -691,7 +693,7 @@
       <div class="page-head">
         <span class="eyebrow">AI &amp; Machine Learning</span>
         <h2>RoadLens Assistant</h2>
-        <p>Explore verified datasets with contextual follow-ups, interactive analytical charts and cited reports. Statistics come from validated tools; optional providers select presentation only.</p>
+        <p>Explore verified datasets with contextual follow-ups, interactive charts and cited reports. Optional AI providers explain validated results; they do not supply statistics.</p>
       </div>
       <div class="card">
         <div class="asst-chips" id="asstChips"></div>
@@ -701,7 +703,7 @@
           <button class="btn primary" type="submit" id="asstBtn">Ask</button>
         </form>
         <div id="asstOut" class="asst-out" aria-live="polite" tabindex="0" role="region" aria-label="Assistant conversation"></div>
-        <div class="dp-note">Answers cite the dataset and period they come from. Historical records, backtests and forecasts are always labelled separately. This assistant does not use a paid AI service and needs no API key.</div>
+        <div class="dp-note">Answers cite the dataset and period they come from. Historical records, backtests and forecasts are labelled separately. Offline mode needs no key. Optional OpenAI or Gemini explanations require a backend key and may incur provider charges.</div>
       </div>
     </section>
 
@@ -913,8 +915,8 @@
 <script src="site-config.js"></script>
 <script src="api.js?v=rl4"></script>
 <script src="research-data.js?v=p5-1"></script>
-<script src="assistant-tools.js?v=p6-1"></script>
-<script src="pages.js?v=rl13"></script>
-<script src="app.js?v=rl16"></script>
+<script src="assistant-tools.js?v=p6-3"></script>
+<script src="pages.js?v=rl14"></script>
+<script src="app.js?v=rl17"></script>
 </body>
 </html>

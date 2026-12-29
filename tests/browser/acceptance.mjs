@@ -368,6 +368,7 @@ for (const theme of ['dark', 'light']) {
   for (const viewport of viewports) {
     await page.setViewportSize(viewport);
     for (const view of views) {
+      if (viewport.width <= 560 && !(await page.locator('body').evaluate(el => el.classList.contains('mobile-nav-open')))) await page.click('#mobileNavToggle');
       await page.click(`.nav-item[data-view="${view}"]`);
       if ((await page.locator('body').getAttribute('class')).includes('light') !== (theme === 'light')) await page.click('#themeBtn');
       await page.waitForTimeout(250);
